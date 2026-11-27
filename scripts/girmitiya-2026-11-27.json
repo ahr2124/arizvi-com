@@ -1,0 +1,313 @@
+{
+  "note": "Pictures added on 27 November 2026: Mauritius (the High Commission's email of 26 November, with the Aapravasi Ghat Trust Fund's folder and caption table) and the National Archives of Guyana pamphlet (the High Commission's email of 12 November). Run with scripts/girmitiya-add.py.",
+  "updated": "27 November 2026",
+  "countries": { "mauritius": { "label": "Mauritius", "letter": "M" } },
+  "sections": {
+    "G2": "national archives",
+    "M1": "origins and recruitment",
+    "M2": "crossing the indian ocean",
+    "M3": "port louis and aapravasi ghat",
+    "M4": "the people behind the journey",
+    "M5": "contracts and life under indenture",
+    "M6": "regulation, coercion and agency",
+    "M7": "community and heritage",
+    "M8": "research reserves"
+  },
+  "credits": {
+    "map": "Aapravasi Ghat Trust Fund Collection. Map by T-Printers Ltd, from Satyendra Peerthum, They Came to Mauritian Shores: The History and Life Stories of Indentured Labourers, 1826-1937 (2017 and 2024). Rights: Satyendra Peerthum and the Aapravasi Ghat Trust Fund.",
+    "ra17": "National Archives Department, Mauritius, RA series (Secretariat Records). Photograph: Satyendra Peerthum, 2017. Supplied by the Aapravasi Ghat Trust Fund.",
+    "ra16": "National Archives Department, Mauritius, RA series (Secretariat Records). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+    "pa": "National Archives Department, Mauritius, PA series (Protector of Immigrants Office). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+    "pg": "Mahatma Gandhi Institute Indian Immigration Archives, PG series (Immigrant Photo Registers). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+    "vag": "Mahatma Gandhi Institute Indian Immigration Archives, PF series (Vagrant Registers). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+    "forest": "Aapravasi Ghat Trust Fund Collection. Photograph: the late Dr. Corinne Forest, 2016."
+  },
+  "items": [
+    {
+      "code": "G2.1", "slug": "g2-archives-national-archives-pamphlet", "f": "National Archieves Pamphlet.pdf", "rotate": 90,
+      "dt": "Documentary Heritage of the Indian Indentured Labourers",
+      "c": "A folded pamphlet of the National Archives of Guyana on the records it holds of the Indian indentured labourers. Created by Karen Budhram, Senior Assistant Archivist, with information provided by Mr. Tota Magar (as printed).",
+      "cr": "National Archives of Guyana. Supplied by the High Commission of India, Georgetown.",
+      "n": "The scan stops short of the sheet's last panel.",
+      "s": "Caption drawn from the document itself.",
+      "ty": "document", "er": "recent",
+      "pages": [
+        { "src": "guyana/pg-000.jpg", "t": "Cover, the Whitby replica and the Palmyra monument", "th": ["passes", "places", "ships"] },
+        { "src": "guyana/pg-001.jpg", "t": "Records held at the National Archives of Guyana", "th": ["passes"] }
+      ]
+    },
+
+    {
+      "code": "M1.1", "slug": "m1-origins-fig-6-agtf-collection-2017", "src": "mauritius/Fig 6. AGTF Collection 2017.JPG",
+      "t": "Recruitment regions across India",
+      "c": "For many migrants, the journey began far from the sea. This map shows regions of India associated with recruitment for overseas indentured labour, including areas linked to the port of Calcutta. People from different districts, speaking different languages and carrying distinct traditions, travelled towards embarkation ports before crossing the Indian Ocean.",
+      "cr": "@map", "n": "Marked by the Mission: core.", "s": "Caption from the Mission's notes.",
+      "th": ["origins", "recruitment"], "ty": "illustration", "er": "recent"
+    },
+    {
+      "code": "M1.2", "slug": "m1-origins-img-3165", "src": "mauritius/IMG_3165.JPG",
+      "t": "The hinterland of Calcutta",
+      "c": "Calcutta connected inland recruiting districts to maritime routes across the Indian Ocean. Before boarding a ship, migrants could travel considerable distances from their home communities. This map traces the wider landscape behind a departure from the port, revealing that the voyage began long before the coastline came into view.",
+      "cr": "@map", "n": "Marked by the Mission: interpretive reserve.", "s": "Caption from the Mission's notes.",
+      "th": ["origins", "recruitment"], "ty": "illustration", "er": "recent"
+    },
+    {
+      "code": "M1.3", "slug": "m1-origins-img-3167", "src": "mauritius/IMG_3167.JPG",
+      "t": "The eastern Indian recruitment hinterland: district key",
+      "c": "Behind the port of Calcutta lay a network of towns and districts from which workers were recruited. This district map helps locate the inland geography of migration. It is a modern reconstruction of historical recruitment areas, rather than a map produced by nineteenth-century colonial authorities.",
+      "cr": "@map", "n": "Marked by the Mission: interpretive reserve.", "s": "Caption from the Mission's notes.",
+      "th": ["origins", "recruitment"], "ty": "illustration", "er": "recent"
+    },
+    {
+      "code": "M1.4", "slug": "m1-origins-indentured-labourers-from-southern-india-telugus", "src": "mauritius/Indentured Labourers from Southern India-Telugus.jpg",
+      "t": "Recruitment beyond Calcutta: the Telugu-speaking regions",
+      "c": "Indentured migration from India did not originate at Calcutta alone. Workers were also recruited in southeastern India, including Telugu-speaking regions, and embarked through other ports. These different routes formed part of the wider system that carried Indian labourers to Mauritius and other colonies.",
+      "cr": "Mahatma Gandhi Institute, from Indentured Labour Immigrants in British Mauritius. Creator or photographer named by the Mission: Devendra Kureemun, 2001. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: priority supplementary, comparative.", "s": "Caption from the Mission's notes.",
+      "th": ["origins", "recruitment"], "ty": "illustration", "er": "recent"
+    },
+    {
+      "code": "M1.5", "slug": "m1-origins-dscn1044", "src": "mauritius/DSCN1044.JPG",
+      "t": "Calcutta and the organisation of recruitment",
+      "c": "In September 1834, correspondence associated with the Calcutta Police Office documented official involvement in arranging the recruitment of Indian labourers for Mauritius. Such records reveal the administrative process behind departure: labour migration involved negotiations, contracts and scrutiny before the migrants ever boarded a vessel.",
+      "cr": "National Archives Department, Mauritius, RA series (Secretariat Records). Photograph: Devendra Kureemun, 2001. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: core.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M1.6", "slug": "m1-origins-img-4104", "src": "mauritius/IMG_4104.JPG",
+      "t": "A transoceanic labour arrangement, 1834",
+      "c": "This letter, dated September 1834, concerns arrangements for Indian workers destined for sugar plantations in Mauritius. It shows how commercial employers and colonial officials were involved in an emerging system of transoceanic labour recruitment. The journey linked decisions made in India with the demands of plantation production across the sea.",
+      "cr": "@ra17", "n": "Marked by the Mission: core.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M1.7", "slug": "m1-origins-dsc05779", "src": "mauritius/DSC05779.JPG",
+      "t": "Recruitment in the contemporary press",
+      "c": "Le Cerneen, a French-language daily newspaper reproduced a report from the Calcutta Hurkaru concerning the engagement of 36 Indian labourers for Mauritius. The report outlined proposed wages and plantation duties. Published accounts such as this show how recruitment was publicly described, while leaving open the question of how those promises compared with workers' later experiences.",
+      "cr": "National Library, Mauritius, newspaper collection: Le Cerneen. Photograph: Satyendra Peerthum, 2002. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment", "plantations"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M1.8", "slug": "m1-origins-1834-indenture-contract-in-bengali", "src": "mauritius/1834 Indenture Contract in Bengali.JPG",
+      "t": "Recruitment in an Indian language",
+      "c": "This document written in Bengali script draws attention to the languages of recruitment. Contracts and explanations could cross linguistic boundaries between officials, recruiters and prospective migrants. The document raises a question central to the history of indenture: what did workers understand about the obligations they were being asked to accept?",
+      "cr": "@ra17", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M1.9", "slug": "m1-origins-names-of-the-36-indentured-workers-of-nov-1834", "src": "mauritius/Names of the 36 Indentured Workers of Nov 1834.JPG",
+      "t": "Thirty-six names, thirty-six lives",
+      "c": "These names are associated with 36 Indian labourers who travelled to Mauritius aboard the Atlas in September 1834 and reaching Mauritian shores on 2nd November 1834. Shipping records often reduce a voyage to a date and a total number of passengers. A list of names restores individuality to that history: the crossing was made by people, each with a life before departure and an uncertain future on arrival.",
+      "cr": "@ra17", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment", "ships", "passes"], "ty": "document", "er": "historic"
+    },
+
+    {
+      "code": "M2.1", "slug": "m2-crossing-dsc01305", "src": "mauritius/DSC01305.JPG",
+      "t": "Recording the ships and their passengers",
+      "c": "This official return records ships carrying Indian immigrants to Mauritius during the 1830s, noting dates, ports of departure and numbers of arrivals. Calcutta appears alongside other embarkation ports. The document makes a vast movement across the Indian Ocean visible as a series of particular journeys, linking the recruitment coast of India to the receiving port of Mauritius.",
+      "cr": "National Archives Department, Mauritius, HA series (British Colonial Administration). Photograph: Satyendra Peerthum, 2017. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: core.", "s": "Caption from the Mission's notes.",
+      "th": ["ships", "passes"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M2.2", "slug": "m2-crossing-dscn1043", "src": "mauritius/DSCN1043.JPG",
+      "t": "The Atlas reported at Port Louis",
+      "c": "A notice in the Mauritian newspaper La Balance records the arrival of the Atlas from Calcutta. Read alongside Indian recruitment documents, this printed announcement connects the two ends of a voyage. What began as an agreement and embarkation in India entered the public record of Port Louis as an arriving ship.",
+      "cr": "National Library, Mauritius, newspaper collection: La Balance, as reproduced in Indentured Labour Immigrants in British Mauritius (Mahatma Gandhi Institute). Photograph: Devendra Kureemun, 2001. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["ships", "arrival"], "ty": "document", "er": "historic"
+    },
+
+    {
+      "code": "M3.1", "slug": "m3-depot-landing-steps-press-kit", "src": "mauritius-table/p5-000.jpg", "f": "preselection 2.pdf (picture set in the caption table)",
+      "t": "At the landing steps: where the ocean crossing met the depot",
+      "c": "These stone steps form part of the surviving Aapravasi Ghat World Heritage Site at Port Louis. From 1849, the Immigration Depot received indentured immigrants arriving by sea, registering and processing them before their onward movement. The steps connect the story of distant ocean voyages with the physical place where many later migrants encountered the colonial immigration system. This is a modern photograph of the site.",
+      "cr": "@forest", "n": "Marked by the Mission: core. Only this small copy, set in the Mission's caption table, has come; the original is in the Trust Fund's press kit.", "s": "Caption from the Mission's notes.",
+      "th": ["arrival", "places"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M3.2", "slug": "m3-depot-surviving-structures-press-kit", "src": "mauritius-table/p5-001.jpg", "f": "preselection 2.pdf (picture set in the caption table)",
+      "t": "The Immigration Depot: a place of reception, inspection and assignment",
+      "c": "The surviving stone structures at Aapravasi Ghat preserve part of the Immigration Depot established in 1849. Here, colonial authorities organised the reception, registration and onward allocation of indentured immigrants. The buildings give a physical setting to the names, contracts and immigration tickets that document these journeys. Aapravasi Ghat was inscribed on the UNESCO World Heritage List in 2006.",
+      "cr": "@forest", "n": "Marked by the Mission: core. Only this small copy, set in the Mission's caption table, has come; the original is in the Trust Fund's press kit.", "s": "Caption from the Mission's notes.",
+      "th": ["arrival", "places"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M3.3", "slug": "m3-depot-2-1", "src": "mauritius-mail/2 (1).jpg",
+      "t": "A building of the Immigration Depot, Aapravasi Ghat",
+      "c": "A stone building with a slate roof and wooden shutters at the Aapravasi Ghat World Heritage Site, Port Louis. The Mission sent it as a photograph of the depot.",
+      "cr": "Aapravasi Ghat Trust Fund.", "n": "", "s": "Description written for this catalogue from the image; to be checked.",
+      "th": ["arrival", "places"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M3.4", "slug": "m3-depot-dsc-2826", "src": "mauritius/DSC_2826.JPG",
+      "t": "Surviving walls of the Immigration Depot, Aapravasi Ghat",
+      "c": "Roofless stone rooms beside a gabled building at the Aapravasi Ghat World Heritage Site, Port Louis, with a visitor panel at the corner.",
+      "cr": "Aapravasi Ghat Trust Fund.", "n": "", "s": "Description written for this catalogue from the image; to be checked.",
+      "th": ["arrival", "places"], "ty": "photo", "er": "recent"
+    },
+
+    {
+      "code": "M4.1", "slug": "m4-people-pa19", "src": "mauritius/PA19.JPG",
+      "t": "A life recorded in an immigrant's ticket",
+      "c": "An 'Old Immigrant's Ticket' dated 1877 preserves a photographic portrait together with personal details recorded by the colonial immigration administration. Information such as parentage and physical description helped officials identify an individual. Today the photograph allows us to encounter a person behind the administrative record. The ticket date is not necessarily the date of arrival or of the photograph.",
+      "cr": "@pa", "n": "Marked by the Mission: core, human story.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "portraits"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M4.2", "slug": "m4-people-pa3", "src": "mauritius/PA3.JPG",
+      "t": "Another face within the immigration record",
+      "c": "This immigrant's ticket, dated 1865, combines a portrait with handwritten identifying particulars. The image gives a human face to a system otherwise documented through ships, numbers and regulations. It also shows how people came to be recorded and recognised within the colonial administration of indentured labour.",
+      "cr": "@pa", "n": "Marked by the Mission: core, human story.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "portraits"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M4.3", "slug": "m4-people-pa14", "src": "mauritius/PA14.JPG",
+      "t": "Another individual journey: a portrait preserved on an immigrant ticket",
+      "c": "A portrait preserved on an immigrant's ticket dated 1870 records an individual in nineteenth-century Mauritius. Clothing, facial features and handwritten details sit beside the administrative information used to identify the ticket holder. The photograph reminds us that every recorded migrant had an identity extending beyond a registration number or labour category.",
+      "cr": "@pa", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "portraits"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M4.4", "slug": "m4-people-pa20", "src": "mauritius/PA20.JPG",
+      "t": "From a registration number to a recognisable person",
+      "c": "An immigrant's ticket dated 1876 includes a photographic likeness and written particulars. Such records were created to identify and trace individuals within the colonial immigration system. The portrait, however, also preserves the face of someone whose journey and life cannot be summed up by a number in a register.",
+      "cr": "@pa", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "portraits"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M4.5", "slug": "m4-people-pa13", "src": "mauritius/PA13.JPG",
+      "t": "A face of migration: an immigrant recorded in 1881",
+      "c": "This immigrant's ticket dated 1881 preserves a photographic portrait with written identifying information. Parentage, age and other particulars were entered into an official record. The surviving image allows us to look beyond the categories of the colonial archive and recognise an individual life within the larger history of migration.",
+      "cr": "@pa", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "portraits"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M4.6", "slug": "m4-people-29b", "src": "mauritius/29b.JPG",
+      "t": "A name written above a face",
+      "c": "A handwritten name appears above this historical portrait. The pairing of a face and a name suggests how personal identities can survive within archival records, even where little is yet known about a person's life. Individual photographs offer a different way of approaching migration history, beyond totals of ships and passengers.",
+      "cr": "@pg", "n": "Marked by the Mission: core candidate, identification to be verified. The Mission dates the original to 1874.", "s": "Caption from the Mission's notes.",
+      "th": ["portraits"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M4.7", "slug": "m4-people-f4", "src": "mauritius/F4.jpg",
+      "t": "A woman recorded in the migration archive",
+      "c": "This numbered archival portrait preserves the image of a woman whose full story has yet to be established. Women were part of the history of Indian migration, but their experiences are not always visible in records dominated by contracts, wages and male labour. Portraits can help recover that human presence without assuming the details of an unidentified life.",
+      "cr": "@pg", "n": "Marked by the Mission: core candidate, provenance to be verified. The Mission dates the original to 1883.", "s": "Caption from the Mission's notes.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M4.8", "slug": "m4-people-21", "src": "mauritius/21.JPG",
+      "t": "Women were part of the journey",
+      "c": "A historical portrait shows a female child wearing a draped garment and jewellery. Her identity and connection to indentured migration have not yet been established. Images such as this invite us to look for women's experiences alongside those of men, and to ask whose stories survive in the archive and whose remain difficult to recover.",
+      "cr": "@pg", "n": "Marked by the Mission: priority supplementary, provenance to be verified. The Mission dates the original to 1881.", "s": "Caption from the Mission's notes.",
+      "th": ["portraits", "women", "children"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M4.9", "slug": "m4-people-f75", "src": "mauritius/F75.JPG",
+      "t": "Beyond the voyage: family and belonging",
+      "c": "This group portrait brings several generations of the Pubhoo family of Antoinette Sugar Estate and Barlow village together within a single frame. Family photographs can illuminate the histories of kinship, belonging and community that followed migration. The names, location and date of this particular image remain to be established, but the photograph opens a perspective beyond the moment of arrival.",
+      "cr": "Pubhoo Family Collection. Photographer unknown. Rights: Reeflall Pubhoo and his family. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: priority supplementary, family context to be verified. The Mission dates the original to the 1940s.", "s": "Caption from the Mission's notes.",
+      "th": ["elders", "portraits", "women", "children"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M4.10", "slug": "m4-people-47", "src": "mauritius/47.JPG",
+      "t": "A young face in the archive",
+      "c": "This portrait preserves the likeness of a young person in an archival photograph. The history of migration includes children and later generations as well as the adults who entered labour contracts. Without a confirmed identity, the image cannot establish whether this person travelled as a migrant or was born after settlement.",
+      "cr": "@pg", "n": "Marked by the Mission: interpretive reserve, provenance to be verified. The Mission dates the original to 1912.", "s": "Caption from the Mission's notes.",
+      "th": ["portraits", "children"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M4.11", "slug": "m4-people-77", "src": "mauritius/77.JPG",
+      "t": "An older face, a longer life",
+      "c": "The face of an older man appears in this historical studio portrait. His identity and connection to indentured migration have yet to be established. His image draws attention to the long span of individual lives, and to the years of work, relationships and change that may follow a single recorded journey.",
+      "cr": "@pg", "n": "Marked by the Mission: interpretive reserve, provenance to be verified. The Mission dates the original to 1890.", "s": "Caption from the Mission's notes.",
+      "th": ["portraits"], "ty": "photo", "er": "historic"
+    },
+
+    {
+      "code": "M5.1", "slug": "m5-contracts-copy-of-dsc07703", "src": "mauritius/Copy of DSC07703.JPG",
+      "t": "What an indenture contract promised and required",
+      "c": "This contract, associated with recruitment at Cuddalore in 1838, sets out provisions for wages, food, accommodation, passage and work in Mauritius. Alongside those provisions, it records obligations that limited a worker's freedom and mobility. Although it concerns a South Indian departure rather than Calcutta, the document reveals features of the wider system of indentured labour.",
+      "cr": "@ra16", "n": "Marked by the Mission: core.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment", "plantations"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M5.2", "slug": "m5-contracts-contact-1c-tamil-version", "src": "mauritius/Contact 1c Tamil Version.JPG",
+      "t": "Indenture across languages",
+      "c": "This Tamil-language version of an indenture document associated with South Indian recruitment shows the importance of language in contractual migration. Agreements could exist in more than one language, yet a written translation alone does not tell us how fully a worker understood its terms. The document belongs to the wider history of Indian indenture beyond Calcutta.",
+      "cr": "@ra16", "n": "Marked by the Mission: priority supplementary.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M5.3", "slug": "m5-contracts-dsc-0370", "src": "mauritius/DSC_0370.JPG",
+      "t": "Names and marks on an emigration contract",
+      "c": "Names and marks appear on this group contract from 1859 associated with emigration from Madras. These entries show how officials recorded individual acknowledgement of the terms of service. A mark provides evidence of an administrative act, but cannot by itself reveal a migrant's literacy, understanding or freedom of choice.",
+      "cr": "Mahatma Gandhi Institute Indian Immigration Archives, PF series (Immigrant Contract Registers). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: interpretive reserve.", "s": "Caption from the Mission's notes.",
+      "th": ["recruitment", "passes"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M5.4", "slug": "m5-contracts-dsc06690", "src": "mauritius/DSC06690.JPG",
+      "t": "From immigration to registered employment",
+      "c": "In this labour-engagement register, names and numbers appear in repeated entries documenting employment arrangements. Such records show that the machinery of indenture continued after ships reached Mauritius. They now provide historians with traces from which to investigate the working lives of individuals within the colonial economy.",
+      "cr": "Aapravasi Ghat Trust Fund Collection, Engagement List on Sugar Estates. Photograph: the late Dr. Corinne Forest, 2016.",
+      "n": "Marked by the Mission: core. The Mission dates the register to between 1848 and 1870.", "s": "Caption from the Mission's notes.",
+      "th": ["plantations", "passes"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M5.5", "slug": "m5-contracts-pa18", "src": "mauritius/PA18.JPG",
+      "t": "A departure record from Madras",
+      "c": "This record of an individual emigrant refers to departure from Madras for Mauritius. It provides a glimpse of the paperwork through which a person's intended journey was documented before embarkation. The record also reminds us that Calcutta was one of several Indian ports linked to the broader history of indentured labour.",
+      "cr": "National Archives Department, Mauritius, PB series (Protector of Immigrants Office). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: interpretive reserve. The Mission dates the original to 1884.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "ships", "portraits"], "ty": "document", "er": "historic"
+    },
+
+    {
+      "code": "M6.1", "slug": "m6-regulation-ph5-d2-pass-for-employment", "src": "mauritius/PH5_D2-Pass for Employment.JPG",
+      "t": "Employment after punishment",
+      "c": "Issued under colonial legislation, this 'Pass for Employment' records the placement of an immigrant in work after punishment. It connects labour administration with penal sanctions and official control over employment. The document reveals that the history of indenture includes not only recruitment and wages, but also restrictions on workers' choices and movement.",
+      "cr": "@vag", "n": "Marked by the Mission: core. The Mission dates the original to 1888.", "s": "Caption from the Mission's notes.",
+      "th": ["passes", "justice"], "ty": "document", "er": "historic"
+    },
+    {
+      "code": "M6.2", "slug": "m6-regulation-ph5-d3-entries-concerning-particular-vagrants1", "src": "mauritius/PH5_D3-Entries Concerning Particular Vagrants1.JPG",
+      "t": "Refusing work and seeking return to India",
+      "c": "Entries in a colonial register describe an immigrant who was repeatedly dealt with for vagrancy, refused employment and expressed a wish to return to India. Preserved in the language of the authorities, the case also records an individual's resistance to the employment expected of him. It reveals tensions between official labour control and migrants' own wishes.",
+      "cr": "@vag", "n": "Marked by the Mission: priority supplementary. The Mission dates the original to 1890.", "s": "Caption from the Mission's notes.",
+      "th": ["justice", "return", "passes"], "ty": "document", "er": "historic"
+    },
+
+    {
+      "code": "M7.1", "slug": "m7-community-bhaitka-at-sainte-antoine-goodlands-during-the-1940s", "src": "mauritius/Bhaitka at Sainte Antoine-Goodlands during the 1940s.jpg",
+      "t": "Community life beyond the plantation",
+      "c": "This photograph is identified in the collection as a gathering associated with a baitka at Sainte Antoine, Goodlands. It takes the story beyond the voyage and plantation to places where communities maintained forms of sociability, learning and cultural practice. Such spaces formed part of the heritage created by generations living in Mauritius after migration.",
+      "cr": "Carnegie Library Photo Collection. Photographer unknown; copied in 2022. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: core. The Mission dates the original to 1943.", "s": "Caption from the Mission's notes.",
+      "th": ["daily-life", "homes", "schools"], "ty": "photo", "er": "historic"
+    },
+
+    {
+      "code": "M8.1", "slug": "m8-reserve-rimoney", "src": "mauritius/Rimoney.JPG",
+      "t": "Rimoney",
+      "c": "A woman's portrait, filed under the name Rimoney.",
+      "cr": "Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "The Mission's table lists a strip of a register of 1843 as \"Pic 2 Rimoney.JPG\" and marks it research only, not approved for exhibition. The strip is not in the folder; this portrait is. To be checked with the Mission before use.",
+      "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M8.2", "slug": "m8-reserve-dsc01304", "src": "mauritius/DSC01304.JPG",
+      "t": "The official request behind the arrival figures",
+      "c": "Dated 10 November 1838, this Police Department letter forwards a return of Indians introduced into Mauritius between 1 August 1834 and 31 October 1838. It reveals how the colonial authorities compiled and communicated migration figures. Read with the accompanying return, it helps explain the administrative origins of the statistics used to reconstruct early voyages.",
+      "cr": "National Archives Department, Mauritius, HA series (British Colonial Administration). Photograph: Satyendra Peerthum, 2016. Supplied by the Aapravasi Ghat Trust Fund.",
+      "n": "Marked by the Mission: research only, not approved for exhibition.", "s": "Caption from the Mission's notes.",
+      "th": ["arrival"], "ty": "document", "er": "historic"
+    }
+  ]
+}
