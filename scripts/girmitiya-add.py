@@ -244,7 +244,8 @@ def main(batch_path, originals):
         if src.lower().endswith('.mp3'):
             shutil.copyfile(src, out)
         else:
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-codec:a', 'libmp3lame', '-q:a', '4', out], check=True)
+            rate = ['-b:a', e['bitrate']] if e.get('bitrate') else ['-q:a', '4']  # e.g. "64k" for speech
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-codec:a', 'libmp3lame'] + rate + [out], check=True)
         dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True, check=True).stdout
         cr, note = e.get('cr', ''), e.get('n', '')
         if cr.startswith('@'):

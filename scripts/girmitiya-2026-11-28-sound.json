@@ -1,22 +1,54 @@
 {
-  "note": "Recordings added on 28 November 2026 from Voices and Sound in the Mahatma Gandhi Institute's folder (High Commission of India, Port Louis, email of 26 November). Captions are the Institute's own information sheets. Numbers follow the Institute's list of five: M12.2 is held for the children's song film (Chanda Mama Door Ke, a 79 MB .mpg, over the Drive connector's limit). M12.4 and M12.5 are held for the two oral histories: their consent forms, in the same folder, give the recordings to the Institute for academic and research use and keep the speakers' identity confidential unless they agree to be named, so they wait for the Institute's word that they may go on a public page. The consent forms themselves are never published. Run with scripts/girmitiya-add.py.",
+  "note": "Recordings added on 28 November 2026 from Voices and Sound in the Mahatma Gandhi Institute's folder (High Commission of India, Port Louis, email of 26 November). Captions are the Institute's own information sheets. Numbers follow the Institute's list of five: M12.2 is held for the children's song film (Chanda Mama Door Ke, a 79 MB .mpg, over the Drive connector's limit). M12.4 and M12.5 are the two oral histories, added the same day when Ali asked for everything to go in. Their consent forms, in the same folder, give the recordings to the Institute for academic and research use and keep the speakers' identity confidential unless they agree to be named, so each card says that public display is to be confirmed with the Institute. The consent forms themselves are never published. Run with scripts/girmitiya-add.py.",
   "updated": "28 November 2026",
-  "sections": { "M12": "voices and sound" },
-  "credits": {},
+  "sections": {
+    "M12": "voices and sound"
+  },
+  "credits": {
+    "oral": "Recorded by the Department of Bhojpuri, Folklore and Oral Traditions, Mahatma Gandhi Institute, Mauritius. Supplied by the High Commission of India, Port Louis."
+  },
   "sounds": [
     {
-      "code": "M12.1", "slug": "m12-sound-wedding-song-sone-ke-katoriya-mein", "src": "mauritius-mgi-sound/Wedding Song Sone ke katoria-dulhin.mp3",
+      "code": "M12.1",
+      "slug": "m12-sound-wedding-song-sone-ke-katoriya-mein",
+      "src": "mauritius-mgi-sound/Wedding Song Sone ke katoria-dulhin.mp3",
       "t": "Wedding song: Sone Ke Katoriya Mein",
       "c": "A traditional Bhojpuri wedding song celebrating the Haldi ceremony, during which turmeric paste mixed with oil is applied to the bride. The golden bowl symbolises auspiciousness and prosperity, while the comparison of the bride to Princess Sita highlights beauty, purity and traditional feminine virtues. The song describes the participation of different family members, including the priest, mother, aunt and sister-in-law, each taking turns to bless and anoint the bride. It reflects family bonding, collective participation, joy and the transmission of wedding customs across generations. As part of Mauritian Bhojpuri intangible cultural heritage, this song preserves the richness of traditional marriage rituals and the important role of women in maintaining Bhojpuri folk traditions.",
       "cr": "From the album Mangalacharan, produced by the Mahatma Gandhi Institute, Moka, Mauritius, in 2023. Copyright Mahatma Gandhi Institute. Supplied by the High Commission of India, Port Louis.",
-      "n": "", "s": "Caption from the Mission's notes."
+      "n": "",
+      "s": "Caption from the Mission's notes."
     },
     {
-      "code": "M12.3", "slug": "m12-sound-song-of-the-voyage-kamar-mein-dhotiya", "src": "mauritius-mgi-sound/Song of Voyage Kamar Mein Dhotiya.mp3",
+      "code": "M12.3",
+      "slug": "m12-sound-song-of-the-voyage-kamar-mein-dhotiya",
+      "src": "mauritius-mgi-sound/Song of Voyage Kamar Mein Dhotiya.mp3",
       "t": "Song of the voyage: Kamar Mein Dhotiya",
       "c": "A heart wrenching song about the difficult conditions of the immigrants who travelled to Mauritius: with loin cloth tied around and the scriptures wrapped respectfully in a red bundle. Some of our ancestors were sent to Suriname, Trinidad. Brothers got separated during this process. A heart piercing moment for them. They bore the atrocities of the white (whip and sticks were used) and lived a hard life, having stones as pillows. They were called 'Malbar' and 'coolie'. Yet, they helped in making a bright destiny for the island.",
       "cr": "From the album Humni Ke Satrangi Des (Our Rainbow Nation: A Tribute to our Ancestors), produced by the Mahatma Gandhi Institute in 2020. Copyright Mahatma Gandhi Institute. Supplied by the High Commission of India, Port Louis.",
-      "n": "", "s": "Caption from the Mission's notes."
+      "n": "",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "M12.4",
+      "slug": "m12-sound-oral-history-shivrani-durga-prasad",
+      "src": "mauritius-mgi-sound/Oral History Mrs Durga Parsad.wma",
+      "bitrate": "64k",
+      "t": "Oral history: Mrs Shivrani Durga Prasad on her life and Geet Gawai",
+      "c": "Mrs Shivrani narrates her life history, recalling her childhood experiences, marriage and the different stages of her personal journey. She also shares how she gradually developed an interest in Geet Gawai, highlighting the cultural environment and experiences that influenced her involvement in this traditional musical and ceremonial practice. Her testimony provides valuable insight into the transmission of Bhojpuri cultural traditions, women's experiences and the preservation of Mauritian intangible cultural heritage.",
+      "cr": "@oral",
+      "n": "Mrs Shivrani Durga Prasad is of Triolet. The Institute's papers also spell her name Durga Parsad. Her consent form, held by the Institute, covers academic and research use. Public display is to be confirmed with the Institute.",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "M12.5",
+      "slug": "m12-sound-oral-history-shakuntala-ramdhun",
+      "src": "mauritius-mgi-sound/Oral History Mrs Ramdhun.wma",
+      "bitrate": "64k",
+      "t": "Oral history: Mrs Shakuntala Ramdhun on Karwa Chauth",
+      "c": "Mrs Sakun Ramdhun recounts the significance of Karwa Chauth and how she inherited this religious tradition from her mother. She narrates how she subsequently began observing the fast herself and visiting the Shivala, where the priest guided women on the rituals to be performed and the items required for the religious observance. The fast is traditionally broken after sighting the moon at night. She describes Karwa Chauth as one of the most demanding fasting observances among womenfolk, reflecting their devotion, faith and the intergenerational transmission of Hindu religious traditions in Mauritius.",
+      "cr": "@oral",
+      "n": "Mrs Shakuntala Ramdhun is of Fond du Sac. The Institute's note also calls her Sakun Ramdhun. Her consent form, held by the Institute, covers academic and research use. Public display is to be confirmed with the Institute.",
+      "s": "Caption from the Mission's notes."
     }
   ]
 }
