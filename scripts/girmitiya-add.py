@@ -14,6 +14,10 @@ that folder. Run it from the repository root. Running it again with the same
 batch replaces that batch's entries, so a caption can be corrected in the batch
 file and the page rebuilt.
 
+A batch can also carry recordings (a "sounds" list). Each becomes a card with a
+player in the Voices and sound section before the footer, and its audio goes to
+public/media/girmitiya/sound/ (an .mp3 as it is, anything else through ffmpeg).
+
 Order on the wall: pictures first (photographs, postcards, illustrations), then
 papers (documents, panels, books); in each, by country in the order of the
 country buttons, then by catalogue number.
@@ -22,6 +26,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from datetime import datetime
 
@@ -36,6 +42,8 @@ PICTURES = ('photo', 'postcard', 'illustration')
 DATA_OPEN = '<script id="data" type="application/json">'
 WALL_OPEN = '<ul class="wall" id="wall">\n'
 TILE = re.compile(r'<li class="tile".*?</li>', re.S)
+SOUND_OPEN, SOUND_CLOSE = '<!-- sound -->\n', '<!-- /sound -->\n'  # the recordings, before the footer
+HEAR_OPEN, HEAR_CLOSE = '<!-- hear -->', '<!-- /hear -->'  # the link to them, beside the hero's button
 
 
 def esc(s):
@@ -99,6 +107,46 @@ def make_webp(src, img, rotate):
         out.save(os.path.join(MEDIA, folder, img + '.webp'), 'WEBP', quality=quality, method=6)
 
 
+def length(seconds):
+    return '%d min %02d s' % divmod(int(seconds), 60)
+
+
+def sound_html(sounds, labels):
+    """The Voices and sound section: one card for each recording, with a player."""
+    if not sounds:
+        return ''
+    places = []
+    for x in sounds:
+        if labels['country'][x['co']] not in places:
+            places.append(labels['country'][x['co']])
+    cards = []
+    for x in sounds:
+        meta = ' '.join(b for b in [x['s'], 'File: ' + x['f'] if x['f'] else ''] if b)
+        cards.append(
+            '<li class="track" id="%s"><p class="code">%s &#183; %s &#183; %s</p><h3>%s</h3>'
+            '<audio controls preload="metadata" src="/media/girmitiya/sound/%s.mp3"></audio>'
+            '<p class="text">%s</p>%s%s%s</li>'
+            % (x['p'], x['p'], esc(labels['country'][x['co']]), length(x['dur']), esc(x['t']), x['src'], esc(x['c']),
+               '<p class="credit">%s</p>' % esc(x['cr']) if x['cr'] else '',
+               '<p class="credit">%s</p>' % esc(x['n']) if x['n'] else '',
+               '<p class="meta">%s</p>' % esc(meta) if meta else ''))
+    return (
+        '<section class="sound" id="sound" aria-labelledby="sound-title">\n  <div class="wrap">\n'
+        '    <h2 id="sound-title">Voices and sound</h2>\n'
+        '    <p class="lead"><b>%d recording%s</b> from %s, sent with the pictures for the exhibition.</p>\n'
+        '    <ul class="tracks">\n%s\n    </ul>\n  </div>\n</section>\n'
+    ) % (len(sounds), '' if len(sounds) == 1 else 's', list_of(places), '\n'.join(cards))
+
+
+def hear_html(sounds):
+    return '<a class="btn alt" href="#sound">Hear the recordings <span aria-hidden="true">&#8595;</span></a>' if sounds else ''
+
+
+def between(s, a, b):
+    i = s.index(a) + len(a)
+    return i, s.index(b, i)
+
+
 def list_of(names):
     """Fiji, Trinidad and Tobago, and Guyana - the serial comma keeps Trinidad and Tobago together."""
     return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ', and ' + names[-1]
@@ -135,6 +183,15 @@ def main(batch_path, originals):
     for i, (tile, it) in enumerate(zip(tiles, items)):
         if tile_html(i, it, labels, sections[section_key(it['p'])], tile_size(it['img'])) != tile:
             raise SystemExit('would not reproduce the tile of ' + code_of(it) + '; stop')
+    sounds = data.get('sounds', [])
+    if sounds or batch.get('sounds'):
+        if SOUND_OPEN not in s or HEAR_OPEN not in s:
+            raise SystemExit('the page has no place for recordings; stop')
+    if SOUND_OPEN in s:  # and the recordings exactly as they stand
+        i, j = between(s, SOUND_OPEN, SOUND_CLOSE)
+        k, m = between(s, HEAR_OPEN, HEAR_CLOSE)
+        if s[i:j] != sound_html(sounds, labels) or s[k:m] != hear_html(sounds):
+            raise SystemExit('would not reproduce the recordings as they stand; stop')
     before = len(items)
     old_names = list(labels['country'].values())
 
@@ -147,10 +204,10 @@ def main(batch_path, originals):
         letters[c['letter']] = key
     sections.update(batch.get('sections', {}))
     credits = batch.get('credits', {})
-    new_codes = {e['code'] for e in batch['items']}
+    new_codes = {e['code'] for e in batch.get('items', [])}
     items = [it for it in items if it['p'] not in new_codes]  # a re-run replaces the batch
     added = 0
-    for e in batch['items']:
+    for e in batch.get('items', []):
         letter, _, _ = number(e['code'])
         co = letters[letter]
         if section_key(e['code']) not in sections:
@@ -178,6 +235,30 @@ def main(batch_path, originals):
             })
             added += 1
 
+    # recordings: an .mp3 is copied as it is, anything else is converted (needs ffmpeg)
+    for e in batch.get('sounds', []):
+        letter, _, _ = number(e['code'])
+        src = os.path.join(originals, e['src'])
+        os.makedirs(os.path.join(MEDIA, 'sound'), exist_ok=True)
+        out = os.path.join(MEDIA, 'sound', e['slug'] + '.mp3')
+        if src.lower().endswith('.mp3'):
+            shutil.copyfile(src, out)
+        else:
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-codec:a', 'libmp3lame', '-q:a', '4', out], check=True)
+        dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True, check=True).stdout
+        cr, note = e.get('cr', ''), e.get('n', '')
+        if cr.startswith('@'):
+            cr = credits[cr[1:]]
+        if note.startswith('@'):
+            note = batch['notes'][note[1:]]
+        sounds = [x for x in sounds if x['p'] != e['code']] + [{
+            'p': e['code'], 't': e['t'], 'c': e.get('c', ''), 'cr': cr, 'n': note, 's': e.get('s', ''),
+            'f': e.get('f', os.path.basename(e['src'])), 'co': letters[letter], 'dur': int(float(dur)), 'src': e['slug'],
+        }]
+    sounds.sort(key=lambda x: number(x['p'])[1:])
+    if {x['p'] for x in sounds} & {it['p'] for it in items}:
+        raise SystemExit('a recording and a picture share a catalogue number')
+
     order = list(labels['country'])
     def key(it):
         letter, sec, plate = number(it['p'])
@@ -192,6 +273,8 @@ def main(batch_path, originals):
 
     # --- write the page ---
     data['items'] = items
+    if sounds:
+        data['sounds'] = sounds
     wall = '\n'.join(tile_html(i, it, labels, sections[section_key(it['p'])], tile_size(it['img'])) for i, it in enumerate(items)) + '\n'
     s = s[:a] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + s[b:]
     w0 = s.index(WALL_OPEN) + len(WALL_OPEN)
@@ -212,8 +295,13 @@ def main(batch_path, originals):
         shown = re.search(r'<p>Updated ([^.<]+)\.', s)
         if day(batch['updated']) > day(shown.group(1)):
             s = s[:shown.start(1)] + batch['updated'] + s[shown.end(1):]
+    if SOUND_OPEN in s:
+        i, j = between(s, SOUND_OPEN, SOUND_CLOSE)
+        s = s[:i] + sound_html(sounds, labels) + s[j:]
+        i, j = between(s, HEAR_OPEN, HEAR_CLOSE)
+        s = s[:i] + hear_html(sounds) + s[j:]
     open(PAGE, 'w', encoding='utf-8').write(s)
-    print('%d pictures before, %d added, %d now' % (before, added, len(items)))
+    print('%d pictures before, %d added, %d now; %d recordings' % (before, added, len(items), len(sounds)))
 
 
 if __name__ == '__main__':
