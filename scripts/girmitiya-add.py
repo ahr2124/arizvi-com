@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 
 from PIL import Image, ImageOps
 
@@ -156,7 +157,10 @@ def main(batch_path, originals):
             raise SystemExit('no section name for ' + e['code'])
         cr = e.get('cr', '')
         if cr.startswith('@'):
-            cr = credits[cr[1:]]
+            cr = credits[cr[1:]]  # "@name" stands for a credit line the batch file spells out once
+        note = e.get('n', '')
+        if note.startswith('@'):
+            note = batch['notes'][note[1:]]  # and the same for a note
         pages = e.get('pages') or [{'src': e['src'], 't': e['t'], 'th': e['th']}]
         for k, pg in enumerate(pages, 1):
             many = len(pages) > 1
@@ -168,7 +172,7 @@ def main(batch_path, originals):
                     raise SystemExit('unknown subject %s on %s' % (t, e['code']))
             items.append({
                 'p': e['code'], 'pg': k if many else 0, 'np': len(pages),
-                'dt': e.get('dt', pg['t']), 't': pg['t'], 'c': e.get('c', ''), 'cr': cr, 'n': e.get('n', ''),
+                'dt': e.get('dt', pg['t']), 't': pg['t'], 'c': e.get('c', ''), 'cr': cr, 'n': note,
                 's': e.get('s', ''), 'f': e.get('f', os.path.basename(pg['src'])),
                 'co': co, 'th': th, 'ty': e['ty'], 'er': e['er'], 'img': img,
             })
@@ -203,8 +207,11 @@ def main(batch_path, originals):
         s = swap(s, '^#([%s]\\d+' % old_letters, '^#([%s]\\d+' % ''.join(letters))
     s = swap(s, 'content="%d pictures from ' % before, 'content="%d pictures from ' % len(items))
     s = swap(s, '<b>%d pictures</b>' % before, '<b>%d pictures</b>' % len(items))
-    if batch.get('updated'):
-        s = re.sub(r'<p>Updated [^.<]+\.', '<p>Updated %s.' % batch['updated'], s, count=1)
+    if batch.get('updated'):  # the date only moves forward, so an older batch can be run again
+        day = lambda x: datetime.strptime(x, '%d %B %Y')
+        shown = re.search(r'<p>Updated ([^.<]+)\.', s)
+        if day(batch['updated']) > day(shown.group(1)):
+            s = s[:shown.start(1)] + batch['updated'] + s[shown.end(1):]
     open(PAGE, 'w', encoding='utf-8').write(s)
     print('%d pictures before, %d added, %d now' % (before, added, len(items)))
 
