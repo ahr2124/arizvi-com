@@ -20,13 +20,16 @@ export default defineConfig({
     // The Tulane and Bucknell pages are hidden again (Ali, 17 Nov 2026: "Turn off both Tulane and Bucknell sub sites").
     // Their files sit in src/pages/_tulane and src/pages/_bucknell, which Astro leaves out of the build, and their old
     // addresses land on /teaching/. To bring one back, rename its folder and take its lines out, and only at his word.
-    // The Bucknell class itself is live at /meowdle (Ali, 22 Nov 2026: "ok meowdle can go live"), so /bucknell and the
-    // ANOP 102 pages land there; Meowdle is ANOP 102.
     // /tulane/ is the class page for the Tulane campus visit (public/tulane/index.html, live since 24 Nov 2026), so it
     // has no redirect here; the old Tulane pages stay in src/pages/_tulane, out of the build.
-    '/bucknell/': '/meowdle/',
-    '/bucknell/anop-102/': '/meowdle/',
-    '/bucknell/anop-102/pack/': '/meowdle/',
+    // /bucknell/ is the class page for the Bucknell campus visit, made the way /tulane is (public/bucknell/index.html;
+    // Ali, 28 Nov 2026: "Lets make it arizvi.com/bucknell"), so it has no redirect here either. Meowdle, the mock Moodle
+    // that was live at /meowdle from 22 Nov, still taught the earlier lesson, so it came off the site the same day and
+    // sits in src/pages/_meowdle, out of the build. /meowdle, and the ANOP 102 pages that used to land on it, now land on
+    // /bucknell/: the deck printed arizvi.com/meowdle until 28 Nov.
+    '/meowdle/': '/bucknell/',
+    '/bucknell/anop-102/': '/bucknell/',
+    '/bucknell/anop-102/pack/': '/bucknell/',
     '/bucknell/anop-302/': '/teaching/',
     '/bucknell/anop-302/pack/': '/teaching/',
     '/bucknell/anop-330/': '/teaching/',

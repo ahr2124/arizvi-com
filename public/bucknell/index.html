@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Multiple linear regression for business decisions | Ali Rizvi</title>
+<meta name="description" content="The class page for Multiple linear regression for business decisions: the class workbook of 763 LEGO sets, to open or to copy.">
+<link rel="canonical" href="https://arizvi.com/bucknell/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One file, like /tulane. The class page for the Bucknell campus visit: two buttons. Button 1 opens the class workbook,
+   view only; button 2 makes a copy of it to work in, for the pair activity. Both are links to Google and send nothing,
+   so the page has no script. The look is /tulane's: one typeface, black on white, and the site's Bucknell highlighter
+   (#FFB878, pale #FFEBD9, the tones in global.css), always behind black text. */
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+:root {
+  --font: 'Cooper Hewitt', Helvetica, Arial, sans-serif;
+  --max: 1100px;
+  --pad: 20px;
+  --hl: #FFB878;
+  --hl-soft: #FFEBD9;
+}
+@media (min-width: 768px) { :root { --pad: 48px; } }
+* { box-sizing: border-box; }
+html { background: #fff; color: #000; font-family: var(--font); font-weight: 400; font-size: 18px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.container { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.muted { color: rgba(0, 0, 0, 0.6); }
+.small { font-size: 15px; }
+.code { margin: 1.75rem 0 0; }
+/* Header: the site's mark and name */
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 4px solid var(--hl); }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand .mark-link { display: block; line-height: 0; }
+.brand .mark { width: 28px; height: 28px; display: block; }
+.wordmark { font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; line-height: 28px; text-decoration: none; position: relative; top: 1px; }
+/* Opening */
+.intro { padding-top: clamp(1.75rem, 6vw, 3.5rem); }
+h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0; max-width: 16ch; }
+mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inherit; padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lede { margin: 1rem 0 0; max-width: 46ch; }
+/* The two buttons */
+.tiles { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.tiles li { display: flex; }
+.tile { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 14px 16px; border: 2px solid #000; background: #fff; text-decoration: none; }
+.tile:hover { background: var(--hl-soft); }
+.tile .num { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--hl); font-weight: 600; font-size: 22px; }
+.tile .what { display: flex; flex-direction: column; min-width: 0; }
+.tile .name { font-weight: 600; font-size: 21px; line-height: 1.2; }
+.tile .sub { font-size: 15px; color: rgba(0, 0, 0, 0.6); }
+/* Footer: the site's black band */
+.site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
+.site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
+.site-footer .home { margin: 1.5rem 0 0; }
+.site-footer .wordmark { top: 0; }
+.site-footer a:focus-visible { outline-color: #fff; }
+@media print { .site-footer { background: none; color: #000; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="site-header">
+    <div class="brand">
+      <a class="mark-link" href="https://arizvi.com/attitude/" aria-label="About the mark"><img class="mark" src="/media/mark.svg" alt="" width="28" height="28"></a>
+      <a class="wordmark" href="https://arizvi.com/">Ali Rizvi</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The two buttons, in the order the class uses them: open the workbook, then make your own copy. -->
+    <section class="view">
+      <div class="intro">
+        <h1>Multiple linear regression for <mark>business decisions</mark></h1>
+        <p class="lede">Tap a button when we get to it in class. Button 2 makes your own copy to work in.</p>
+      </div>
+      <ul class="tiles">
+        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=2108310102#gid=2108310102" target="_blank" rel="noopener"><span class="num">1</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
+        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num">2</span><span class="what"><span class="name">Make a copy of the workbook</span><span class="sub">To your Google account</span></span></a></li>
+      </ul>
+      <p class="code small muted">Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>The sets and prices are real: LEGO's own US prices for 763 sets on sale from 2018 to 2020, priced $300 or less, from OpenIntro's lego_population data. LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this class.</p>
+    <p class="home"><a class="wordmark" href="https://arizvi.com/">arizvi.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
