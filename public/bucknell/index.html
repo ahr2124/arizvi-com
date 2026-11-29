@@ -32,19 +32,20 @@
 @media (min-width: 768px) { :root { --pad: 48px; } }
 * { box-sizing: border-box; }
 html { background: #fff; color: #000; font-family: var(--font); font-weight: 400; font-size: 18px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
-body { margin: 0; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+/* The black footer sits at the foot of the window even when the page is short. */
+body > .container { flex: 1 0 auto; width: 100%; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
 .container { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
 .muted { color: rgba(0, 0, 0, 0.6); }
 .small { font-size: 15px; }
 .code { margin: 1.75rem 0 0; }
-/* Header: the site's mark and name */
+/* Header: the site's mark */
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 4px solid var(--hl); }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand .mark-link { display: block; line-height: 0; }
 .brand .mark { width: 28px; height: 28px; display: block; }
-.wordmark { font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; line-height: 28px; text-decoration: none; position: relative; top: 1px; }
 /* Opening */
 .intro { padding-top: clamp(1.75rem, 6vw, 3.5rem); }
 h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0; max-width: 16ch; }
@@ -63,8 +64,7 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 /* Footer: the site's black band */
 .site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
 .site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
-.site-footer .home { margin: 1.5rem 0 0; }
-.site-footer .wordmark { top: 0; }
+.site-footer p:last-child { margin-bottom: 0; }
 .site-footer a:focus-visible { outline-color: #fff; }
 @media print { .site-footer { background: none; color: #000; } }
 </style>
@@ -74,7 +74,6 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   <header class="site-header">
     <div class="brand">
       <a class="mark-link" href="https://arizvi.com/attitude/" aria-label="About the mark"><img class="mark" src="/media/mark.svg" alt="" width="28" height="28"></a>
-      <a class="wordmark" href="https://arizvi.com/">Ali Rizvi</a>
     </div>
   </header>
 
@@ -97,7 +96,6 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 <footer class="site-footer">
   <div class="container">
     <p>The sets and prices are real: LEGO's own US prices for 763 sets on sale from 2018 to 2020, priced $300 or less, from <a href="https://www.openintro.org/data/index.php?data=lego_population">OpenIntro's lego_population data</a>. LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this class.</p>
-    <p class="home"><a class="wordmark" href="https://arizvi.com/">arizvi.com</a></p>
   </div>
 </footer>
 </body>
