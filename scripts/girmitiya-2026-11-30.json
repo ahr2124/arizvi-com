@@ -1,21 +1,43 @@
 {
-  "note": "Pictures added on 30 November 2026: the first of Réunion, from the folder the Consulate General of India in Saint-Denis sent that day (forwarded by Babu). Section numbers follow the Consulate's own serial numbers, which are those of the curator's list: R3 passes and agreements, R4 archival photographs, R5 an estate dwelling, R6 women, R7 objects, R8 voices and sound, R9 the communities today, R10 path breakers, R11 families, R12 the Lazaret de la Grande Chaloupe. This batch holds the first booklet of R3 and all of R5. Numbers are held for the rest of R3: R3.2 Solaka Somaka, R3.3 Mounoussamy's contract, R3.4 Ouny Soupol, R3.5 Ragoubire, R3.6 the 1863 list of emigrants, R3.7 the residence permit registers. The section names carry 'reunion' so a search without the accent finds them. Run with scripts/girmitiya-add.py.",
+  "note": "Réunion, added on 30 November 2026 from the folder the Consulate General of India in Saint-Denis sent that day (forwarded by Babu). Section numbers follow the Consulate's own serial numbers, which are those of the curator's list: R3 passes and agreements, R4 archival photographs, R5 an estate dwelling, R6 women, R7 objects, R8 voices and sound, R9 the communities today, R10 path breakers, R11 families, R12 the Lazaret de la Grande Chaloupe. R3.1 and R5 went in first, through the Drive connector; the rest came from the whole folder as a zip, unpacked outside the repository. The PDFs were turned into pictures at 170 dpi. Consent forms, the handwritten note on the bracelet and the two emails filed as consent are left out and never go in the repository. The words of the songs are left out; each card gives the Consulate's gist in English. Stéphane Bonne's folder holds no picture; his note is in R6.29. The section names carry 'reunion' so a search without the accent finds them. This file is written by a script kept outside the repository. Run with scripts/girmitiya-add.py.",
   "updated": "30 November 2026",
   "countries": {
-    "reunion": {"label": "Réunion", "letter": "R"}
+    "reunion": {
+      "label": "Réunion",
+      "letter": "R"
+    }
   },
   "sections": {
     "R3": "passes and agreements reunion",
-    "R5": "an estate dwelling reunion"
+    "R4": "archival photographs reunion",
+    "R5": "an estate dwelling reunion",
+    "R6": "women reunion",
+    "R7": "objects reunion",
+    "R8": "voices and sound reunion",
+    "R9": "the communities today reunion",
+    "R10": "path breakers reunion",
+    "R11": "families reunion",
+    "R12": "the lazaret de la grande chaloupe reunion"
   },
   "credits": {
     "adr": "Archives départementales de La Réunion. Supplied by the Consulate General of India, Saint-Denis.",
     "batou": "Photograph: Bernard Batou. Supplied by the Consulate General of India, Saint-Denis.",
-    "cgi": "Supplied by the Consulate General of India, Saint-Denis."
+    "cgi": "Supplied by the Consulate General of India, Saint-Denis.",
+    "stella": "Stella Matutina Museum, exhibition « Les engagés du sucre à La Réunion », Musée Stella Matutina, 2025. Supplied by the Consulate General of India, Saint-Denis.",
+    "madoi": "MADOI (musée des Arts décoratifs de l'océan Indien), exhibition « Les engagés du sucre à La Réunion », Musée Stella Matutina, 2025. Supplied by the Consulate General of India, Saint-Denis.",
+    "armoudom": "Collection of Mrs Sabine Armoudom-Paulic, Saint-Paul. Photographed for the Consulate General of India, Saint-Denis.",
+    "thali": "Ramsamy family collection. Supplied by Coraline Ranganayaguy through the Consulate General of India, Saint-Denis.",
+    "minien": "Private collection of Mr Daniel Minienpoullé. Supplied by the Consulate General of India, Saint-Denis.",
+    "glass": "Private family temple of Ranganayaguy, Saint-André; private collection. Photograph: Coraline Ranganayaguy, 2005. Supplied by the Consulate General of India, Saint-Denis.",
+    "bonne": "Personal collection of Stéphane Bonne, Brahmacari Yogesh. Supplied by the Consulate General of India, Saint-Denis.",
+    "marimoutou": "Personal collection of Michelle André Marimoutou. Supplied by the Consulate General of India, Saint-Denis.",
+    "atelier": "Atelier des Patrimoines de l'océan Indien. Supplied by the Consulate General of India, Saint-Denis."
   },
   "notes": {
     "nosource": "The Consulate gives no photographer or source for this picture.",
-    "still": "The Consulate gives no photographer or source for this picture. It is a small file, about 900 pixels wide."
+    "still": "The Consulate gives no photographer or source for this picture. It is a small file, about 900 pixels wide.",
+    "views": "One of several photographs of the same piece.",
+    "consent": "The contributor's consent form for the exhibition is held by the Consulate General."
   },
   "items": [
     {
@@ -29,15 +51,80 @@
       "ty": "document",
       "er": "historic",
       "pages": [
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_002.jpg", "t": "Cover of the booklet", "th": ["passes", "women"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_003.jpg", "t": "First page: name, age, arrival and registration", "th": ["passes", "women", "arrival"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_004.jpg", "t": "Pages 2 and 3: heirs, and the terms of engagement", "th": ["passes", "women"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_005.jpg", "t": "Pages 4 and 5: the international convention of 1861", "th": ["passes"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_006.jpg", "t": "Pages 6 and 7: the decree of 27 August 1887", "th": ["passes"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_007.jpg", "t": "Page 8: employer, and engagements year by year", "th": ["passes", "women", "plantations"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_008.jpg", "t": "Engagements entered by hand, with revenue stamps", "th": ["passes", "women", "plantations"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_009.jpg", "t": "Further engagements, with revenue stamps", "th": ["passes", "women", "plantations"]},
-        {"src": "reunion/3-1/FRAD974_12_M_067_008_010.jpg", "t": "Last entries", "th": ["passes", "women"]}
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_002.jpg",
+          "t": "Cover of the booklet",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_003.jpg",
+          "t": "First page: name, age, arrival and registration",
+          "th": [
+            "passes",
+            "women",
+            "arrival"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_004.jpg",
+          "t": "Pages 2 and 3: heirs, and the terms of engagement",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_005.jpg",
+          "t": "Pages 4 and 5: the international convention of 1861",
+          "th": [
+            "passes"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_006.jpg",
+          "t": "Pages 6 and 7: the decree of 27 August 1887",
+          "th": [
+            "passes"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_007.jpg",
+          "t": "Page 8: employer, and engagements year by year",
+          "th": [
+            "passes",
+            "women",
+            "plantations"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_008.jpg",
+          "t": "Engagements entered by hand, with revenue stamps",
+          "th": [
+            "passes",
+            "women",
+            "plantations"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_009.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "women",
+            "plantations"
+          ]
+        },
+        {
+          "src": "reunion/3-1/FRAD974_12_M_067_008_010.jpg",
+          "t": "Last entries",
+          "th": [
+            "passes",
+            "women"
+          ]
+        }
       ]
     },
     {
@@ -49,7 +136,10 @@
       "cr": "@cgi",
       "n": "@nosource",
       "s": "Caption from the Mission's file name and notes.",
-      "th": ["homes", "places"],
+      "th": [
+        "homes",
+        "places"
+      ],
       "ty": "photo",
       "er": "recent"
     },
@@ -62,7 +152,11 @@
       "cr": "@cgi",
       "n": "@still",
       "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
-      "th": ["homes", "daily-life", "places"],
+      "th": [
+        "homes",
+        "daily-life",
+        "places"
+      ],
       "ty": "photo",
       "er": "recent"
     },
@@ -75,7 +169,10 @@
       "cr": "@cgi",
       "n": "@still",
       "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
-      "th": ["homes", "places"],
+      "th": [
+        "homes",
+        "places"
+      ],
       "ty": "photo",
       "er": "recent"
     },
@@ -88,7 +185,10 @@
       "cr": "@cgi",
       "n": "@nosource",
       "s": "Caption from the Mission's notes.",
-      "th": ["homes", "places"],
+      "th": [
+        "homes",
+        "places"
+      ],
       "ty": "photo",
       "er": "recent"
     },
@@ -100,7 +200,10 @@
       "c": "Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne.",
       "cr": "@batou",
       "s": "Caption from the Mission's file name.",
-      "th": ["homes", "places"],
+      "th": [
+        "homes",
+        "places"
+      ],
       "ty": "photo",
       "er": "recent"
     },
@@ -112,9 +215,2026 @@
       "c": "Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne.",
       "cr": "@batou",
       "s": "Caption from the Mission's file name.",
-      "th": ["homes", "places", "plantations"],
+      "th": [
+        "homes",
+        "places",
+        "plantations"
+      ],
       "ty": "photo",
       "er": "recent"
+    },
+    {
+      "code": "R3.2",
+      "slug": "r3-passes-solaka-somaka",
+      "dt": "Work booklet (livret) of Solaka Somaka",
+      "c": "The work booklet of Solaka Somaka, entered in it as Malabar. The Consulate's note gives her age at enlistment as 10 years in 1881, her arrival as 13 July 1874 and her ship as Le Berryer, C. Berger. She was entered in the service record of the commune of Sainte-Suzanne under No. 1081 and in the general register under No. 114587. R3.1 sets out what a work booklet records.",
+      "cr": "@adr",
+      "n": "Archive reference in the file names: FRAD974 12 M 067 037. The dates are as the Consulate gives them.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_001.jpg",
+          "t": "Cover of the booklet",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_002.jpg",
+          "t": "First page: name, age, arrival and registration",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_003.jpg",
+          "t": "Pages 2 and 3: heirs, and the terms of engagement",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_004.jpg",
+          "t": "The laws on indenture, printed in the booklet",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_005.jpg",
+          "t": "Employer, and the first engagements",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_006.jpg",
+          "t": "Engagements entered by hand, with revenue stamps",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_007.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/2 - Solaka Somaka/FRAD974_12_M_067_037_008.jpg",
+          "t": "Last entries, with revenue stamps",
+          "th": [
+            "passes",
+            "women"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R3.3",
+      "slug": "r3-passes-engagement-of-mounoussamy",
+      "dt": "Contract of engagement of Mounoussamy",
+      "c": "Contract of engagement of Mounoussamy, son of Appasamy, aged 22 and residing in Madras. The Consulate's note dates it 20 June 1861: he appeared before Jean Burguez, immigration agent at Pondicherry, and declared that he freely and willingly agreed to leave for Réunion under the contract presented by Messrs Eaton, Erny and Company, for the plantation owner to whom he would be assigned on arrival. Contracts signed in the countries of origin refer mainly to two legislative texts of 1852 and 1860 which, with the 1860 convention and the decree of 1887, form a code of indentured labour. Under the Franco-British convention, contracts signed in India had to specify the duration of the indenture, the working days and hours, wages, food rations and medical care. The note adds that everyday reality often departed from these texts, most often to the advantage of the employers.",
+      "cr": "@adr",
+      "n": "Archive reference in the file names: FRAD974 12 M 064.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/3 - Mounoussamy/Contrat d_engagement Mounoussamy - page 1 -FRAD974_12_M_064_001.jpg",
+          "t": "Contract of engagement, page 1",
+          "th": [
+            "passes",
+            "recruitment"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/3 - Mounoussamy/Contrat d_engagement Mounoussamy - page 2 - FRAD974_12_M_064_002.jpg",
+          "t": "Contract of engagement, page 2",
+          "th": [
+            "passes",
+            "recruitment"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R3.4",
+      "slug": "r3-passes-ouny-soupol",
+      "dt": "Work booklet (livret) of Ouny Soupol",
+      "c": "The work booklet of Ouny (F.) Soupol, from Calcutta, aged 10 at enlistment in 1861. She arrived on 10 July 1861 on the ship the Consulate's note names as L'Arobay, and was entered in the register of the commune of Saint-Benoît under No. 22578 and in the general register under No. 4193. Distinguishing marks: height 1.30 m, a slight mark at the corner of the right eye. She married Rangassamy Ramsamy (registration number 34,854) in 1878, with whom she had four children: Louisin, Joseph Raoul, Marie-Annette and Georges Auguste. She entered into an indenture as a domestic servant in Sainte-Rose, and later worked as a cultivator in Saint-Benoît. Her last indenture dates from 1907, for a period of two years. R3.1 sets out what a work booklet records.",
+      "cr": "@adr",
+      "n": "The files are named Image002 to Image010.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image002.jpg",
+          "t": "First page: name, age, arrival and registration",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image003.jpg",
+          "t": "Page 2: last residence and heirs",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image004.jpg",
+          "t": "Page 3: the terms of engagement",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image005.jpg",
+          "t": "The laws on indenture, printed in the booklet",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image006.jpg",
+          "t": "Employer, and the first engagements",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image007.jpg",
+          "t": "Engagements entered by hand, with revenue stamps",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image008.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image009.jpg",
+          "t": "Further engagements, with an office stamp",
+          "th": [
+            "passes",
+            "women"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/4 - Ouny Soupol - Indentured Labourer_s Booklet - Source -Archives départementales de La Réunion/Image010.jpg",
+          "t": "Last entries, with the booklet's label",
+          "th": [
+            "passes",
+            "women"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R3.5",
+      "slug": "r3-passes-ragoubire-son-of-bagny-biray",
+      "dt": "Work booklet (livret) of Ragoubire, son of Bagny Biray",
+      "c": "The work booklet of Ragoubire, son of Bagny Biray (originally from Calcutta, no. 8614), born on 7 February 1881 in Saint-Benoît. He entered into an indenture in 1893, at the age of 12 and a half, with his mother's consent, to work as a cultivator in Sainte-Rose. In 1909 he absconded from his employer (parti marron) and remained away until January 1911; he was required to repay the 19 francs and 20 centimes owed to his last employer. His registration was cancelled on 10 February 1911 under the law of 26 June 1889, which granted French nationality to any individual born in France to a foreign parent and residing in France on reaching the age of majority. R3.1 sets out what a work booklet records.",
+      "cr": "@adr",
+      "n": "Archive reference in the file names: FRAD974 12 M 068 046.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_001.jpg",
+          "t": "Cover of the booklet",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_002.jpg",
+          "t": "First page: name, age, birth and registration",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_003.jpg",
+          "t": "Pages 2 and 3: heirs, and the terms of engagement",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_004.jpg",
+          "t": "The laws on indenture, printed in the booklet",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_005.jpg",
+          "t": "The laws on indenture, continued",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_006.jpg",
+          "t": "Employer, and the first engagements",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_007.jpg",
+          "t": "Engagements entered by hand, with revenue stamps",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_008.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_009.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_010.jpg",
+          "t": "Further engagements, with revenue stamps",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_011.jpg",
+          "t": "Later entries",
+          "th": [
+            "passes",
+            "children"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/5 - Ragoubire, son of Bagny Biray -  - Indentured Labourer_s Booklet - Source - Archives départementales de La Réunion/FRAD974_12_M_068_046_012.jpg",
+          "t": "Last entries",
+          "th": [
+            "passes",
+            "children"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R3.6",
+      "slug": "r3-passes-list-of-emigrants-who-arrived-aboard-the-canova-",
+      "dt": "List of emigrants who arrived aboard the Canova, 1863",
+      "c": "Register of engagés: the list of Indian immigrants who arrived in Réunion in 1863 aboard the Canova. It includes single women and men, married couples, widows with children, and siblings, with passport number, names, father's name, age, distinguishing marks and observations.",
+      "cr": "@adr",
+      "n": "Archive reference in the file names: FRAD974 12 M 063.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/6 - List of Emigrants came to Reunion in 1863 - Source -Archives départementales de La Réunion/FRAD974_12_M_063_003.jpg",
+          "t": "Sheet 1 of the list",
+          "th": [
+            "passes",
+            "ships",
+            "arrival"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/6 - List of Emigrants came to Reunion in 1863 - Source -Archives départementales de La Réunion/FRAD974_12_M_063_004.jpg",
+          "t": "Sheet 2 of the list",
+          "th": [
+            "passes",
+            "ships",
+            "arrival"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/6 - List of Emigrants came to Reunion in 1863 - Source -Archives départementales de La Réunion/FRAD974_12_M_063_005.jpg",
+          "t": "Sheet 3 of the list",
+          "th": [
+            "passes",
+            "ships",
+            "arrival"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/6 - List of Emigrants came to Reunion in 1863 - Source -Archives départementales de La Réunion/FRAD974_12_M_063_006.jpg",
+          "t": "Sheet 4 of the list",
+          "th": [
+            "passes",
+            "ships",
+            "arrival"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R3.7",
+      "slug": "r3-passes-extracts-from-the-registers-of-residence-permit-",
+      "dt": "Extracts from the registers of residence permit taxes",
+      "c": "Extracts, with photographs, from the registers of residence permit taxes paid by foreign workers who were free or had been released from their indenture, with references to their former registration numbers. The residence permit gave indentured labourers a means of leaving their status, with greater freedom in their movements, economic activities and ways of life. Very difficult to obtain from the colonial administration, it changed the status of immigrants and opened the way to naturalisation. Initially temporary, it could become permanent after three or five years, subject to strict obligations imposed by the colonial authorities.",
+      "cr": "@adr",
+      "n": "Archive references in the file names: FRAD974 04 M 205 and 04 M 207.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_205_012.jpg",
+          "t": "Register sheet 1",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_205_028.jpg",
+          "t": "Register sheet 2",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_205_029 (1).jpg",
+          "t": "Register sheet 3",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_070.jpg",
+          "t": "Register sheet 4",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_131.jpg",
+          "t": "Register sheet 5",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_132.jpg",
+          "t": "Register sheet 6",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_133.jpg",
+          "t": "Register sheet 7",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_181.jpg",
+          "t": "Register sheet 8",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_182.jpg",
+          "t": "Register sheet 9",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_215.jpg",
+          "t": "Register sheet 10",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_216.jpg",
+          "t": "Register sheet 11",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-all/PBD 2027/Sl no. 3 - Passes and agreements/7 - Extracts (with photographs) from the registers of residence permit taxes - Source - Archives départementales de La Réunion/FRAD974_04_M_207_221.jpg",
+          "t": "Register sheet 12",
+          "th": [
+            "passes",
+            "portraits"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R4.1",
+      "slug": "r4-archival-camp-grande-ravine-estate",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Estate lines and Homes/Camp at the Grande-Ravine Estate, Trois-Bassins, circa 1906.jpg",
+      "t": "Camp at the Grande-Ravine Estate, Trois-Bassins, circa 1906",
+      "c": "Camp at the Grande-Ravine Estate, Trois-Bassins, circa 1906.",
+      "cr": "@adr",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "homes",
+        "plantations",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R4.2",
+      "slug": "r4-archival-sugarcane-harvest-grande-ravine",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/1. Sugarcane harvest on the Grande-Ravine Estate, Trois-Bassins, circa 1906,.jpg",
+      "t": "Sugarcane harvest on the Grande-Ravine Estate, Trois-Bassins, circa 1906",
+      "c": "Sugarcane harvest on the Grande-Ravine Estate, Trois-Bassins, circa 1906.",
+      "cr": "@adr",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "plantations"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R4.3",
+      "slug": "r4-archival-women-spreading-bagasse",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/2. Women spreading bagasse in the courtyard of the Grande-Ravine sugar factory, circa 1906.jpg",
+      "t": "Women spreading bagasse at the Grande-Ravine sugar factory",
+      "c": "Women spreading bagasse in the courtyard of the Grande-Ravine sugar factory.",
+      "cr": "@adr",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "mills",
+        "women",
+        "plantations"
+      ],
+      "ty": "photo",
+      "er": "historic",
+      "n": "The file name dates the picture circa 1906; the Consulate's description says circa 1903."
+    },
+    {
+      "code": "R4.4",
+      "slug": "r4-archival-stella-matutina-1",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella -  3.1.jpeg",
+      "t": "Mill machinery with a large flywheel, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.5",
+      "slug": "r4-archival-stella-matutina-2",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.2.jpeg",
+      "t": "Hut of cane straw in the museum grounds, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.6",
+      "slug": "r4-archival-stella-matutina-3",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.3.jpeg",
+      "t": "Stone furnace with two vats, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.7",
+      "slug": "r4-archival-stella-matutina-4",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.4.jpeg",
+      "t": "Stone furnace and vat, second view, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.8",
+      "slug": "r4-archival-stella-matutina-5",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.5.jpeg",
+      "t": "Flywheel in the museum grounds, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.9",
+      "slug": "r4-archival-stella-matutina-6",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.6.jpeg",
+      "t": "Steam engine with its flywheel, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.10",
+      "slug": "r4-archival-stella-matutina-7",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Fields and Mills/Musée Stella 3.7.jpeg",
+      "t": "Plough in the museum grounds, Stella Matutina",
+      "c": "One of seven photographs from the Stella Matutina sugar cane mill, now converted into a museum.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "mills",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.11",
+      "slug": "r4-archival-those-who-return",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Ship and the Landing Places/Those Who Return.jpg",
+      "t": "Those who return",
+      "c": "Repatriation was free of charge and formed part of the conditions of the indenture contract. Many indentured labourers discovered at the end of their contracts that their departure was delayed because of additional days owed to their employers, either for unauthorised absence or because unpaid fines had been converted into days of work. They were then sent to the colony's disciplinary workshops to carry out roadworks, or were made to work for their employer. When repatriation was possible, the efforts made by employers and the administration were rather limited. Very often it was the colonial budget that bore the cost of the employers' failures.",
+      "cr": "@adr",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "return",
+        "ships"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R4.12",
+      "slug": "r4-archival-indian-festival-saint-paul",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/1. Indian Festival around 1900.jpg",
+      "t": "Saint-Paul, Indian festival, around 1900",
+      "c": "Saint-Paul, Indian festival, around 1900. The temple walls on the ground floor are visible. On the second floor, they are made of coconut leaves woven together. The use of plant-based materials is common in the architecture of the first Hindu cultural buildings.",
+      "cr": "@stella",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "postcard",
+      "er": "historic",
+      "n": "Collection: Stella Matutina Museum, inventory no. 293CEV4."
+    },
+    {
+      "code": "R4.13",
+      "slug": "r4-archival-pongole-festival-beaufonds",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/2. Pongole Festival .jpg",
+      "t": "Pongole festival, Beaufonds sugar refinery",
+      "c": "Pongole festival at the Beaufonds sugar refinery.",
+      "cr": "@adr",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "faith",
+        "music",
+        "mills"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R4.14",
+      "slug": "r4-archival-zano-crown-bal-tamoul",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/3. Zano crown worn in the early 20th century by a Bal Tamoul performer.jpg",
+      "t": "Zano crown worn by a Bal Tamoul performer, early 20th century",
+      "c": "Zano crown worn in the early 20th century by a Bal Tamoul performer. Source: Stella Matutina Museum.",
+      "cr": "@madoi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "music",
+        "faith",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R4.15",
+      "slug": "r4-archival-bal-tamoul-1",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.1.jpeg",
+      "t": "Bal Tamoul headdress pieces in blue",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.16",
+      "slug": "r4-archival-bal-tamoul-2",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.2.jpeg",
+      "t": "Bal Tamoul headdress pieces in red and gold",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.17",
+      "slug": "r4-archival-bal-tamoul-3",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.3.jpeg",
+      "t": "Bal Tamoul headdress pieces, second set",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.18",
+      "slug": "r4-archival-bal-tamoul-4",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.4.jpeg",
+      "t": "Bal Tamoul crown on a stand",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.19",
+      "slug": "r4-archival-bal-tamoul-5",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.5.jpeg",
+      "t": "Bal Tamoul crown with mirror work",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R4.20",
+      "slug": "r4-archival-bal-tamoul-6",
+      "src": "reunion-all/PBD 2027/Sl no. 4 - Archival Photographs/Wedding and Festival/4.6.jpeg",
+      "t": "Drum and cymbals",
+      "c": "One of six photographs of costumes and instruments used by the first indentured workers during the Bal Tamoul festival.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "music",
+        "objects",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R6.1",
+      "slug": "r6-women-bracelet-1",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3465.JPG",
+      "t": "Gold bracelet with deities",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.2",
+      "slug": "r6-women-bracelet-2",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3469.JPG",
+      "t": "Gold bracelet with deities, view 2",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.3",
+      "slug": "r6-women-bracelet-3",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3470.JPG",
+      "t": "Gold bracelet with deities, view 3",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.4",
+      "slug": "r6-women-bracelet-4",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3471.JPG",
+      "t": "Gold bracelet with deities, view 4",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.5",
+      "slug": "r6-women-bracelet-5",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3474.JPG",
+      "t": "Gold bracelet with deities, view 5",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.6",
+      "slug": "r6-women-bracelet-6",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3475.JPG",
+      "t": "Gold bracelet with deities, view 6",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.7",
+      "slug": "r6-women-bracelet-7",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3476.JPG",
+      "t": "Gold bracelet with deities, view 7",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.8",
+      "slug": "r6-women-bracelet-8",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Bangle/IMG_3477.JPG",
+      "t": "Gold bracelet with deities, view 8",
+      "c": "A gold bracelet with representations of deities. Mrs Sabine Armoudom-Paulic of Saint-Paul handed it to the Consulate of India on 19 April 2026 to be photographed for Pravasi Bharatiya Divas.",
+      "cr": "@armoudom",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.9",
+      "slug": "r6-women-pendant-1",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3530.JPG",
+      "t": "Gold pendant on its chain",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.10",
+      "slug": "r6-women-pendant-2",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3531.JPG",
+      "t": "Gold pendant on its chain, view 2",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.11",
+      "slug": "r6-women-pendant-3",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3532.JPG",
+      "t": "Gold pendant on its chain, view 3",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.12",
+      "slug": "r6-women-pendant-4",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3533.JPG",
+      "t": "Gold pendant on its chain, view 4",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.13",
+      "slug": "r6-women-pendant-5",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3535.JPG",
+      "t": "Gold pendant on its chain, view 5",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.14",
+      "slug": "r6-women-pendant-6",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3536.JPG",
+      "t": "Gold pendant on its chain, view 6",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.15",
+      "slug": "r6-women-pendant-7",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3537.JPG",
+      "t": "Gold pendant on its chain, view 7",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.16",
+      "slug": "r6-women-pendant-8",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3538.JPG",
+      "t": "Gold pendant on its chain, view 8",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.17",
+      "slug": "r6-women-pendant-9",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3539.JPG",
+      "t": "Gold pendant on its chain, view 9",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.18",
+      "slug": "r6-women-pendant-10",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3540.JPG",
+      "t": "Gold pendant on its chain, view 10",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.19",
+      "slug": "r6-women-pendant-11",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3541.JPG",
+      "t": "Gold pendant on its chain, view 11",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.20",
+      "slug": "r6-women-pendant-12",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3542.JPG",
+      "t": "Gold pendant on its chain, view 12",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.21",
+      "slug": "r6-women-pendant-13",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/ARMOUDOM-PAULIC Sabine - Gold pendant/IMG_3543.JPG",
+      "t": "Gold pendant on its chain, view 13",
+      "c": "A gold pendant set with red stones on a flat gold chain, from the collection of Mrs Sabine Armoudom-Paulic of Saint-Paul, photographed against a ruler.",
+      "cr": "@armoudom",
+      "s": "Description written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.22",
+      "slug": "r6-women-thali-1",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/IMG 7128.jpg",
+      "t": "Thāli (Tamil wedding pendant)",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.23",
+      "slug": "r6-women-thali-2",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/IMG 7131.jpg",
+      "t": "Thāli (Tamil wedding pendant), view 2",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.24",
+      "slug": "r6-women-thali-3",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/IMG 7133.jpg",
+      "t": "Thāli (Tamil wedding pendant), view 3",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.25",
+      "slug": "r6-women-thali-4",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/IMG 7136.jpg",
+      "t": "Thāli (Tamil wedding pendant), view 4",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.26",
+      "slug": "r6-women-thali-5",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/IMG 7138.jpg",
+      "t": "Thāli (Tamil wedding pendant), view 5",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.27",
+      "slug": "r6-women-thali-6",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Jewellery/Coraline Ranganayaguy - Thāli (Tali), a Hindu Tamil wedding pendant/Revers IMG 7134.jpg",
+      "t": "Thāli (Tamil wedding pendant), reverse",
+      "c": "The thāli is a traditional Tamil Hindu marriage pendant, once worn by Latchimy Sellambaye, wife of Joseph Antony Anama. Crafted in gold, this small ornament features delicate filigree, raised details and a distinctive \"M\" silhouette. Probably dating from before 1919, its exact place of manufacture remains uncertain. Preserved and passed down through generations, it is now held by the Ramsamy family. Height 2.4 to 2.7 cm; width 1.6 to 1.7 cm; thickness 1.8 to 2 cm; inner tube diameter about 4 to 5 mm. Gold, with white fibres that are probably a remnant of the suspension cord.",
+      "cr": "@thali",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "objects",
+        "women",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@views"
+    },
+    {
+      "code": "R6.28",
+      "slug": "r6-women-indian-woman-in-reunion",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Women/Indian Woman in Reunion/Indian Woman in Reunion-undocumented archive photo.jpg",
+      "t": "Indian woman in Réunion, 1880 to 1890",
+      "c": "Indian woman in Réunion, 1880 to 1890: an undocumented archive photograph. Source: collection of the musée des Arts décoratifs de l'océan Indien, Inv 2012.2270.48.",
+      "cr": "@madoi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "women",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R6.29",
+      "slug": "r6-women-muracheea",
+      "src": "reunion-pdf/mauracheea-1.jpg",
+      "t": "Muracheea",
+      "c": "Muracheea, originally from the village of Pockhunpoor, in the district of Gauzeepore, India. She arrived in Réunion at the age of four, on 23 October 1857, aboard the Blue Jacket, bearing immigrant number 187005. She married Doongoor, indentured labourer No. 238742, son of Teelfoo, from the village of Durkahee in the same district, who left Calcutta at 16 on 13 July 1859 aboard the Tasmania.",
+      "cr": "@bonne",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "women",
+        "portraits",
+        "passes"
+      ],
+      "ty": "document",
+      "er": "historic",
+      "n": "Their descendant Stéphane Bonne, Brahmacari Yogesh, honours their memory in Réunion, helps other Girmitiya descendants trace their Indian roots and assists them in obtaining their OCI cards. The Consulate's file is named Mauracheea.",
+      "f": "MAURACHEEA .pdf"
+    },
+    {
+      "code": "R6.30",
+      "slug": "r6-women-mariaye-govindin",
+      "src": "reunion-all/PBD 2027/Sl no. 6 - Women/Women/Mariaye GOVINDIN (1870-1920)/Mariaye GOVINDIN (1870-1920).jpg",
+      "t": "Mariaye Govindin (1870 to 1920)",
+      "c": "Mariaye Govindin (1870 to 1920), third generation. Born in Réunion, wife of Charles Paniama Marimoutou and grandmother of André Marimoutou.",
+      "cr": "@marimoutou",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "women",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "historic"
+    },
+    {
+      "code": "R7.1",
+      "slug": "r7-objects-minienpoulle-1",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/1.jpeg",
+      "t": "Brass jugs and bowls",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.2",
+      "slug": "r7-objects-minienpoulle-2",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/2.jpeg",
+      "t": "Engraved brass tumbler",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.3",
+      "slug": "r7-objects-minienpoulle-3",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/3.jpeg",
+      "t": "Brass jug and bowl",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.4",
+      "slug": "r7-objects-minienpoulle-4",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/4.jpeg",
+      "t": "Round brass box with a hasp",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.5",
+      "slug": "r7-objects-minienpoulle-5",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/5.jpeg",
+      "t": "Brass plate, from above",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.6",
+      "slug": "r7-objects-minienpoulle-6",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/6.jpeg",
+      "t": "Brass plate, from the side",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.7",
+      "slug": "r7-objects-minienpoulle-7",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/7.jpeg",
+      "t": "Two sombu (brass pots)",
+      "c": "Objects kept by the family of Daniel Minienpoullé, descendant of an indentured labourer, and passed on from generation to generation. In the family's words, all the items are in brass, glass and kinnam: two sombu (\"we say simbou\"), the oldest one with Vishnu avataram; one pooja box for when people travel; and the tali plate, for food.",
+      "cr": "@minien",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": [
+        "objects",
+        "daily-life",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R7.8",
+      "slug": "r7-objects-glass-painting-1",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/Painting/1. Patlékarli (Bhadrakali).png",
+      "t": "Patlékarli (Bhadrakali)",
+      "c": "The goddess sits enthroned, impassive, against a yellow background dotted with small flowers. Her four arms hold the weapons that make her a protector. Reverse glass painting, artist unknown, early 20th century. Gouache on glass in a wooden frame, 60 by 50 cm. Private family temple of Ranganayaguy, Saint-André, eastern Réunion.",
+      "cr": "@glass",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "faith",
+        "objects"
+      ],
+      "ty": "illustration",
+      "er": "historic"
+    },
+    {
+      "code": "R7.9",
+      "slug": "r7-objects-glass-painting-2",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/Painting/2. Sadar Mini (avatar of Shiva).png",
+      "t": "Sadar Mini (avatar of Shiva)",
+      "c": "Beneath a raised curtain, a moustached god steps forward in a dancing pose. He holds a white rooster, while a goat's head, offerings and ritual objects surround him. Reverse glass painting, artist unknown, early 20th century. Gouache on glass in a wooden frame, 60 by 50 cm. Private family temple of Ranganayaguy, Saint-André, eastern Réunion.",
+      "cr": "@glass",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "faith",
+        "objects"
+      ],
+      "ty": "illustration",
+      "er": "historic"
+    },
+    {
+      "code": "R7.10",
+      "slug": "r7-objects-glass-painting-3",
+      "src": "reunion-all/PBD 2027/Sl no. 7 - Objects/Objects/Painting/3. Vilamankarli (Form of Durga).png",
+      "t": "Vilamankarli (a form of Durga known as Karli in Réunion)",
+      "c": "Standing beneath an arch, the goddess brandishes a trident and a dagger. Floating around her are ritual offerings: lamps, vases, a goat's head and a rooster's head. Reverse glass painting, artist unknown, early 20th century. Gouache on glass in a wooden frame, 60 by 50 cm. Private family temple of Ranganayaguy, Saint-André, eastern Réunion.",
+      "cr": "@glass",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "faith",
+        "objects"
+      ],
+      "ty": "illustration",
+      "er": "historic"
+    },
+    {
+      "code": "R9.1",
+      "slug": "r9-today-01-kavadi-utsav-at-saint-denis",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/1.png",
+      "t": "Kavadi Utsav at Saint-Denis",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Kavadi Utsav at Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.2",
+      "slug": "r9-today-02-kavadi-utsav-at-saint-denis-the-kavadi-c",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/2.png",
+      "t": "Kavadi Utsav at Saint-Denis: the kavadi carried",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Kavadi Utsav at Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "women"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.3",
+      "slug": "r9-today-03-rangoli-during-kavadi-utsav-at-saint-den",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/3.png",
+      "t": "Rangoli during Kavadi Utsav at Saint-Denis",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Rangoli during Kavadi Utsav at Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.4",
+      "slug": "r9-today-04-temple-shri-maha-kalikambal-kovil-saint-",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/4.png",
+      "t": "Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis: the gopuram",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.5",
+      "slug": "r9-today-05-temple-shri-maha-kalikambal-kovil-saint-",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/5.png",
+      "t": "Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis: the deities",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.6",
+      "slug": "r9-today-06-temple-shri-maha-kalikambal-kovil-saint-",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/6.png",
+      "t": "Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Temple Shri Mahâ Kâlikambal Kôvil, Saint-Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.7",
+      "slug": "r9-today-07-mosque-noor-e-islam-saint-denis",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/7.png",
+      "t": "Mosque Noor-E-Islam, Saint-Denis",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Mosque Noor-E-Islam, Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.8",
+      "slug": "r9-today-08-mosque-noor-e-islam-saint-denis-the-pray",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/8.png",
+      "t": "Mosque Noor-E-Islam, Saint-Denis: the prayer hall",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Mosque Noor-E-Islam, Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.9",
+      "slug": "r9-today-09-mosque-noor-e-islam-saint-denis-the-cour",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/9.png",
+      "t": "Mosque Noor-E-Islam, Saint-Denis: the courtyard",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Mosque Noor-E-Islam, Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.10",
+      "slug": "r9-today-10-snack-bonbon-piment-vadai",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/10.png",
+      "t": "Snack: bonbon piment (vadai)",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Snack - Bonbon Piment (Vadai).",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "food"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.11",
+      "slug": "r9-today-11-snack-samossa",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/11.png",
+      "t": "Snack: samossa",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Snack - Samossa.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "food"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.12",
+      "slug": "r9-today-12-deepavali-parade-saint-andre",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/12.png",
+      "t": "Deepavali parade, Saint-André",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Deepavali Parade, Saint André.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith",
+        "music"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.13",
+      "slug": "r9-today-13-deepavali-parade-saint-andre-a-float",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/13.png",
+      "t": "Deepavali parade, Saint-André: a float",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Deepavali Parade, Saint André.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.14",
+      "slug": "r9-today-14-pongal-utsav-saint-denis",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/14.png",
+      "t": "Pongal Utsav, Saint-Denis",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: Pongal Utsav, Saint Denis.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R9.15",
+      "slug": "r9-today-15-school-at-saint-beno-t",
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Photos/Photos - Communities today in Réunion Island, France/15.png",
+      "t": "School at Saint-Benoît",
+      "c": "From the Consulate's set of photographs, Communities today in Réunion Island. The caption printed on the picture reads: School at Saint Benoît.",
+      "cr": "@cgi",
+      "s": "Caption drawn from the document itself.",
+      "th": [
+        "schools",
+        "children",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R10.1",
+      "slug": "r10-path-breakers-gilbert-canabady",
+      "src": "reunion-all/PBD 2027/Sl no. 10 - Path Breakers/Mr. CANABADY MOUTIEN Gilbert/Gilbert Canabady photo.JPG",
+      "t": "Gilbert Canabady",
+      "c": "Mr Gilbert Canabady was the great-grandson of Mr Maraude Perimanompoulle, who was born in Tamil Nadu in 1839 and migrated to Réunion as an indentured worker. Coming from a Tamil family, he started working very early in property development. After a few years he bought the Domaine Mon Caprice, one of the largest sugar estates, on which his ancestors had come to work. He was instrumental in the reopening of the temple of the Domaine, built by the Indian indentured immigrants who worked there. He created a construction cluster in Saint-Pierre in 1978 with 370,000 square metres of commercial space. The Government of India awarded him the Pravasi Bharatiya Samman Award in 2013 and the Government of France decorated him with the Légion d'Honneur.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R10.2",
+      "slug": "r10-path-breakers-joseph-mourouvin",
+      "src": "reunion-pdf/photo-m-joseph-mourouvin-1.jpg",
+      "t": "Joseph Tandrayen Moutoussamy Mourouvin (1871 to 1948)",
+      "c": "Joseph Tandrayen Moutoussamy Mourouvin is a major historical figure in Réunion, renowned for his social ascent as the son of Indian indentured labourers. He was born in October 1871 in Saint-André, the son of Thomas Mourouvin Moutoucomarin, a Tamil from the far south of India, and Mouniama Mounichy. According to their great-grandson Jean-Paul Virapoullé, both were probably agricultural day labourers, and their story begins at the Lazaretto. Known as \"the Billionaire of the East\", he is said to have owned nearly 6,000 hectares of land, with a sugar factory, a flour mill, a starch factory, extensive plantations and a forest that bears his name. Deeply attached to his Indian roots, the Tamil language and his Hindu faith, he helped build many temples on Réunion Island.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits",
+        "elders"
+      ],
+      "ty": "photo",
+      "er": "historic",
+      "n": "Source given by the Consulate: a paper on Joseph Mourouvin held in the Université de La Réunion's HAL archive (hal-02056074). The caption printed on the picture is in French.",
+      "f": "photo M. Joseph Mourouvin .pdf"
+    },
+    {
+      "code": "R10.3",
+      "slug": "r10-path-breakers-daniel-minienpoulle",
+      "src": "reunion-all/PBD 2027/Sl no. 10 - Path Breakers/Mr. MINIENPOULLE DANIEL (MUNIYA PILLAI)/Daniel MINIENPOULLE.jpeg",
+      "t": "Daniel Minienpoullé (Muniya Pillai)",
+      "c": "Mr Daniel Minienpoullé is the fourth-generation descendant of Mr Maraude Perimanompoulle, who was born in Tamil Nadu in 1839 and migrated to Réunion as an indentured worker. Born in Réunion in 1960, he became involved in community service at a very early age by serving at the Saint-Denis Maha Kaalikambaal Kovil. He was a PhD research scholar at Jawaharlal Nehru University, New Delhi, in 1987, and worked as an investment consultant with India. He is the founder president of the Social and Cultural Centre of the Saint-Denis kôvil, former president of the Saint-Denis city temple, former president of the Tamil Federation, founder of Vanakkam Réunion TV and president of the Inter-Religious Dialogue Group in Réunion Island.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R10.4",
+      "slug": "r10-path-breakers-jean-regis-ramsamy",
+      "src": "reunion-all/PBD 2027/Sl no. 10 - Path Breakers/Mr. RAMASAMY Jean Régis/Photo - Ramsamy Jean Regis.jpg",
+      "t": "Jean Régis Ramsamy",
+      "c": "Jean Régis Ramsamy, a television journalist and historian specialising in Indian immigration, has helped to secure recognition for the descendants of Indian indentured labourers in Réunion. His family history draws on several lineages from India: a great-great-grandmother who was an indentured labourer from Calcutta, Antony Savriama from Pondicherry, Allamélou and other ancestors. In his direct line, his great-grandfather Nadarassin Ramsamy, indenture registration no. 119 434, was provisionally granted the status of an indentured labourer before becoming a free passenger and then a trader. Through his reporting, historical research and community work he helps to raise awareness of the history, life stories and legacy of this French-speaking community.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "Dr Ramsamy, a Pravasi Bharatiya Samman awardee of 2021, gave his consent in his note to the use of these materials for PBD 2027 in Kolkata."
+    },
+    {
+      "code": "R10.5",
+      "slug": "r10-path-breakers-jean-paul-virapoulle",
+      "src": "reunion-pdf/portrait-mr-jean-paul-virapoull-1.jpg",
+      "t": "Jean-Paul Virapoullé",
+      "c": "Mr Jean-Paul Virapoullé is an influential political figure in Réunion. A descendant of indentured labourers, he is the son of Adrien Virapoullé and Marguerite Mourouvin, whose parents were among the first of the Malbar (Indo-Réunionnais) community to become major owners of agricultural land in the east of the island. He has served as a Senator and a Member of Parliament for Réunion and, for several terms, as mayor of Saint-André. In 2006 he was honoured with the Pravasi Bharatiya Samman Award.",
+      "cr": "Photograph: Morgan Fache/Divergence for Le Monde, Saint-André, 28 November 2024, as printed under the picture. Supplied by the Consulate General of India, Saint-Denis.",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "A press photograph: the rights are the photographer's and the newspaper's. Biography source given by the Consulate: Jérôme l'Archiviste, from the book Célébrités de la Réunion (2009).",
+      "f": "portrait Mr. Jean-Paul Virapoullé .pdf"
+    },
+    {
+      "code": "R10.6",
+      "slug": "r10-path-breakers-velayoudom-marimoutou",
+      "src": "reunion-all/PBD 2027/Sl no. 10 - Path Breakers/Mr. Vélayoudom Marimoutou/Photo Vélayoudom Marimoutou .jpeg",
+      "t": "Vélayoudom Marimoutou",
+      "c": "Mr Vélayoudom Marimoutou, a descendant of Indian indentured labourers whose ancestor came from Tenkasi, India, has devoted his career to higher education, scientific research and regional cooperation. Holding a PhD in Economics and Econometrics, he taught at Aix-Marseille University, where he is now Professor Emeritus, having served as Dean of the Faculty of Economics at the University of Bordeaux. He was Deputy Scientific Director at the CNRS, Director of the French Institute of Pondicherry and Director of the Institute of Public Economics in Marseille. In 2016 he was appointed Rector of the Réunion Island Academy and Chancellor of the Universities. From 2020 to 2024 he served as Secretary-General of the Indian Ocean Commission, based in Mauritius. He was made a Chevalier of the Legion of Honour in 2018.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "leaders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R11.1",
+      "slug": "r11-families-andre-and-antonia-ramsamy",
+      "src": "reunion-pdf/andre-antonia-ramsamy-1.jpg",
+      "t": "André and Antonia Ramsamy",
+      "c": "André Apalama Ramsamy and Antonia Anama, who married in 1945. Text from the family's presentation sheet: \"My family has Indian roots on both sides. Here I share the story of my maternal ancestors. My great-grandfather Dalama Ramsamy was born in India around 1875 and settled in Sainte-Marie with Ramaye Apalama. Their son André became a farmer in Sainte-Suzanne and was made a Knight of the Order of Agricultural Merit in 1951. My great-great-grandmother Tangama Anama was a young indentured labourer registered under number 100152. Her son Joseph Antony started a family with Latchimy Sellambaye. Their daughter Antonia was my grandmother. My grandparents married in 1945, bringing these two family lines together.\"",
+      "cr": "@atelier",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "elders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "historic",
+      "n": "Sources given on the sheet: family records, civil registration indexes and oral history; the original archival records remain to be consulted.",
+      "f": "André  Antonia RAMSAMY.pdf"
+    },
+    {
+      "code": "R11.2",
+      "slug": "r11-families-ramsamy-anama-presentation",
+      "f": "Presentation famille Ramsamy Anama.pdf",
+      "dt": "In the Footsteps of My Ancestors: the Ramsamy and Anama families",
+      "c": "Text from the family's presentation sheet: \"My family has Indian roots on both sides. Here I share the story of my maternal ancestors. My great-grandfather Dalama Ramsamy was born in India around 1875 and settled in Sainte-Marie with Ramaye Apalama. Their son André became a farmer in Sainte-Suzanne and was made a Knight of the Order of Agricultural Merit in 1951. My great-great-grandmother Tangama Anama was a young indentured labourer registered under number 100152. Her son Joseph Antony started a family with Latchimy Sellambaye. Their daughter Antonia was my grandmother. My grandparents married in 1945, bringing these two family lines together.\"",
+      "cr": "@atelier",
+      "n": "An exhibition sheet in English and French. Sources given on the sheet: family records, civil registration indexes and oral history.",
+      "s": "Caption drawn from the document itself.",
+      "ty": "document",
+      "er": "recent",
+      "pages": [
+        {
+          "src": "reunion-pdf/presentation-famille-ramsamy-anama-1.jpg",
+          "t": "In the Footsteps of My Ancestors",
+          "th": [
+            "elders"
+          ]
+        },
+        {
+          "src": "reunion-pdf/presentation-famille-ramsamy-anama-2.jpg",
+          "t": "Family portrait: André and Antonia",
+          "th": [
+            "elders",
+            "portraits"
+          ]
+        },
+        {
+          "src": "reunion-pdf/presentation-famille-ramsamy-anama-3.jpg",
+          "t": "Portrait of André Ramsamy",
+          "th": [
+            "elders",
+            "portraits"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R11.3",
+      "slug": "r11-families-pounia-family",
+      "src": "reunion-all/PBD 2027/Sl no. 11 - Famillies/Gilbert POUNIA family/Photo - Pounia Family.jpg",
+      "t": "The Pounia family",
+      "c": "The Pounia family of Réunion Island represents the enduring legacy of Indian indentured labour migration. Gilbert Pounia, the renowned musician and founder of the band Ziskakan, is a fourth-generation descendant of Indian indentured workers, known locally as engagés. His ancestors were among the thousands of Indians who arrived in Réunion during the nineteenth century to work in sugarcane plantations following the abolition of slavery.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "elders",
+        "music",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R11.4",
+      "slug": "r11-families-virapoulle-with-their-children",
+      "src": "reunion-all/PBD 2027/Sl no. 11 - Famillies/Jean-Marie Virapoullé/Virapoullé family.jpg",
+      "t": "Mr and Mrs Virapoullé with their children",
+      "c": "Mr Jean-Marie Virapoullé, former senator from Réunion, is a descendant of the Tandrayen Mourouvin family: an Indian indentured labourer from Cape Comorin, at the southernmost tip of India, who arrived on Réunion Island before 1871. His son, Joseph Moutoussamy Mourouvin (1871 to 1948), built an agricultural and industrial empire (see R10.2). His grandsons, Louis and Jean-Paul Virapoullé, continued this family legacy through their careers in French national politics.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "elders",
+        "portraits",
+        "leaders"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "The caption printed under the picture reads: Mister and Madame Virapoullé with their children. Sent by the family for the exhibition."
+    },
+    {
+      "code": "R11.5",
+      "slug": "r11-families-virapoulle-family-today",
+      "src": "reunion-pdf/family-virapoull-1.jpg",
+      "t": "The Virapoullé family",
+      "c": "Mr Jean-Marie Virapoullé, former senator from Réunion, is a descendant of the Tandrayen Mourouvin family: an Indian indentured labourer from Cape Comorin, at the southernmost tip of India, who arrived on Réunion Island before 1871. His son, Joseph Moutoussamy Mourouvin (1871 to 1948), built an agricultural and industrial empire (see R10.2). His grandsons, Louis and Jean-Paul Virapoullé, continued this family legacy through their careers in French national politics.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "elders",
+        "portraits"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "Sent by the family for the exhibition.",
+      "f": "Family Virapoullé.pdf"
+    },
+    {
+      "code": "R11.6",
+      "slug": "r11-families-samourgompoulle-family",
+      "src": "reunion-all/PBD 2027/Sl no. 11 - Famillies/SAMOURGOMPOULLÉ family/Present Day - SAMOURGOMPOULLÉ family .jpeg",
+      "t": "The Samourgompoullé family, present day",
+      "c": "The history of the Samourgompoullé family has its origins in the indentured labour system in Réunion. Their genealogical research found a historical document mentioning their ancestor Narayanin Parimanomolly, of Pondicherry, who worked as a cultivator; the note gives the date 2 October 1890. Belonging to the fourth generation, Mr Antoine Samourgompoullé was born on 18 December 1936 in the neighbourhood of Bagatelle, in Sainte-Suzanne. He is the father of eight children, the fifth generation. Mr Johny Samourgompoullé has three children, Laumala, Yavanany and Ishwaran, who represent the sixth generation.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "elders",
+        "portraits",
+        "faith"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@consent"
+    },
+    {
+      "code": "R12.1",
+      "slug": "r12-lazaret-plan-of-lazaret-no-1",
+      "src": "reunion-all/PBD 2027/Saint Denis - Lazaret de la Grande Chaloupe/Plan - Lazaret de la Grande Chaloupe/Image - Plan of the Lazaret de la Grande Chaloupe.jpg",
+      "t": "Plan of Lazaret No. 1, the former quarantine station, around 1870",
+      "c": "The display presents one of the oldest known plans of Lazaret No. 1, along with a historical photograph of the building. According to the historical information displayed, the latrines were constructed above a ravine so that they could be naturally cleaned by the flowing water. According to the medical thesis of Adolphe Coustan (1867), the ochre-yellow colour of the walls was deliberately chosen to protect the eyes of people who had spent several weeks confined in the holds of ships before arriving at the quarantine station.",
+      "cr": "@cgi",
+      "s": "Caption from the Mission's notes.",
+      "th": [
+        "arrival",
+        "places"
+      ],
+      "ty": "panel",
+      "er": "historic",
+      "n": "A photograph of a display at the Lazaret."
+    },
+    {
+      "code": "R12.2",
+      "slug": "r12-lazaret-present-day-1",
+      "src": "reunion-all/PBD 2027/Saint Denis - Lazaret de la Grande Chaloupe/Present Day -  Lazaret de la Grande Chaloupe/Present Day - Lazaret de la Grande Chaloupe 1.png",
+      "t": "Lazaret de la Grande Chaloupe, present day",
+      "c": "The Lazaret de la Grande Chaloupe, the quarantine station where indentured workers were held on arrival in Réunion, as it stands today.",
+      "cr": "@cgi",
+      "s": "Title from the file name; no caption was supplied.",
+      "th": [
+        "arrival",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R12.3",
+      "slug": "r12-lazaret-present-day-2",
+      "src": "reunion-all/PBD 2027/Saint Denis - Lazaret de la Grande Chaloupe/Present Day -  Lazaret de la Grande Chaloupe/Present Day -  Lazaret de la Grande Chaloupe 2.png",
+      "t": "Lazaret de la Grande Chaloupe, present day, second view",
+      "c": "The Lazaret de la Grande Chaloupe, the quarantine station where indentured workers were held on arrival in Réunion, as it stands today.",
+      "cr": "@cgi",
+      "s": "Title from the file name; no caption was supplied.",
+      "th": [
+        "arrival",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    },
+    {
+      "code": "R12.4",
+      "slug": "r12-lazaret-present-day-3",
+      "src": "reunion-all/PBD 2027/Saint Denis - Lazaret de la Grande Chaloupe/Present Day -  Lazaret de la Grande Chaloupe/Present Day - The quarantine station for indentured workers.png",
+      "t": "The quarantine station for indentured workers, present day",
+      "c": "The Lazaret de la Grande Chaloupe, the quarantine station where indentured workers were held on arrival in Réunion, as it stands today.",
+      "cr": "@cgi",
+      "s": "Title from the file name; no caption was supplied.",
+      "th": [
+        "arrival",
+        "places"
+      ],
+      "ty": "photo",
+      "er": "recent",
+      "n": "@nosource"
+    }
+  ],
+  "sounds": [
+    {
+      "code": "R8.1",
+      "slug": "r8-sound-childrens-song-aarivaro",
+      "src": "reunion-all/PBD 2027/Sl no. 8 - Voices and Sound/Songs/Children_s Song/Children_s Song.MP3",
+      "t": "Children's song: Aarivaro, lullaby of Goddess Valli",
+      "c": "Performed by Mr Divyamourti Michel Kichenama and Mr Pleguenarden Jean Patrick Kichenama. Gist in English: Sleep peacefully, O Goddess Valli, let yourself be gently lulled to sleep.",
+      "cr": "@cgi",
+      "n": "@consent",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "R8.2",
+      "slug": "r8-sound-song-of-the-voyage",
+      "src": "reunion-all/PBD 2027/Sl no. 8 - Voices and Sound/Songs/Song of the Voyage/Song of the Voyage.MP3",
+      "t": "Song of the voyage",
+      "c": "Performed by Mr Divyamourti Michel Kichenama and Mr Pleguenarden Jean Patrick Kichenama. Gist in English: May truth be our support, and may Dharma triumph! Glory, glory! Whoever follows the path of Dharma will attain Vaikundam, the celestial abode of Lord Vishnu.",
+      "cr": "@cgi",
+      "n": "@consent",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "R8.3",
+      "slug": "r8-sound-wedding-song",
+      "src": "reunion-all/PBD 2027/Sl no. 8 - Voices and Sound/Songs/Wedding Song/Wedding Song.MP3",
+      "t": "Wedding song",
+      "c": "Performed by Mr Divyamourti Michel Kichenama and Mr Pleguenarden Jean Patrick Kichenama. Gist in English: Here she comes on the sacred swing, Govinda, Rama, Krishna. She has celebrated the sacred wedding, O great and valiant goddess Pandiale, she has celebrated the sacred wedding.",
+      "cr": "@cgi",
+      "n": "@consent",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "R8.4",
+      "slug": "r8-sound-oral-history-rieul-latchoumy",
+      "src": "reunion-all/PBD 2027/Sl no. 8 - Voices and Sound/Oral Histories/M. LATCHOUMY Rieul/Rieul Latchoumy.MP3",
+      "t": "Oral history: Rieul Latchoumy of Saint-André",
+      "c": "Rieul Latchoumy shares his family's history of Indian indentured migration from Tamil Nadu to Réunion. Of his eight great-grandparents, five originated directly from India. According to family tradition, his maternal great-grandfather arrived in Réunion in the 1860s after voluntarily signing a five-year indenture contract, despite his parents' reluctance. After completing his contract he planned to return to India and wrote to his parents, who reportedly refused to welcome him back, believing he had become impure through life abroad. He decided to remain in Réunion and asked his parents to send him his books, which they did. These books, still preserved within the family, are considered the tangible evidence of this story. After settling in Saint-André, marrying and running a small shop, he spent much of his time reading and reciting religious texts. He also played a role in relocating the Bougar Temple from its original location near a butcher's shop to Petit-Bazar, where the temple stands today.",
+      "cr": "@cgi",
+      "n": "Spoken in French. The speaker's consent form for the exhibition is held by the Consulate General.",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "R8.5",
+      "slug": "r8-sound-oral-history-johny-samourgompoulle",
+      "src": "reunion-all/PBD 2027/Sl no. 8 - Voices and Sound/Oral Histories/M. SAMOURGOMPOULLÉ Johny/SAMOURGOMPOULLÉ Johny.MP3",
+      "t": "Oral history: Johny Samourgompoullé",
+      "c": "Johny Samourgompoullé is a fifth-generation descendant of Indian indentured labourers, whose ancestors arrived in Réunion as part of the Girmitiya diaspora. His family has preserved its Tamil heritage and spiritual traditions through generations. Following in the footsteps of his grandfather, Angier Augustin, and his father, Antoine Samourgompoullé, he is committed to preserving and promoting Tamil culture in Réunion.",
+      "cr": "@cgi",
+      "n": "Spoken in French. The Consulate's notes also spell his name Johnny Samogonpoulé. The speaker's consent form for the exhibition is held by the Consulate General.",
+      "s": "Caption from the Mission's notes."
+    },
+    {
+      "code": "R9.16",
+      "slug": "r9-film-the-communities-today",
+      "film": true,
+      "poster_at": 5,
+      "src": "reunion-all/PBD 2027/Sl No. 9 - The Communities Today/Video/The Communities Today in Réunion Island, France.mp4",
+      "t": "Film: the communities today in Réunion Island",
+      "c": "A film from the Consulate General on the communities of Indian origin in Réunion today: the Shri Mahâ Kâlikambal Kôvil and the Noor-E-Islam mosque in Saint-Denis, festivals and processions, and a school.",
+      "cr": "@cgi",
+      "n": "Converted for the page from the Consulate's 314 MB file to 720p.",
+      "s": "Description written for this catalogue from the film; to be checked."
     }
   ]
 }

@@ -17,6 +17,12 @@ file and the page rebuilt.
 A batch can also carry recordings (a "sounds" list). Each becomes a card with a
 player in the Voices and sound section before the footer, and its audio goes to
 public/media/girmitiya/sound/ (an .mp3 as it is, anything else through ffmpeg).
+A recording marked "film": true is a film: it gets a video player in the same
+section, and goes to public/media/girmitiya/film/ as an .mp4 at up to 720p
+(H.264 and AAC, so GitHub's 100 MB limit on a file is never near) with a still
+beside it as the poster. "vf" replaces the default ffmpeg filter and "poster_at"
+sets the second the still is taken from. A film already converted is left as it
+is; delete its .mp4 to convert it again.
 
 Order on the wall: pictures first (photographs, postcards, illustrations), then
 papers (documents, panels, books); in each, by country in the order of the
@@ -124,9 +130,9 @@ def sound_html(sounds, labels):
         meta = ' '.join(b for b in [x['s'], 'File: ' + x['f'] if x['f'] else ''] if b)
         cards.append(
             '<li class="track" id="%s"><p class="code">%s &#183; %s &#183; %s</p><h3>%s</h3>'
-            '<audio controls preload="metadata" src="/media/girmitiya/sound/%s.mp3"></audio>'
+            '%s'
             '<p class="text">%s</p>%s%s%s</li>'
-            % (x['p'], x['p'], esc(labels['country'][x['co']]), length(x['dur']), esc(x['t']), x['src'], esc(x['c']),
+            % (x['p'], x['p'], esc(labels['country'][x['co']]), length(x['dur']), esc(x['t']), player_html(x), esc(x['c']),
                '<p class="credit">%s</p>' % esc(x['cr']) if x['cr'] else '',
                '<p class="credit">%s</p>' % esc(x['n']) if x['n'] else '',
                '<p class="meta">%s</p>' % esc(meta) if meta else ''))
@@ -136,6 +142,30 @@ def sound_html(sounds, labels):
         '    <p class="lead"><b>%d recording%s</b> from %s, sent with the pictures for the exhibition.</p>\n'
         '    <ul class="tracks">\n%s\n    </ul>\n  </div>\n</section>\n'
     ) % (len(sounds), '' if len(sounds) == 1 else 's', list_of(places), '\n'.join(cards))
+
+
+def player_html(x):
+    if x.get('v'):  # a film
+        return ('<video controls preload="none" playsinline poster="/media/girmitiya/film/%s.jpg" '
+                'src="/media/girmitiya/film/%s.mp4"></video>' % (x['src'], x['src']))
+    return '<audio controls preload="metadata" src="/media/girmitiya/sound/%s.mp3"></audio>' % x['src']
+
+
+FILM_CSS = '.track video { display: block; width: 100%; height: auto; margin: 16px 0 0; background: #000; }\n'
+
+
+def make_film(src, slug, vf, poster_at):
+    """A film for the web: H.264 and AAC in an .mp4 at up to 720p and 30 frames a second, and a still as its poster."""
+    os.makedirs(os.path.join(MEDIA, 'film'), exist_ok=True)
+    out = os.path.join(MEDIA, 'film', slug + '.mp4')
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-fpsmax', '30',
+                        '-codec:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p',
+                        '-codec:a', 'aac', '-b:a', '128k', '-ac', '2', '-movflags', '+faststart', out], check=True)
+    still = os.path.join(MEDIA, 'film', slug + '.jpg')
+    if not os.path.exists(still):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(poster_at), '-i', out, '-frames:v', '1', '-q:v', '4', still], check=True)
+    return out
 
 
 def hear_html(sounds):
@@ -149,7 +179,9 @@ def between(s, a, b):
 
 def list_of(names):
     """Fiji, Trinidad and Tobago, and Guyana - the serial comma keeps Trinidad and Tobago together."""
-    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ', and ' + names[-1]
+    if len(names) < 3:
+        return ' and '.join(names)
+    return ', '.join(names[:-1]) + ', and ' + names[-1]
 
 
 def swap(s, old, new, count=1):
@@ -241,7 +273,9 @@ def main(batch_path, originals):
         src = os.path.join(originals, e['src'])
         os.makedirs(os.path.join(MEDIA, 'sound'), exist_ok=True)
         out = os.path.join(MEDIA, 'sound', e['slug'] + '.mp3')
-        if src.lower().endswith('.mp3'):
+        if e.get('film'):
+            out = make_film(src, e['slug'], e.get('vf', "scale=-2:'min(720,ih)'"), e.get('poster_at', 3))
+        elif src.lower().endswith('.mp3'):
             shutil.copyfile(src, out)
         else:
             rate = ['-b:a', e['bitrate']] if e.get('bitrate') else ['-q:a', '4']  # e.g. "64k" for speech
@@ -255,8 +289,9 @@ def main(batch_path, originals):
         sounds = [x for x in sounds if x['p'] != e['code']] + [{
             'p': e['code'], 't': e['t'], 'c': e.get('c', ''), 'cr': cr, 'n': note, 's': e.get('s', ''),
             'f': e.get('f', os.path.basename(e['src'])), 'co': letters[letter], 'dur': int(float(dur)), 'src': e['slug'],
+            **({'v': 1} if e.get('film') else {}),
         }]
-    sounds.sort(key=lambda x: number(x['p'])[1:])
+    sounds.sort(key=lambda x: (list(labels['country']).index(x['co']),) + number(x['p'])[1:])  # by country, as on the wall
     if {x['p'] for x in sounds} & {it['p'] for it in items}:
         raise SystemExit('a recording and a picture share a catalogue number')
 
@@ -296,6 +331,8 @@ def main(batch_path, originals):
         shown = re.search(r'<p>Updated ([^.<]+)\.', s)
         if day(batch['updated']) > day(shown.group(1)):
             s = s[:shown.start(1)] + batch['updated'] + s[shown.end(1):]
+    if any(x.get('v') for x in sounds) and FILM_CSS not in s:  # the film player's style, once
+        s = swap(s, '.track audio { display: block; width: 100%; margin: 16px 0 0; }\n', '.track audio { display: block; width: 100%; margin: 16px 0 0; }\n' + FILM_CSS)
     if SOUND_OPEN in s:
         i, j = between(s, SOUND_OPEN, SOUND_CLOSE)
         s = s[:i] + sound_html(sounds, labels) + s[j:]
