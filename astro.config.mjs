@@ -18,10 +18,10 @@ export default defineConfig({
     '/work/secure-check-n/': '/projects/secure-check-n/',
     '/work/amazon/': '/projects/amazon/',
     // The Tulane and Bucknell pages are hidden again (Ali, 17 Nov 2026: "Turn off both Tulane and Bucknell sub sites").
-    // Their files sit in src/pages/_tulane and src/pages/_bucknell, which Astro leaves out of the build, and their old
+    // The Bucknell files sit in src/pages/_bucknell, which Astro leaves out of the build, and their old
     // addresses land on /teaching/. To bring one back, rename its folder and take its lines out, and only at his word.
     // /tulane/ is the class page for the Tulane campus visit (public/tulane/index.html, live since 24 Nov 2026), so it
-    // has no redirect here; the old Tulane pages stay in src/pages/_tulane, out of the build.
+    // has no redirect here; the old Tulane pages were deleted on 30 Nov 2026 (Ali: "Delete all older stuff").
     // /bucknell/ is the class page for the Bucknell campus visit, made the way /tulane is (public/bucknell/index.html;
     // Ali, 28 Nov 2026: "Lets make it arizvi.com/bucknell"), so it has no redirect here either. Meowdle, the mock Moodle
     // that was live at /meowdle from 22 Nov, still taught the earlier lesson, so it came off the site the same day and

@@ -73,8 +73,11 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 .back { display: inline-block; padding: 10px 0; font-size: 15px; }
 .view h2 { font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; margin: 0.4rem 0 0; border-top: 2px solid #000; padding-top: 12px; }
 .say { margin: 0.75rem 0 0; max-width: 46ch; }
-.thanks { margin: 1.25rem 0 0; font-size: 20px; font-weight: 600; }
 .error { margin: 1rem 0 0; font-weight: 600; }
+/* After the click: the page this phone got, as one large letter on a blank screen. A tap on it goes back to the three buttons. */
+#give.done > :not(.letter) { display: none; }
+.letter { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; text-decoration: none; font-weight: 600; font-size: min(110vw, 80vh); line-height: 1; padding-top: 0.28em; }
+/* The top padding sets the capital in the middle of the screen: in a line as tall as the type, Cooper Hewitt's capitals sit high. */
 /* The donation box: the same box for every phone, with one change, the gift that comes chosen */
 .donate { margin-top: 1.25rem; border: 2px solid #000; padding: 18px; max-width: 28rem; }
 .donate h3 { margin: 4px 0 14px; font-weight: 600; font-size: 24px; line-height: 1.15; }
@@ -129,10 +132,11 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
         <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/edit?gid=1354124426#gid=1354124426" data-phone="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/edit?gid=77001#gid=77001" target="_blank" rel="noopener"><span class="num">2</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
         <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/copy" target="_blank" rel="noopener"><span class="num">3</span><span class="what"><span class="name">Make a copy of the workbook</span><span class="sub">To your Google account</span></span></a></li>
       </ul>
-      <p class="code small muted">On a phone, button 2 opens the tabs marked (phone). The room's numbers from button 1: <a href="#data">our data</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/export?format=xlsx">download the workbook</a>. The farm's rows as a file: <a href="/tulane/farm.csv">the farm's data</a>.</p>
+      <p class="code small muted">On a phone, button 2 opens the tabs marked (phone). The room's numbers from button 1: <a href="#data">our data</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/export?format=xlsx">download the workbook</a>. The same test in Python: <a href="https://colab.research.google.com/github/ahr2124/arizvi-com/blob/main/public/tulane/ab-test.ipynb" target="_blank" rel="noopener">the notebook in Colab</a>. The farm's rows as a file: <a href="/tulane/farm.csv">the farm's data</a>.</p>
     </section>
 
-    <!-- Button 1: the room's own A/B test. Each phone gets page A or page B once, at random, and keeps it. -->
+    <!-- Button 1: the room's own A/B test. Each phone gets page A or page B once, at random, and keeps it.
+         After the tap on Give or Not today, the phone shows only that page's letter. -->
     <section id="give" class="view" hidden>
       <a class="back" href="#home">Back to the three buttons</a>
       <h2>Give to the farm</h2>
@@ -155,9 +159,8 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
         <button type="button" class="notnow" id="notnow">Not today</button>
       </div>
       <p class="small muted" id="give-note">The farm is fictional and nothing is charged. Your choice goes into the room's data.</p>
-      <p class="thanks" id="give-thanks" hidden>Thank you. Your answer is in.</p>
-      <p class="say" id="give-which" hidden></p>
       <p class="error" id="give-error" hidden>That did not send. Check your connection and tap again.</p>
+      <a class="letter" id="give-letter" href="#home" hidden></a>
     </section>
 
     <!-- The room's data, from the sheet (linked under the three buttons) -->
@@ -309,12 +312,12 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
     });
   }
   function afterGive() {
-    donate.hidden = true;
-    document.getElementById('give-note').hidden = true;
-    document.getElementById('give-thanks').hidden = false;
-    var w = document.getElementById('give-which');
-    w.textContent = 'You saw page ' + page + '. Keep that to yourself until the slides get there.';
-    w.hidden = false;
+    // The screen becomes the page's letter, A or B, with no other text. A tap on it goes back to the three buttons.
+    var letter = document.getElementById('give-letter');
+    letter.textContent = page;
+    letter.setAttribute('aria-label', 'Page ' + page + '. Back to the three buttons.');
+    letter.hidden = false;
+    document.getElementById('give').className = 'view done';
   }
   go.addEventListener('click', function () {
     var dollars = chosen.amt === 'other' ? Math.round(Number(otherInput.value) || 0) : Number(chosen.amt);
