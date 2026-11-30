@@ -1,0 +1,120 @@
+{
+  "note": "Pictures added on 30 November 2026: the first of Réunion, from the folder the Consulate General of India in Saint-Denis sent that day (forwarded by Babu). Section numbers follow the Consulate's own serial numbers, which are those of the curator's list: R3 passes and agreements, R4 archival photographs, R5 an estate dwelling, R6 women, R7 objects, R8 voices and sound, R9 the communities today, R10 path breakers, R11 families, R12 the Lazaret de la Grande Chaloupe. This batch holds the first booklet of R3 and all of R5. Numbers are held for the rest of R3: R3.2 Solaka Somaka, R3.3 Mounoussamy's contract, R3.4 Ouny Soupol, R3.5 Ragoubire, R3.6 the 1863 list of emigrants, R3.7 the residence permit registers. The section names carry 'reunion' so a search without the accent finds them. Run with scripts/girmitiya-add.py.",
+  "updated": "30 November 2026",
+  "countries": {
+    "reunion": {"label": "Réunion", "letter": "R"}
+  },
+  "sections": {
+    "R3": "passes and agreements reunion",
+    "R5": "an estate dwelling reunion"
+  },
+  "credits": {
+    "adr": "Archives départementales de La Réunion. Supplied by the Consulate General of India, Saint-Denis.",
+    "batou": "Photograph: Bernard Batou. Supplied by the Consulate General of India, Saint-Denis.",
+    "cgi": "Supplied by the Consulate General of India, Saint-Denis."
+  },
+  "notes": {
+    "nosource": "The Consulate gives no photographer or source for this picture.",
+    "still": "The Consulate gives no photographer or source for this picture. It is a small file, about 900 pixels wide."
+  },
+  "items": [
+    {
+      "code": "R3.1",
+      "slug": "r3-passes-booklet-peryanayagom-f-tiroumalle",
+      "dt": "Work booklet (livret) of Peryanayagom F. Tiroumallé",
+      "c": "The work booklet of Ms Peryanayagom F. Tiroumallé, who arrived in Réunion on 22 June 1874, aged 20, and is entered in it as Malabar. The Consulate's note gives her ship as the Fathe Saleur, C. Holliday. She wished to be repatriated to India but was unable to board the ship because she was ill. Every indentured labourer had to hold a copy of this passbook, with the original kept by the employer. Its first page repeats the general register: registration numbers, parents, heirs, description, place of origin, ship, date of arrival and employer. The other pages carry extracts of the laws on indenture and every change during the worker's employment.",
+      "cr": "@adr",
+      "n": "Archive reference in the file names: FRAD974 12 M 067 008.",
+      "s": "Caption from the Mission's notes. Page titles written for this catalogue from the document; to be checked.",
+      "ty": "document",
+      "er": "historic",
+      "pages": [
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_002.jpg", "t": "Cover of the booklet", "th": ["passes", "women"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_003.jpg", "t": "First page: name, age, arrival and registration", "th": ["passes", "women", "arrival"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_004.jpg", "t": "Pages 2 and 3: heirs, and the terms of engagement", "th": ["passes", "women"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_005.jpg", "t": "Pages 4 and 5: the international convention of 1861", "th": ["passes"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_006.jpg", "t": "Pages 6 and 7: the decree of 27 August 1887", "th": ["passes"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_007.jpg", "t": "Page 8: employer, and engagements year by year", "th": ["passes", "women", "plantations"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_008.jpg", "t": "Engagements entered by hand, with revenue stamps", "th": ["passes", "women", "plantations"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_009.jpg", "t": "Further engagements, with revenue stamps", "th": ["passes", "women", "plantations"]},
+        {"src": "reunion/3-1/FRAD974_12_M_067_008_010.jpg", "t": "Last entries", "th": ["passes", "women"]}
+      ]
+    },
+    {
+      "code": "R5.1",
+      "slug": "r5-dwelling-1-calbanon-in-ruins",
+      "src": "reunion/5/1.Calbanon, La Réunion – A historic site known for its heritage of Indian indentured labour.jpg",
+      "t": "A calbanon in ruins",
+      "c": "Calbanon, La Réunion: a historic site known for its heritage of Indian indentured labour. The calbanon (kalbanon) was the traditional accommodation for indentured workers in Réunion.",
+      "cr": "@cgi",
+      "n": "@nosource",
+      "s": "Caption from the Mission's file name and notes.",
+      "th": ["homes", "places"],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R5.2",
+      "slug": "r5-dwelling-2-la-cafrine-bed",
+      "src": "reunion/5/2. The calbanons of La Cafrine in Saint-Pierre .png",
+      "t": "Inside a calbanon at La Cafrine: the bed",
+      "c": "The calbanons of La Cafrine in Saint-Pierre housed enslaved people and later indentured labourers for nearly two centuries. Each room measured approximately 4 by 4 metres (16 square metres) and could house a family or several single workers. Source for the dimensions: Proceedings of the Revenue and Agricultural Department, January 1883; report from the British Consulate in Réunion, 20 March 1883.",
+      "cr": "@cgi",
+      "n": "@still",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": ["homes", "daily-life", "places"],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R5.3",
+      "slug": "r5-dwelling-3-la-cafrine-room",
+      "src": "reunion/5/3. The calbanons of La Cafrine in Saint-Pierre .png",
+      "t": "Inside a calbanon at La Cafrine: stone wall and window",
+      "c": "The calbanons of La Cafrine in Saint-Pierre housed enslaved people and later indentured labourers for nearly two centuries. Each room measured approximately 4 by 4 metres (16 square metres) and could house a family or several single workers. Source for the dimensions: Proceedings of the Revenue and Agricultural Department, January 1883; report from the British Consulate in Réunion, 20 March 1883.",
+      "cr": "@cgi",
+      "n": "@still",
+      "s": "Caption from the Mission's notes. Title written for this catalogue from the image; to be checked.",
+      "th": ["homes", "places"],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R5.4",
+      "slug": "r5-dwelling-4-la-cafrine-row",
+      "src": "reunion/5/4. The calbanons of La Cafrine in Saint-Pierre .png",
+      "t": "The calbanons of La Cafrine, Saint-Pierre",
+      "c": "The calbanons of La Cafrine in Saint-Pierre housed enslaved people and later indentured labourers for nearly two centuries. Each room measured approximately 4 by 4 metres (16 square metres) and could house a family or several single workers. Source for the dimensions: Proceedings of the Revenue and Agricultural Department, January 1883; report from the British Consulate in Réunion, 20 March 1883.",
+      "cr": "@cgi",
+      "n": "@nosource",
+      "s": "Caption from the Mission's notes.",
+      "th": ["homes", "places"],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R5.5",
+      "slug": "r5-dwelling-5-jacques-bel-air-lane",
+      "src": "reunion/5/1. Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne. Photo Credit - Bernard BATOU.jpg",
+      "t": "Calbanons of Jacques Bel Air, Sainte-Suzanne, 1996",
+      "c": "Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne.",
+      "cr": "@batou",
+      "s": "Caption from the Mission's file name.",
+      "th": ["homes", "places"],
+      "ty": "photo",
+      "er": "recent"
+    },
+    {
+      "code": "R5.6",
+      "slug": "r5-dwelling-6-jacques-bel-air-field",
+      "src": "reunion/5/2. Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne. Photo Credit - Bernard BATOU.JPG",
+      "t": "Calbanons of Jacques Bel Air across a field, Sainte-Suzanne, 1996",
+      "c": "Calbanons of Jacques Bel Air, photographed in 1996 in Sainte-Suzanne.",
+      "cr": "@batou",
+      "s": "Caption from the Mission's file name.",
+      "th": ["homes", "places", "plantations"],
+      "ty": "photo",
+      "er": "recent"
+    }
+  ]
+}
