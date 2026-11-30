@@ -74,6 +74,7 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 .view h2 { font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; margin: 0.4rem 0 0; border-top: 2px solid #000; padding-top: 12px; }
 .say { margin: 0.75rem 0 0; max-width: 46ch; }
 .error { margin: 1rem 0 0; font-weight: 600; }
+.donate .error { margin: 12px 0 0; }
 /* After the click: the page this phone got, as one large letter on a blank screen. A tap on it goes back to the three buttons. */
 #give.done > :not(.letter) { display: none; }
 .letter { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; text-decoration: none; font-weight: 600; font-size: min(110vw, 80vh); line-height: 1; padding-top: 0.28em; }
@@ -92,6 +93,8 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 .other input { width: 8rem; font-size: 20px; font-weight: 600; padding: 10px; border: 2px solid #000; border-radius: 0; }
 .go { display: block; width: 100%; margin-top: 14px; font-weight: 600; font-size: 20px; line-height: 1.2; padding: 16px; background: #000; color: #fff; border: 0; cursor: pointer; }
 .go:disabled { background: rgba(0, 0, 0, 0.4); cursor: default; }
+.seg button:disabled, .amt:disabled, .notnow:disabled { cursor: default; }
+.notnow:disabled { color: rgba(0, 0, 0, 0.6); text-decoration: none; }
 .notnow { background: none; border: 0; padding: 10px 0 0; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; cursor: pointer; }
 /* The room's data */
 .datat { width: 100%; max-width: 40rem; border-collapse: collapse; margin-top: 1rem; }
@@ -156,10 +159,10 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
         </div>
         <label class="other" id="other" hidden>$ <input type="number" inputmode="numeric" min="1" max="10000" step="1" aria-label="Other amount in dollars"></label>
         <button type="button" class="go" id="go">Give</button>
+        <p class="error" id="give-error" role="alert" hidden>That did not send. Check your connection and tap again.</p>
         <button type="button" class="notnow" id="notnow">Not today</button>
       </div>
       <p class="small muted" id="give-note">The farm is fictional and nothing is charged. Your choice goes into the room's data.</p>
-      <p class="error" id="give-error" hidden>That did not send. Check your connection and tap again.</p>
       <a class="letter" id="give-letter" href="#home" hidden></a>
     </section>
 
@@ -218,11 +221,15 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   function send(data) {
     data.visitor = visitor;
     if (!ENDPOINT) return Promise.resolve(true);
+    // A send that has not come back in 20 seconds counts as failed, so the buttons never stay locked.
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timeout = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
     return fetch(ENDPOINT, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data)
-    }).then(function () { return true; }, function () { return false; });
+      body: JSON.stringify(data),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function () { clearTimeout(timeout); return true; }, function () { clearTimeout(timeout); return false; });
   }
   function load() {
     if (!ENDPOINT) return Promise.resolve(null);
@@ -299,14 +306,31 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
     });
   });
   otherInput.addEventListener('input', drawDonate);
-  function gave(choice) {
-    if (store.get('gave')) return;
+  // While an answer is on its way, everything in the box locks and the button that was tapped reads "Sending…",
+  // so a second tap cannot send a second answer. A failed send unlocks the box and shows the message under Give.
+  var notnow = document.getElementById('notnow');
+  var sending = false;
+  function lock(on, tapped) {
+    sending = on;
+    Array.prototype.forEach.call(donate.querySelectorAll('button, input'), function (el) { el.disabled = on; });
+    if (on) { tapped.textContent = 'Sending…'; return; }
+    notnow.textContent = 'Not today';
+    drawDonate();
+  }
+  function gave(choice, tapped) {
+    if (sending || store.get('gave')) return;
     var err = document.getElementById('give-error');
     err.hidden = true;
     var data = { activity: 'give', page: page, gave: choice !== null };
     if (choice) { data.type = choice.type; data.amount = choice.amount; }
+    lock(true, tapped);
     send(data).then(function (ok) {
-      if (!ok) { err.hidden = false; return; }
+      if (!ok) {
+        lock(false);
+        err.hidden = false;
+        if (err.scrollIntoView) err.scrollIntoView({ block: 'center' });
+        return;
+      }
       store.set('gave', choice ? choice.type + ' $' + choice.amount : 'Not today');
       afterGive();
     });
@@ -321,9 +345,9 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   }
   go.addEventListener('click', function () {
     var dollars = chosen.amt === 'other' ? Math.round(Number(otherInput.value) || 0) : Number(chosen.amt);
-    if (dollars >= 1 && dollars <= 10000) gave({ type: chosen.type, amount: dollars });
+    if (dollars >= 1 && dollars <= 10000) gave({ type: chosen.type, amount: dollars }, go);
   });
-  document.getElementById('notnow').addEventListener('click', function () { gave(null); });
+  notnow.addEventListener('click', function () { gave(null, notnow); });
   if (store.get('gave')) afterGive(); else drawDonate();
 
   // The room's data
