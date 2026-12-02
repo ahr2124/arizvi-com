@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>A/B testing for business goals | Ali Rizvi</title>
-<meta name="description" content="The class page for A/B testing for business goals: a donation page, the room's data, and the class workbook.">
+<title>Thank you | Ali Rizvi</title>
+<meta name="description" content="Thank you for hosting me at Tulane.">
 <link rel="canonical" href="https://arizvi.com/tulane/">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -14,107 +14,40 @@
 <link rel="preload" href="/fonts/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* One file, like /ablookup. The class page for the Tulane campus visit: three buttons. Button 1 is the room's own
-   A/B test, a donation page; button 2 opens the class workbook; button 3 makes a copy of it to work in. The look
-   follows VOICE.md: one typeface, black on white, 2px rules above sections and 1px
-   between rows, and Tulane's highlighter (#A4D9C6, pale #E3F3ED), always behind black text. The data colours are
-   the slides': Tulane green for page A and Tulane blue for page B. Answers from button 1 go to a Google Sheet
-   through its Apps Script web app (ENDPOINT, near the end). */
+/* /tulane after the campus visit (Ali, 2 Dec 2026: "shut down the Tulane site and leave a note saying: Thank you for
+   hosting me"). One file, no script. The class page that stood here from 24 Nov 2026 (three buttons, and the donation
+   page that sent to the Google Sheet) is in the history at commit d7d3b0b. The class notebook and the farm's data
+   still sit beside this file, unlinked, so a saved Colab link still opens. The look is the class page's: one typeface,
+   black on white, and Tulane's highlighter (#A4D9C6), always behind black text. */
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 :root {
   --font: 'Cooper Hewitt', Helvetica, Arial, sans-serif;
   --max: 1100px;
   --pad: 20px;
   --hl: #A4D9C6;
-  --hl-soft: #E3F3ED;
-  --a: #285C4D;
-  --b: #71C5E8;
 }
 @media (min-width: 768px) { :root { --pad: 48px; } }
 * { box-sizing: border-box; }
-html { background: #fff; color: #000; font-family: var(--font); font-weight: 400; font-size: 18px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+html { background: #fff; color: #000; font-family: var(--font); font-weight: 400; font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 /* The black footer sits at the foot of the window even when the page is short. */
 body > .container { flex: 1 0 auto; width: 100%; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-button, input, select, textarea { font-family: var(--font); color: #000; }
 :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
-[hidden] { display: none !important; }
 .container { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
-.label { font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.4; margin: 0; }
-.muted { color: rgba(0, 0, 0, 0.6); }
-.small { font-size: 15px; }
-.code { margin: 1.75rem 0 0; }
-.code a { color: inherit; }
 /* The top of the page: a rule in the school's highlighter, and nothing else */
 .top-rule { height: 4px; margin-top: 20px; background: var(--hl); }
-/* Opening */
 .intro { padding-top: clamp(1.75rem, 6vw, 3.5rem); }
-h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0; max-width: 16ch; }
+h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0; max-width: 16ch; text-wrap: balance; }
 mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inherit; padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.lede { margin: 1rem 0 0; max-width: 46ch; }
-/* The three buttons */
-.tiles { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; gap: 16px; } }
-@media (min-width: 1024px) { .tiles { grid-template-columns: 1fr 1fr 1fr; } }
-.tiles li { display: flex; }
-.tile { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 14px 16px; border: 2px solid #000; background: #fff; text-decoration: none; }
-.tile:hover { background: var(--hl-soft); }
-.tile .num { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--hl); font-weight: 600; font-size: 22px; }
-.tile .what { display: flex; flex-direction: column; min-width: 0; }
-.tile .name { font-weight: 600; font-size: 21px; line-height: 1.2; }
-.tile .sub { font-size: 15px; color: rgba(0, 0, 0, 0.6); }
-.tile .done { margin-left: auto; flex: none; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; background: var(--hl); padding: 4px 10px; border-radius: 999px; }
-/* One activity at a time */
-.view { padding-top: 1rem; }
-.back { display: inline-block; padding: 10px 0; font-size: 15px; }
-.view h2 { font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; margin: 0.4rem 0 0; border-top: 2px solid #000; padding-top: 12px; }
-.say { margin: 0.75rem 0 0; max-width: 46ch; }
-.error { margin: 1rem 0 0; font-weight: 600; }
-.donate .error { margin: 12px 0 0; }
-/* After the click: the page this phone got, as one large letter on a blank screen. A tap on it goes back to the three buttons. */
-#give.done > :not(.letter) { display: none; }
-.letter { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; text-decoration: none; font-weight: 600; font-size: min(110vw, 80vh); line-height: 1; padding-top: 0.28em; }
-/* The top padding sets the capital in the middle of the screen: in a line as tall as the type, Cooper Hewitt's capitals sit high. */
-/* The donation box: the same box for every phone, with one change, the gift that comes chosen */
-.donate { margin-top: 1.25rem; border: 2px solid #000; padding: 18px; max-width: 28rem; }
-.donate h3 { margin: 4px 0 14px; font-weight: 600; font-size: 24px; line-height: 1.15; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #000; margin-bottom: 12px; }
-.seg button { font-weight: 600; font-size: 18px; padding: 12px; background: #fff; border: 0; cursor: pointer; }
-.seg button + button { border-left: 2px solid #000; }
-.seg button[aria-pressed='true'] { background: var(--hl); }
-.amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.amt { font-weight: 600; font-size: 20px; line-height: 1; padding: 14px; border: 2px solid #000; background: #fff; cursor: pointer; }
-.amt[aria-pressed='true'] { background: var(--hl); }
-.other { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 600; font-size: 20px; }
-.other input { width: 8rem; font-size: 20px; font-weight: 600; padding: 10px; border: 2px solid #000; border-radius: 0; }
-.go { display: block; width: 100%; margin-top: 14px; font-weight: 600; font-size: 20px; line-height: 1.2; padding: 16px; background: #000; color: #fff; border: 0; cursor: pointer; }
-.go:disabled { background: rgba(0, 0, 0, 0.4); cursor: default; }
-.seg button:disabled, .amt:disabled, .notnow:disabled { cursor: default; }
-.notnow:disabled { color: rgba(0, 0, 0, 0.6); text-decoration: none; }
-.notnow { background: none; border: 0; padding: 10px 0 0; font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; cursor: pointer; }
-/* The room's data */
-.datat { width: 100%; max-width: 40rem; border-collapse: collapse; margin-top: 1rem; }
-.datat th, .datat td { text-align: right; padding: 10px 0 10px 12px; border-top: 1px solid #000; }
-.datat th:first-child, .datat td:first-child { text-align: left; padding-left: 0; }
-.datat thead th { border-top: 0; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; }
-.datat tbody td { font-weight: 600; }
-.datat tbody td:first-child { font-weight: 400; }
-.datat tr.key td { background: var(--hl-soft); }
-.chip { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
-.chip.a { background: var(--a); }
-.chip.b { background: var(--b); }
-.verdict { margin: 1.25rem 0 0; max-width: 40rem; font-size: 19px; }
-.stamp { margin: 0.75rem 0 0; }
+.lede { margin: 1rem 0 0; max-width: 46ch; text-wrap: balance; }
+.sign { margin: 1.5rem 0 0; font-weight: 600; }
 /* Footer: the site's black band */
 .site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
 .site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
 .site-footer p:last-child { margin-bottom: 0; }
 .site-footer a:focus-visible { outline-color: #fff; }
-@media (pointer: coarse) { .back, .notnow { padding-top: 12px; padding-bottom: 12px; } }
 @media print { .site-footer { background: none; color: #000; } }
 </style>
 </head>
@@ -123,277 +56,19 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   <div class="top-rule"></div>
 
   <main id="main">
-    <!-- The three buttons. Button 2 carries a second address for phones (data-phone): Analysis (phone), the narrow copy. -->
-    <section id="home" class="view">
-      <div class="intro">
-        <h1>A/B testing for <mark>business goals</mark></h1>
-        <p class="lede">Tap a button when we get to it in class. Your answers are anonymous.</p>
-      </div>
-      <noscript><p class="error">This page needs JavaScript to send your answers.</p></noscript>
-      <ul class="tiles">
-        <li><a class="tile" href="#give" data-tile="give"><span class="num">1</span><span class="what"><span class="name">Give to the farm</span><span class="sub">A donation page</span></span></a></li>
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/edit?gid=1354124426#gid=1354124426" data-phone="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/edit?gid=77001#gid=77001" target="_blank" rel="noopener"><span class="num">2</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/copy" target="_blank" rel="noopener"><span class="num">3</span><span class="what"><span class="name">Make a copy of the workbook</span><span class="sub">To your Google account</span></span></a></li>
-      </ul>
-      <p class="code small muted">On a phone, button 2 opens the tabs marked (phone). The room's numbers from button 1: <a href="#data">our data</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1NFuywsqr0shyLmnL4z3D8pYn4JHXOsrEal9c72R42Bg/export?format=xlsx">download the workbook</a>. Colab file in Python: <a href="https://colab.research.google.com/github/ahr2124/arizvi-com/blob/main/public/tulane/ab-test.ipynb" target="_blank" rel="noopener">open the notebook</a>. Downloadable file: <a href="/tulane/farm.csv" download>the farm's data</a>.</p>
-    </section>
-
-    <!-- Button 1: the room's own A/B test. Each phone gets page A or page B once, at random, and keeps it.
-         After the tap on Give or Not today, the phone shows only that page's letter. -->
-    <section id="give" class="view" hidden>
-      <a class="back" href="#home">Back to the three buttons</a>
-      <h2>Give to the farm</h2>
-      <p class="say">Bayou Bloom Youth Farm pays New Orleans youth to grow and sell food. It is Giving Tuesday, and this is the farm's donation page. Give the way you would if it were real.</p>
-      <div class="donate" id="donate">
-        <p class="label">Bayou Bloom Youth Farm</p>
-        <h3>Support our youth crew</h3>
-        <div class="seg" role="group" aria-label="How often">
-          <button type="button" data-type="Monthly" aria-pressed="false">Monthly</button>
-          <button type="button" data-type="One-time" aria-pressed="false">One-time</button>
-        </div>
-        <div class="amounts" role="group" aria-label="Amount">
-          <button type="button" class="amt" data-amt="25" aria-pressed="false">$25</button>
-          <button type="button" class="amt" data-amt="50" aria-pressed="false">$50</button>
-          <button type="button" class="amt" data-amt="100" aria-pressed="false">$100</button>
-          <button type="button" class="amt" data-amt="other" aria-pressed="false">Other</button>
-        </div>
-        <label class="other" id="other" hidden>$ <input type="number" inputmode="numeric" min="1" max="10000" step="1" aria-label="Other amount in dollars"></label>
-        <button type="button" class="go" id="go">Give</button>
-        <p class="error" id="give-error" role="alert" hidden>That did not send. Check your connection and tap again.</p>
-        <button type="button" class="notnow" id="notnow">Not today</button>
-      </div>
-      <p class="small muted" id="give-note">The farm is fictional and nothing is charged. Your choice goes into the room's data.</p>
-      <a class="letter" id="give-letter" href="#home" hidden></a>
-    </section>
-
-    <!-- The room's data, from the sheet (linked under the three buttons) -->
-    <section id="data" class="view" hidden>
-      <a class="back" href="#home">Back to the three buttons</a>
-      <h2>Our data</h2>
-      <p class="say">Every phone in the room saw one donation page, chosen at random. Here is what the room chose.</p>
-      <table class="datat">
-        <thead><tr><th></th><th><span class="chip a"></span>Page&nbsp;A</th><th><span class="chip b"></span>Page&nbsp;B</th></tr></thead>
-        <tbody>
-          <tr><td>Visitors</td><td data-k="A.visitors">-</td><td data-k="B.visitors">-</td></tr>
-          <tr><td>Donors</td><td data-k="A.donors">-</td><td data-k="B.donors">-</td></tr>
-          <tr class="key"><td>Conversion rate</td><td data-k="A.conversion" data-f="pct">-</td><td data-k="B.conversion" data-f="pct">-</td></tr>
-          <tr><td>Monthly donors</td><td data-k="A.monthly">-</td><td data-k="B.monthly">-</td></tr>
-          <tr><td>One-time donors</td><td data-k="A.onetime">-</td><td data-k="B.onetime">-</td></tr>
-          <tr class="key"><td>Lifetime value per donor</td><td data-k="A.ltv" data-f="usd">-</td><td data-k="B.ltv" data-f="usd">-</td></tr>
-          <tr class="key"><td>Value per visitor</td><td data-k="A.vpv" data-f="usd">-</td><td data-k="B.vpv" data-f="usd">-</td></tr>
-        </tbody>
-      </table>
-      <p class="verdict" id="verdict">The room's numbers appear here once answers come in.</p>
-      <p class="small muted">Lifetime value uses the numbers from the slides: a monthly gift times 22 months, and a one-time gift times 1.3 gifts.</p>
-      <p class="small muted stamp" id="stamp"></p>
-    </section>
+    <div class="intro">
+      <h1>Thank you for <mark>hosting&nbsp;me</mark></h1>
+      <p class="lede">I really enjoyed my visit to Tulane and teaching A/B testing with you.</p>
+      <p class="sign">Ali</p>
+    </div>
   </main>
 </div>
 
 <footer class="site-footer">
   <div class="container">
-    <p>The farm is fictional, and its numbers are simulated for class. Answers are anonymous.</p>
+    <p>The class page for A/B testing for business goals is now closed.</p>
+    <p><a href="/">arizvi.com</a></p>
   </div>
 </footer>
-
-<script>
-(function () {
-  // The Apps Script web app on the class sheet: the "Tulane class page" project, deployed 22 Nov 2026 to run as Ali,
-  // open to anyone. Left empty, the page still works, and answers stay on the phone.
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzeOcoIA7pEmmXaOUefElwE5W7z1XURHbdJNeMCJz4XcjnKTF_ET65VHZCCTcowKMWSfg/exec';
-
-  var store = {
-    get: function (k) { try { return window.localStorage.getItem('tulane.' + k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem('tulane.' + k, v); } catch (e) {} }
-  };
-  var visitor = store.get('visitor');
-  if (!visitor) {
-    visitor = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-    store.set('visitor', visitor);
-  }
-  // The coin flip, once per phone, kept so a refresh shows the same page.
-  var page = store.get('page');
-  if (page !== 'A' && page !== 'B') {
-    page = Math.random() < 0.5 ? 'A' : 'B';
-    store.set('page', page);
-  }
-
-  function send(data) {
-    data.visitor = visitor;
-    if (!ENDPOINT) return Promise.resolve(true);
-    // A send that has not come back in 20 seconds counts as failed, so the buttons never stay locked.
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timeout = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
-    return fetch(ENDPOINT, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data),
-      signal: ctl ? ctl.signal : undefined
-    }).then(function () { clearTimeout(timeout); return true; }, function () { clearTimeout(timeout); return false; });
-  }
-  function load() {
-    if (!ENDPOINT) return Promise.resolve(null);
-    return fetch(ENDPOINT + (ENDPOINT.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .catch(function () { return null; });
-  }
-
-  // One view at a time, from the address
-  var VIEWS = ['home', 'give', 'data'];
-  var timer = null;
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function every(fn) { stop(); fn(); timer = setInterval(fn, 5000); }
-  function show() {
-    var id = (window.location.hash || '#home').slice(1);
-    if (id === 'reset') {
-      // After a practice run: forget this phone's page, answers and Done marks, then start again
-      try {
-        for (var i = window.localStorage.length - 1; i >= 0; i--) {
-          var key = window.localStorage.key(i);
-          if (key && key.indexOf('tulane.') === 0) window.localStorage.removeItem(key);
-        }
-      } catch (e) {}
-      window.location.replace(window.location.pathname);
-      return;
-    }
-    if (VIEWS.indexOf(id) < 0) id = 'home';
-    VIEWS.forEach(function (v) { document.getElementById(v).hidden = v !== id; });
-    window.scrollTo(0, 0);
-    stop();
-    if (id === 'home') marks();
-    if (id === 'data') every(function () { load().then(drawData); });
-  }
-  function marks() {
-    var done = { give: store.get('gave') };
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tile]'), function (t) {
-      var old = t.querySelector('.done');
-      if (old) old.parentNode.removeChild(old);
-      if (done[t.getAttribute('data-tile')]) {
-        var s = document.createElement('span');
-        s.className = 'done';
-        s.textContent = 'Done';
-        t.appendChild(s);
-      }
-    });
-  }
-
-  // Button 1: the donation page. Page A comes with $25 a month chosen; page B with $100 once. Everything else is the same.
-  var chosen = { type: page === 'A' ? 'Monthly' : 'One-time', amt: page === 'A' ? '25' : '100' };
-  var donate = document.getElementById('donate');
-  var other = document.getElementById('other');
-  var otherInput = other.querySelector('input');
-  var go = document.getElementById('go');
-  function drawDonate() {
-    Array.prototype.forEach.call(donate.querySelectorAll('[data-type]'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === chosen.type));
-    });
-    Array.prototype.forEach.call(donate.querySelectorAll('[data-amt]'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-amt') === chosen.amt));
-    });
-    other.hidden = chosen.amt !== 'other';
-    var dollars = chosen.amt === 'other' ? Math.round(Number(otherInput.value) || 0) : Number(chosen.amt);
-    go.disabled = !(dollars >= 1 && dollars <= 10000);
-    go.textContent = dollars >= 1 ? 'Give $' + dollars + (chosen.type === 'Monthly' ? ' a month' : '') : 'Give';
-  }
-  Array.prototype.forEach.call(donate.querySelectorAll('[data-type]'), function (b) {
-    b.addEventListener('click', function () { chosen.type = b.getAttribute('data-type'); drawDonate(); });
-  });
-  Array.prototype.forEach.call(donate.querySelectorAll('[data-amt]'), function (b) {
-    b.addEventListener('click', function () {
-      chosen.amt = b.getAttribute('data-amt');
-      drawDonate();
-      if (chosen.amt === 'other') otherInput.focus();
-    });
-  });
-  otherInput.addEventListener('input', drawDonate);
-  // While an answer is on its way, everything in the box locks and the button that was tapped reads "Sending…",
-  // so a second tap cannot send a second answer. A failed send unlocks the box and shows the message under Give.
-  var notnow = document.getElementById('notnow');
-  var sending = false;
-  function lock(on, tapped) {
-    sending = on;
-    Array.prototype.forEach.call(donate.querySelectorAll('button, input'), function (el) { el.disabled = on; });
-    if (on) { tapped.textContent = 'Sending…'; return; }
-    notnow.textContent = 'Not today';
-    drawDonate();
-  }
-  function gave(choice, tapped) {
-    if (sending || store.get('gave')) return;
-    var err = document.getElementById('give-error');
-    err.hidden = true;
-    var data = { activity: 'give', page: page, gave: choice !== null };
-    if (choice) { data.type = choice.type; data.amount = choice.amount; }
-    lock(true, tapped);
-    send(data).then(function (ok) {
-      if (!ok) {
-        lock(false);
-        err.hidden = false;
-        if (err.scrollIntoView) err.scrollIntoView({ block: 'center' });
-        return;
-      }
-      store.set('gave', choice ? choice.type + ' $' + choice.amount : 'Not today');
-      afterGive();
-    });
-  }
-  function afterGive() {
-    // The screen becomes the page's letter, A or B, with no other text. A tap on it goes back to the three buttons.
-    var letter = document.getElementById('give-letter');
-    letter.textContent = page;
-    letter.setAttribute('aria-label', 'Page ' + page + '. Back to the three buttons.');
-    letter.hidden = false;
-    document.getElementById('give').className = 'view done';
-  }
-  go.addEventListener('click', function () {
-    var dollars = chosen.amt === 'other' ? Math.round(Number(otherInput.value) || 0) : Number(chosen.amt);
-    if (dollars >= 1 && dollars <= 10000) gave({ type: chosen.type, amount: dollars }, go);
-  });
-  notnow.addEventListener('click', function () { gave(null, notnow); });
-  if (store.get('gave')) afterGive(); else drawDonate();
-
-  // The room's data
-  function fmt(v, f) {
-    if (v === '' || v === null || v === undefined || isNaN(Number(v))) return '-';
-    v = Number(v);
-    if (f === 'pct') return (v * 100).toFixed(1) + '%';
-    if (f === 'usd') return '$' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return String(Math.round(v));
-  }
-  function drawData(d) {
-    if (!d || !d.A) return;
-    Array.prototype.forEach.call(document.querySelectorAll('#data [data-k]'), function (td) {
-      var k = td.getAttribute('data-k').split('.');
-      td.textContent = fmt(d[k[0]][k[1]], td.getAttribute('data-f'));
-    });
-    var t = d.test || {};
-    var n = (Number(d.A.visitors) || 0) + (Number(d.B.visitors) || 0);
-    var v = document.getElementById('verdict');
-    if (!n) {
-      v.textContent = 'The room\'s numbers appear here once answers come in.';
-    } else if (!Number(t.se)) {
-      v.textContent = 'Not enough answers on both pages yet to test the gap in conversion.';
-    } else {
-      var gap = Number(t.gap) * 100;
-      var p = Number(t.p);
-      v.textContent = 'Gap in conversion, page B minus page A: ' + (gap >= 0 ? '+' : '') + gap.toFixed(1) + ' points (p = ' + p.toFixed(2) + '). ' +
-        (p < 0.05 ? 'A gap this size would be rare by chance.'
-                  : 'With this few people, a gap this size is common by chance. That is why the farm ran its test on 2,800 visitors a page.');
-    }
-    var now = new Date();
-    document.getElementById('stamp').textContent = 'Updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '. It refreshes every few seconds.';
-  }
-
-  // Button 2: a phone gets the tab made for phones (data-phone), and anything larger keeps the full workbook.
-  // A phone is a screen under 600 CSS pixels on its short side, so a narrow window on a laptop still counts as a laptop.
-  var shortSide = Math.min(window.screen.width, window.screen.height);
-  if (shortSide > 0 && shortSide < 600) {
-    Array.prototype.forEach.call(document.querySelectorAll('a[data-phone]'), function (a) {
-      a.href = a.getAttribute('data-phone');
-    });
-  }
-
-  window.addEventListener('hashchange', show);
-  show();
-})();
-</script>
 </body>
 </html>
