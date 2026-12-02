@@ -7,14 +7,17 @@ Usage:  python3 scripts/tim-sites/build.py scripts/tim-sites/<site>    (from the
                   noindex (true while parked on arizvi.com), out (page path to write, relative to <site>)
 <site>/page.html  the <body> markup. Placeholders:
     {{I:name}}   an inline Lucide icon from ICONS below
-    {{MARK}}     the brand mark (navy circle with three waves)
+    {{LOGO}}     the official TIM horizontal logo (white grounds only)
+    {{HEROWAVE}} the hero's bottom edge: the logo's three waves, cyan, sky, mist
+    {{FOOTWAVE}} the same three waves at the top of the navy-deep footer
     {{DIAGRAM}}  the "insert inside your pad" diagram (title uses product_name)
     {{FALLBACK}} small insert graphic shown if the product photo fails to load
     {{BUY}}      meta.buy_url
 Output: <site>/dist/index.html, one self-contained file (logo and favicon inlined), and a copy at meta.out.
+Design: TIM Care design system (Claude design file, Nov 2026); see tim.css.
 Copy must be US English.
 """
-import base64, html, json, os, re, shutil, sys, urllib.parse
+import base64, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -48,15 +51,17 @@ ICONS = {
     "shopping-bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
 }
 
-MARK = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-        '<circle cx="32" cy="32" r="32" fill="#052C69"/>'
-        '<g fill="none" stroke-linecap="round" stroke-width="4.4">'
-        '<path d="M13 26c6-4.5 12.5-4.5 19 0s13 4.5 19 0" stroke="#BFE6F9"/>'
-        '<path d="M13 35c6-4.5 12.5-4.5 19 0s13 4.5 19 0" stroke="#2FB3E8"/>'
-        '<path d="M13 44c6-4.5 12.5-4.5 19 0s13 4.5 19 0" stroke="#2FB3E8" opacity=".55"/>'
-        '</g></svg>')
+HERO_WAVE = ('<svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+             '<path d="M0 44C360 44 560 12 860 12C1100 12 1280 22 1440 8V72H0Z" fill="#00A5E2"/>'
+             '<path d="M0 52C360 52 560 20 860 20C1100 20 1280 30 1440 16V72H0Z" fill="#54B4E5"/>'
+             '<path d="M0 60C360 60 560 28 860 28C1100 28 1280 38 1440 24V72H0Z" fill="#A6D4F2"/>'
+             '<path d="M0 68C360 68 560 36 860 36C1100 36 1280 46 1440 32V72H0Z" fill="#FFFFFF"/></svg>')
 
-FAVICON = MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+FOOT_WAVE = ('<svg class="waverule" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="height:clamp(24px,3vw,40px)">'
+             '<path d="M0 22C360 22 560 4 860 4C1100 4 1280 10 1440 2V40H0Z" fill="#00A5E2"/>'
+             '<path d="M0 27C360 27 560 9 860 9C1100 9 1280 15 1440 7V40H0Z" fill="#54B4E5"/>'
+             '<path d="M0 32C360 32 560 14 860 14C1100 14 1280 20 1440 12V40H0Z" fill="#A6D4F2"/>'
+             '<path d="M0 37C360 37 560 19 860 19C1100 19 1280 25 1440 17V40H0Z" fill="#062D6A"/></svg>')
 
 OUTER = ("M150 50C150 32 166 20 184 20H336C354 20 370 32 370 50C370 110 338 150 338 200"
          "C338 250 370 290 370 350C370 368 354 380 336 380H184C166 380 150 368 150 350"
@@ -75,10 +80,10 @@ def diagram(product_name):
         '<svg class="diagram" viewBox="130 10 260 380" role="img" aria-labelledby="dgT">'
         f'<title id="dgT">{t}</title>'
         '<defs><linearGradient id="dgIns" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#8FD6F4"/><stop offset="1" stop-color="#2FB3E8"/></linearGradient>'
+        '<stop offset="0" stop-color="#54B4E5"/><stop offset="1" stop-color="#00A5E2"/></linearGradient>'
         f'<clipPath id="dgClip"><path d="{INSERT}"/></clipPath></defs>'
-        f'<path d="{OUTER}" fill="#F3F8FC" stroke="#C9DCEB" stroke-width="2"/>'
-        f'<path d="{INSET}" fill="none" stroke="#D9E6F0" stroke-width="1.5" stroke-dasharray="5 6"/>'
+        f'<path d="{OUTER}" fill="#EDF6FC" stroke="#A6D4F2" stroke-width="2"/>'
+        f'<path d="{INSET}" fill="none" stroke="#A6D4F2" stroke-width="1.5" stroke-dasharray="5 6"/>'
         f'<path d="{INSERT}" fill="url(#dgIns)"/>'
         '<g clip-path="url(#dgClip)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92">'
         '<path d="M214 168c15-9 30-9 46 0s31 9 46 0"/>'
@@ -87,7 +92,7 @@ def diagram(product_name):
 
 
 FALLBACK = ('<svg class="fallback" viewBox="200 44 120 312" aria-hidden="true" focusable="false">'
-            f'<path d="{INSERT}" fill="#2FB3E8"/>'
+            f'<path d="{INSERT}" fill="#00A5E2"/>'
             '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92">'
             '<path d="M228 170c11-7 21-7 32 0s21 7 32 0"/><path d="M228 200c11-7 21-7 32 0s21 7 32 0"/>'
             '<path d="M228 230c11-7 21-7 32 0s21 7 32 0"/></g></svg>')
@@ -109,18 +114,22 @@ def build(site):
     if os.path.exists(extra):
         css += "\n/* site-only */\n" + open(extra, encoding="utf-8").read()
     page = re.sub(r"\{\{I:([a-z0-9-]+)\}\}", lambda m: icon(m.group(1)), page)
-    page = (page.replace("{{MARK}}", MARK)
+    logo_b64 = base64.b64encode(open(os.path.join(HERE, "assets", "tim-horizontal.png"), "rb").read()).decode()
+    logo = (f'<img class="tim-logo" src="data:image/png;base64,{logo_b64}" '
+            'alt="TIM, Total Incontinence Management" width="640" height="148">')
+    page = (page.replace("{{LOGO}}", logo)
+                .replace("{{HEROWAVE}}", HERO_WAVE)
+                .replace("{{FOOTWAVE}}", FOOT_WAVE)
                 .replace("{{DIAGRAM}}", diagram(meta.get("product_name", "insert")))
                 .replace("{{FALLBACK}}", FALLBACK)
                 .replace("{{BUY}}", html.escape(meta["buy_url"], quote=True)))
     left = re.findall(r"\{\{[^}]*\}\}", page)
     if left:
         raise SystemExit(f"unresolved placeholders: {left}")
-    # One self-contained file: the TIM logo and favicon go inline, so the page works at any address
+    # One self-contained file: the logo and favicon are inlined, so the page works at any address
     # (its own domain, a Netlify project, or a folder such as arizvi.com/worryfreepads/).
-    logo_b64 = base64.b64encode(open(os.path.join(HERE, "assets", "tim-logo.png"), "rb").read()).decode()
-    page = re.sub(r'src="/?tim-logo\.png"', f'src="data:image/png;base64,{logo_b64}"', page)
-    favicon_uri = "data:image/svg+xml," + urllib.parse.quote(FAVICON, safe=":/=\"' #,.-")
+    fav_b64 = base64.b64encode(open(os.path.join(HERE, "assets", "tim-favicon.png"), "rb").read()).decode()
+    favicon_uri = f"data:image/png;base64,{fav_b64}"
     e = lambda k: html.escape(meta[k], quote=True)
     robots = '<meta name="robots" content="noindex">\n' if meta.get("noindex") else ""
     head = f"""<!doctype html>
@@ -131,8 +140,8 @@ def build(site):
 <title>{e('title')}</title>
 <meta name="description" content="{e('description')}">
 <link rel="canonical" href="{e('url')}">
-<meta name="theme-color" content="#052C69">
-{robots}<link rel="icon" href="{html.escape(favicon_uri, quote=True)}" type="image/svg+xml">
+<meta name="theme-color" content="#062D6A">
+{robots}<link rel="icon" href="{html.escape(favicon_uri, quote=True)}" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e('og_title')}">
 <meta property="og:description" content="{e('description')}">
@@ -141,7 +150,7 @@ def build(site):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
 <style>
 {css}</style>
 </head>
@@ -150,9 +159,6 @@ def build(site):
     out = head + page.strip() + "\n</body>\n</html>\n"
     dist = os.path.join(site, "dist")
     os.makedirs(dist, exist_ok=True)
-    for old in ("favicon.svg", "tim-logo.png"):  # earlier builds wrote these beside the page
-        if os.path.exists(os.path.join(dist, old)):
-            os.remove(os.path.join(dist, old))
     open(os.path.join(dist, "index.html"), "w", encoding="utf-8").write(out)
     print(f"built {dist}/index.html ({len(out):,} bytes, single file)")
     if meta.get("out"):  # e.g. "../../../public/worryfreepads/index.html", relative to the site folder
