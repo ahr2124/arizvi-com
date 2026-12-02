@@ -1,0 +1,4 @@
+/* noonewillknowpad: profile legend swatches and a shorter wordmark on phones */
+.sw-bulky{background:#EEF2F6;border:1.5px solid #C9D3DD}
+.art-card .diagram.profiles{max-height:300px}
+@media (max-width:460px){.nav .brand{font-size:1rem;gap:8px}.nav .brand svg{width:30px;height:30px}.nav .btn{padding:9px 13px}}

@@ -1,0 +1,9 @@
+/* noodorpad: three-stage hero legend and a full-width single buy card */
+.stages{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stages li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.86rem;font-weight:700;color:var(--navy);line-height:1.25}
+.stages .n{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}
+.buy.one{grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){
+  .buy.one .plan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:32px}
+  .buy.one .product-img{aspect-ratio:1/1}
+}
