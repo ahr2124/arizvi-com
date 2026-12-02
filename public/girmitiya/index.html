@@ -210,9 +210,72 @@ h1 [lang="hi"] { display: block; font-size: 0.42em; line-height: 1.3; color: var
 .track video { display: block; width: 100%; height: auto; margin: 16px 0 0; background: #000; }
 .track .text { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
 .track .credit, .track .meta { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* gate: a simple password over the archive (see the script below) */
+html:not(.in) body { overflow: hidden; }
+html:not(.in) body > :not(.gate) { visibility: hidden; }
+html.in .gate { display: none; }
+.gate { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 32px var(--pad); background: var(--night); color: var(--on-night); overflow-y: auto; }
+.g-box { width: 100%; max-width: 440px; }
+.g-mark { display: block; margin: 0 0 32px; }
+.g-title { margin: 0; font: 400 clamp(40px, 1.4rem + 3.6vw, 64px)/1 var(--f-serif); letter-spacing: -0.012em; }
+.g-title [lang="hi"] { display: block; font-size: 0.42em; line-height: 1.3; color: var(--marigold); margin-bottom: 0.14em; letter-spacing: 0; }
+.g-sub { margin: 20px 0 0; font-size: 17px; line-height: 1.55; color: var(--on-night-2); }
+.g-form { margin: 36px 0 0; }
+.g-form label { display: block; margin: 0 0 8px; font-size: 14px; color: var(--on-night-2); }
+.g-field { display: flex; gap: 8px; }
+.g-field input { flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 14px; border: 1px solid var(--on-night-2); border-radius: 2px; background: var(--night-2); color: var(--on-night); font-size: 17px; }
+.g-field input:focus { outline: none; border-color: var(--marigold); box-shadow: 0 0 0 3px rgba(242,169,59,0.45); }
+.g-field button { flex: none; height: 52px; padding: 0 22px; border: 0; border-radius: 2px; background: var(--marigold); color: var(--on-marigold); font-weight: 600; cursor: pointer; }
+.g-field button:hover { background: var(--on-night); }
+.g-err { min-height: 1.5em; margin: 10px 0 0; font-size: 14px; color: var(--marigold); }
 </style>
+<script>
+/* A simple password over the archive, to keep casual visitors out. It is not
+   encryption: this page's source, this repository and the files in
+   /media/girmitiya/ stay public. It is checked without case or spaces, and a
+   device that has given it is not asked again. To change it, change PASS;
+   everyone is then asked for the new one. */
+(function () {
+  var PASS = 'pbd2027', KEY = 'girmitiya-pass', root = document.documentElement;
+  function ok(v) { return String(v || '').replace(/\s+/g, '').toLowerCase() === PASS.toLowerCase(); }
+  try { if (ok(localStorage.getItem(KEY))) root.classList.add('in'); } catch (e) {}
+  if (root.classList.contains('in')) return;
+  /* while the gate is up, the page's own keys (the viewer's arrows, Escape and Tab) stay off */
+  window.addEventListener('keydown', function (e) { if (!root.classList.contains('in')) e.stopPropagation(); }, true);
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'gate-form') return;
+    e.preventDefault();
+    var input = document.getElementById('gate-pass'), err = document.getElementById('gate-err');
+    if (!input.value.trim()) { input.focus(); return; }
+    if (!ok(input.value)) {
+      err.textContent = ''; input.value = ''; input.focus();
+      setTimeout(function () { err.textContent = 'That is not the password. Try again.'; }, 60);
+      return;
+    }
+    try { localStorage.setItem(KEY, PASS); } catch (x) {}
+    root.classList.add('in');
+    input.value = ''; input.blur();
+    var v = document.getElementById('viewer');
+    if (v && v.classList.contains('open')) document.getElementById('v-close').focus();
+  });
+})();
+</script>
 </head>
 <body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="g-box">
+    <svg class="g-mark" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#1B2461"/><path d="M10 28q11-7 22 0t22 0M10 40q11-7 22 0t22 0" fill="none" stroke="#F2A93B" stroke-width="5" stroke-linecap="round"/></svg>
+    <h2 class="g-title" id="gate-title"><span lang="hi">गिरमिटिया</span>The Girmitiya Story</h2>
+    <p class="g-sub">Picture archive of the exhibition at Pravasi Bharatiya Divas 2027, Kolkata.</p>
+    <form class="g-form" id="gate-form">
+      <label for="gate-pass">Password</label>
+      <div class="g-field"><input id="gate-pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" autofocus><button type="submit">Enter</button></div>
+      <p class="g-err" id="gate-err" role="alert"></p>
+    </form>
+    <noscript><p class="g-sub">Turn on JavaScript to open the archive.</p></noscript>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="The Girmitiya Story, back to the top">
