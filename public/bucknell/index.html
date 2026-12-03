@@ -51,7 +51,7 @@ h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.0
 mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inherit; padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* The two buttons */
 .tiles { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; gap: 16px; } }
+@media (min-width: 640px) { .tiles { grid-template-columns: minmax(0, 560px); gap: 16px; } }
 .tiles li { display: flex; }
 .tile { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 14px 16px; border: 2px solid #000; background: #fff; text-decoration: none; }
 .tile:hover { background: var(--hl-soft); }
@@ -73,17 +73,16 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   <div class="top-rule"></div>
 
   <main id="main">
-    <!-- The two buttons, in the order the class uses them: open the workbook, then make your own copy.
-         Button 1 carries a second address for phones (data-phone): the "LEGO sets (phone)" tab. -->
+    <!-- One button: the class workbook, view only. The class follows along while the teacher changes cells live.
+         The button carries a second address for phones (data-phone): the "LEGO sets (phone)" tab, which shows the first tab's cells in narrow columns. -->
     <section class="view">
       <div class="intro">
         <h1>Multiple linear regression for <mark>business decisions</mark></h1>
       </div>
       <ul class="tiles">
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=2108310102#gid=2108310102" data-phone="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=102#gid=102" target="_blank" rel="noopener"><span class="num">1</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num">2</span><span class="what"><span class="name">Make a copy of the workbook</span><span class="sub">To your Google account</span></span></a></li>
+        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=2108310102#gid=2108310102" data-phone="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=102#gid=102" target="_blank" rel="noopener"><span class="num" aria-hidden="true">→</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
       </ul>
-      <p class="code small muted">On a phone, work in the tab marked (phone). Button 1 opens it, and your copy has it too. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+      <p class="code small muted">On a phone, the button opens the tab marked (phone): the same cells, in narrow columns. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
     </section>
   </main>
 </div>
@@ -94,7 +93,7 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   </div>
 </footer>
 <script>
-// Button 1: a phone gets the tab made for phones (data-phone), and anything larger keeps the full workbook.
+// The button: a phone gets the tab made for phones (data-phone), and anything larger keeps the full workbook.
 // A phone is a screen under 600 CSS pixels on its short side, so a narrow window on a laptop still counts as a laptop.
 (function () {
   var shortSide = Math.min(window.screen.width, window.screen.height);
