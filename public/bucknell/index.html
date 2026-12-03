@@ -14,10 +14,12 @@
 <link rel="preload" href="/fonts/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* One file, like /tulane. The class page for the Bucknell campus visit: two buttons. Button 1 opens the class workbook,
-   view only; button 2 makes a copy of it to work in, for the pair activity. Both are links to Google and send nothing,
-   so the page has no script. The look is /tulane's: one typeface, black on white, and the site's Bucknell highlighter
-   (#FFB878, pale #FFEBD9, the tones in global.css), always behind black text. */
+/* One file, like the Tulane class page was. The class page for the Bucknell campus visit: two buttons. Button 1 opens
+   the class workbook, view only; button 2 makes a copy of it to work in, for the pair activity. Both are links to Google
+   and send nothing. On a phone, button 1 opens the workbook's "LEGO sets (phone)" tab (gid 102): the same cells as
+   "LEGO sets" (K4, K15, K23 and the rest), in narrow columns, with the 763 sets folded away to the left. The one script,
+   at the foot of the page, makes that swap. The look is the Tulane class page's: one typeface, black on white, and the
+   site's Bucknell highlighter (#FFB878, pale #FFEBD9, the tones in global.css), always behind black text. */
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -72,17 +74,18 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   <div class="top-rule"></div>
 
   <main id="main">
-    <!-- The two buttons, in the order the class uses them: open the workbook, then make your own copy. -->
+    <!-- The two buttons, in the order the class uses them: open the workbook, then make your own copy.
+         Button 1 carries a second address for phones (data-phone): the "LEGO sets (phone)" tab. -->
     <section class="view">
       <div class="intro">
         <h1>Multiple linear regression for <mark>business decisions</mark></h1>
         <p class="lede">Tap a button when we get to it in class. Button 2 makes your own copy to work in.</p>
       </div>
       <ul class="tiles">
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=2108310102#gid=2108310102" target="_blank" rel="noopener"><span class="num">1</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
+        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=2108310102#gid=2108310102" data-phone="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/edit?gid=102#gid=102" target="_blank" rel="noopener"><span class="num">1</span><span class="what"><span class="name">Open the workbook</span><span class="sub">View only, in Google Sheets</span></span></a></li>
         <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num">2</span><span class="what"><span class="name">Make a copy of the workbook</span><span class="sub">To your Google account</span></span></a></li>
       </ul>
-      <p class="code small muted">Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+      <p class="code small muted">On a phone, work in the tab marked (phone). Button 1 opens it, and your copy has it too. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
     </section>
   </main>
 </div>
@@ -92,5 +95,17 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
     <p>The sets and prices are real: LEGO's own US prices for 763 sets on sale from 2018 to 2020, priced $300 or less, from <a href="https://www.openintro.org/data/index.php?data=lego_population">OpenIntro's lego_population data</a>. LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this class.</p>
   </div>
 </footer>
+<script>
+// Button 1: a phone gets the tab made for phones (data-phone), and anything larger keeps the full workbook.
+// A phone is a screen under 600 CSS pixels on its short side, so a narrow window on a laptop still counts as a laptop.
+(function () {
+  var shortSide = Math.min(window.screen.width, window.screen.height);
+  if (shortSide > 0 && shortSide < 600) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-phone]'), function (a) {
+      a.href = a.getAttribute('data-phone');
+    });
+  }
+})();
+</script>
 </body>
 </html>
