@@ -1,0 +1,2 @@
+/* the headline is long, so it runs a step smaller than the default display size */
+.hero h1{font-size:clamp(2rem,4.4vw,2.75rem)}

@@ -58,6 +58,7 @@ p{margin:0}
 h1+.lead,h2+.lead{margin-top:16px}
 .lead{font-size:17px;line-height:28px;color:var(--muted);max-width:62ch}
 .navy .lead{color:var(--mist)}
+.nw{white-space:nowrap}
 .skip{position:absolute;left:-9999px;top:0}
 .skip:focus{left:16px;top:12px;z-index:60;background:#fff;color:var(--navy);padding:8px 16px;border-radius:var(--r-md);font-weight:600}
 
@@ -216,7 +217,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
 
 /* site-only */
 /* noonewillknowpad: legend swatch for the bulky pad in the hero drawing */
-.sw-bulky{background:#EEF2F6;border:1.5px solid #C9D3DD}
+.sw-bulky{background:#D3DBE4;border:1.5px solid #C2CCD7}
 .art-card .diagram.profiles{max-height:300px}
 </style>
 </head>
@@ -249,23 +250,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
     </div>
     <div class="hero-art">
       <figure class="art-card">
-        <svg class="diagram profiles" viewBox="0 0 520 260" role="img" aria-labelledby="pfT">
-          <title id="pfT">Side view of a bulky pad above the much thinner No One Will Know Pad</title>
-          <defs>
-            <linearGradient id="pfThin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00A5E2"/><stop offset=".5" stop-color="#54B4E5"/><stop offset="1" stop-color="#00A5E2"/></linearGradient>
-            <pattern id="pfDots" width="12" height="22" patternUnits="userSpaceOnUse" x="70" y="186"><circle cx="6" cy="11" r="2.2" fill="#fff" opacity=".9"/></pattern>
-            <clipPath id="pfClip"><rect x="70" y="36" width="400" height="92" rx="46"/></clipPath>
-          </defs>
-          <rect x="70" y="36" width="400" height="92" rx="46" fill="#EEF2F6" stroke="#C9D3DD" stroke-width="2"/>
-          <g clip-path="url(#pfClip)" fill="none" stroke="#D3DBE4" stroke-width="3" stroke-linecap="round">
-            <path d="M90 62c20-8 40 8 60 0s40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0"/>
-            <path d="M90 82c20-8 40 8 60 0s40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0"/>
-            <path d="M90 102c20-8 40 8 60 0s40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0"/>
-          </g>
-          <g fill="none" stroke="#4A6080" stroke-width="2" stroke-linecap="round"><path d="M44 36v92M38 36h12M38 128h12"/></g>
-          <rect x="70" y="186" width="400" height="22" rx="11" fill="url(#pfThin)"/>
-          <rect x="70" y="186" width="400" height="22" rx="11" fill="url(#pfDots)"/>
-          <g fill="none" stroke="#043E80" stroke-width="2" stroke-linecap="round"><path d="M44 186v22M38 186h12M38 208h12"/></g>
+        <svg class="diagram profiles" viewBox="40 16 470 264" role="img" aria-labelledby="pfT">
+          <title id="pfT">A bulky pad next to the much thinner No One Will Know Pad, drawn at an angle so you can see how thick each one is</title>
+          <path d="M70 58A28 28 0 0 0 98 86H422A28 28 0 0 0 450 58V118A28 28 0 0 1 422 146H98A28 28 0 0 1 70 118Z" fill="#D3DBE4" stroke="#C2CCD7" stroke-width="1.5"/><rect x="70" y="30" width="380" height="56" rx="28" fill="#F4F6F9" stroke="#C2CCD7" stroke-width="1.5"/>
+          <g fill="none" stroke="#C2CCD7" stroke-width="2" stroke-linecap="round"><path d="M106 104c20-6 40 6 60 0s40 6 60 0 40 6 60 0 40 6 60 0 40 6 60 0"/><path d="M106 122c20-6 40 6 60 0s40 6 60 0 40 6 60 0 40 6 60 0 40 6 60 0"/><path d="M106 140c20-6 40 6 60 0s40 6 60 0 40 6 60 0 40 6 60 0 40 6 60 0"/></g>
+          <rect x="92" y="42" width="336" height="32" rx="16" fill="none" stroke="#D3DBE4" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <g fill="none" stroke="#4A6080" stroke-width="2" stroke-linecap="round"><path d="M478 58v60M472 58h12M472 118h12"/></g>
+          <path d="M70 218A28 28 0 0 0 98 246H422A28 28 0 0 0 450 218V226A28 28 0 0 1 422 254H98A28 28 0 0 1 70 226Z" fill="#00A5E2" stroke="#54B4E5" stroke-width="1.5"/><rect x="70" y="190" width="380" height="56" rx="28" fill="#A6D4F2" stroke="#54B4E5" stroke-width="1.5"/>
+          <rect x="92" y="202" width="336" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 6" opacity=".9"/>
+          <g fill="none" stroke="#043E80" stroke-width="2" stroke-linecap="round"><path d="M478 218v8M472 218h12M472 226h12"/></g>
         </svg>
         <figcaption class="legend"><span><i class="sw-bulky"></i>Bulky pad</span><span><i class="sw-insert"></i>No One Will Know Pad</span></figcaption>
       </figure>
@@ -292,7 +285,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
       <article class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><h3>Made for fitted clothes</h3><p>Extremely thin, so it stays out of sight under tighter clothes.</p></article>
       <article class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></span><h3>Far more absorbent</h3><p>Built by our R&amp;D team to hold far more than bulky pads.</p></article>
       <article class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Keeps leaks off your clothes</h3><p>Designed to stop leaks before they reach your clothes.</p></article>
-      <article class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><h3>There’s an insert too</h3><p>Already wear a disposable pad, pull-on or brief? Add the ultra-thin insert inside it.</p></article>
+      <article class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><h3>There’s an insert too</h3><p>Already wear a disposable pull-on or tab brief? Add the ultra-thin insert inside it.</p></article>
     </div>
   </div>
 </section>
@@ -316,7 +309,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
   <div class="wrap">
     <p class="eyebrow">Choose your pad</p>
     <h2>Pick the one that fits how you dress.</h2>
-    <p class="lead">Wear regular underwear? Choose the ultra-thin bladder control pads. Already wear a disposable pad, pull-on or brief? Add the ultra-thin insert inside it. You check out at the TIM Thrive store, TIM’s online shop.</p>
+    <p class="lead">Wear regular underwear? Choose the ultra-thin bladder control pads. Already wear a disposable pull-on or tab brief? Add the ultra-thin insert inside it.</p>
     <div class="buy">
       <article class="plan" id="underwear">
         <div class="product-img"><img src="https://cdn.shopify.com/s/files/1/0553/2804/7188/files/ProtectiveLinerPads.jpg?v=1772727299&amp;width=800" alt="No One Will Know bladder control pads, sold as TIM Protective Liner Pads" width="800" height="800" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><svg class="fallback" viewBox="200 44 120 312" aria-hidden="true" focusable="false"><path d="M212 74C212 63 220 56 230 56H290C300 56 308 63 308 74C308 130 296 162 296 200C296 238 308 270 308 326C308 337 300 344 290 344H230C220 344 212 337 212 326C212 270 224 238 224 200C224 162 212 130 212 74Z" fill="#00A5E2"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92"><path d="M228 170c11-7 21-7 32 0s21 7 32 0"/><path d="M228 200c11-7 21-7 32 0s21 7 32 0"/><path d="M228 230c11-7 21-7 32 0s21 7 32 0"/></g></svg></div>
@@ -344,7 +337,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
         <div class="plan-body">
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> For disposable products</span>
           <h3>Ultra-thin insert</h3>
-          <p class="desc">An ultra-thin, high-absorbency insert for the inside of any disposable pad, pull-on or brief.</p>
+          <p class="desc">An ultra-thin, high-absorbency insert for the inside of any disposable absorbent pull-on or tab brief.</p>
           <ul class="feats">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Adds absorbency without the bulk</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Patented odor control</span></li>
@@ -376,7 +369,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(166,212,242,.3);padding
     <div class="faq">
       <details><summary>How can a thin pad hold more?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><p>Thickness and absorbency are two different things in incontinence products. Our R&amp;D team packed far more absorbency into an extremely thin pad.</p></details>
       <details><summary>Will it show under tighter clothes?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><p>It's made to be extremely thin, so it stays discreet under fitted clothes.</p></details>
-      <details><summary>Does it work with disposable products?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Use the ultra-thin insert inside any disposable pad, pull-on or brief. For regular underwear, choose the bladder control pads.</p></details>
+      <details><summary>Does it work with disposable products?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Use the ultra-thin insert inside any disposable pull-on or tab brief. For regular underwear, choose the bladder control pads.</p></details>
       <details><summary>Why does the name change at checkout?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><p>Both are sold at the TIM Thrive store, TIM’s online shop. There the bladder control pads are listed as TIM Protective Liner Pads and the insert as TIM Insert Booster Pads.</p></details>
     </div>
   </div>

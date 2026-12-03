@@ -74,21 +74,32 @@ INSERT = ("M212 74C212 63 220 56 230 56H290C300 56 308 63 308 74C308 130 296 162
           "C212 270 224 238 224 200C224 162 212 130 212 74Z")
 
 
+PULLON = ("M70 48C150 36 250 36 330 48L322 176C292 196 256 246 236 304H164"
+          "C144 246 108 196 78 176Z")
+BAND = "M70 48C150 36 250 36 330 48L326 74C248 62 152 62 74 74Z"
+IN_PULLON = ("M168 104C168 96 174 92 182 92H218C226 92 232 96 232 104C232 160 226 190 226 220"
+             "C226 250 230 270 230 290C230 298 224 302 216 302H184C176 302 170 298 170 290"
+             "C170 270 174 250 174 220C174 190 168 160 168 104Z")
+
+
 def diagram(product_name):
-    t = html.escape(f"A {product_name} lying inside a disposable pad")
+    """The insert lying inside a disposable absorbent pull-on, shown through the front panel."""
+    t = html.escape(f"A {product_name} inside a disposable absorbent pull-on")
     return (
-        '<svg class="diagram" viewBox="130 10 260 380" role="img" aria-labelledby="dgT">'
+        '<svg class="diagram" viewBox="50 24 300 296" role="img" aria-labelledby="dgT">'
         f'<title id="dgT">{t}</title>'
         '<defs><linearGradient id="dgIns" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0" stop-color="#54B4E5"/><stop offset="1" stop-color="#00A5E2"/></linearGradient>'
-        f'<clipPath id="dgClip"><path d="{INSERT}"/></clipPath></defs>'
-        f'<path d="{OUTER}" fill="#EDF6FC" stroke="#A6D4F2" stroke-width="2"/>'
-        f'<path d="{INSET}" fill="none" stroke="#A6D4F2" stroke-width="1.5" stroke-dasharray="5 6"/>'
-        f'<path d="{INSERT}" fill="url(#dgIns)"/>'
-        '<g clip-path="url(#dgClip)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92">'
-        '<path d="M214 168c15-9 30-9 46 0s31 9 46 0"/>'
-        '<path d="M214 198c15-9 30-9 46 0s31 9 46 0"/>'
-        '<path d="M214 228c15-9 30-9 46 0s31 9 46 0"/></g></svg>')
+        f'<clipPath id="dgClip"><path d="{IN_PULLON}"/></clipPath></defs>'
+        f'<path d="{PULLON}" fill="#EDF6FC"/>'
+        f'<path d="{BAND}" fill="#A6D4F2" opacity=".45"/>'
+        '<g fill="none" stroke="#A6D4F2" stroke-width="1.5" stroke-dasharray="5 6">'
+        '<path d="M88 168C116 188 150 238 170 296"/><path d="M312 168C284 188 250 238 230 296"/></g>'
+        f'<path d="{IN_PULLON}" fill="url(#dgIns)" opacity=".95"/>'
+        '<g clip-path="url(#dgClip)" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".92">'
+        '<path d="M172 168c9-6 19-6 28 0s19 6 28 0"/><path d="M172 196c9-6 19-6 28 0s19 6 28 0"/>'
+        '<path d="M172 224c9-6 19-6 28 0s19 6 28 0"/></g>'
+        f'<path d="{PULLON}" fill="none" stroke="#54B4E5" stroke-width="2" stroke-linejoin="round"/></svg>')
 
 
 FALLBACK = ('<svg class="fallback" viewBox="200 44 120 312" aria-hidden="true" focusable="false">'
