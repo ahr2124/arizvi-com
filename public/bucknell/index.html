@@ -79,6 +79,19 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
 .stats li span:last-child { font-weight: 600; }
 .strip { display: block; width: 100%; max-width: 560px; height: auto; margin: 1.25rem 0 0; }
 .show { font: inherit; font-size: 15px; margin: 12px 0 0; padding: 8px 14px; border: 2px solid #000; background: #fff; cursor: pointer; }
+/* #screen: the room's guesses alone, for a projector or a live view on a slide. Fills the window; refreshes itself. */
+body.screen .top-rule, body.screen .site-footer { display: none; }
+body.screen .container { max-width: none; padding: 3vh 4vw; }
+#screen { display: flex; flex-direction: column; height: 94vh; }
+#screen[hidden] { display: none; }
+.scr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; }
+.scr-title { font-weight: 600; font-size: 4.2vw; line-height: 1.05; margin: 0; }
+.scr-count { font-weight: 600; font-size: 4.2vw; line-height: 1.05; margin: 0; white-space: nowrap; }
+.scr-strip { flex: 1; width: 100%; min-height: 0; margin: 2vh 0; }
+.scr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+.scr-stats div { border-top: 3px solid #000; padding-top: 1vh; }
+.scr-stats .k { font-size: 1.8vw; color: rgba(0,0,0,0.6); }
+.scr-stats .v { font-weight: 600; font-size: 3.6vw; line-height: 1.1; }
 /* Footer: the site's black band */
 .site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
 .site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
@@ -134,6 +147,13 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
       <p class="status" id="roomstatus" role="status"></p>
       <a class="back" href="#home">Back to the buttons</a>
     </section>
+
+    <!-- #screen: the room's guesses for a projector, with LEGO's price shown. -->
+    <section class="view" id="screen" hidden>
+      <div class="scr-head"><p class="scr-title">What the class guessed</p><p class="scr-count" id="scrcount">…</p></div>
+      <svg class="scr-strip" id="scrstrip" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The room's guesses on a line from $0 to $300"></svg>
+      <div class="scr-stats"><div><p class="k">Middle guess</p><p class="v" id="scrmed">–</p></div><div><p class="k">Within $10 of LEGO's $119.99</p><p class="v" id="scrwithin">–</p></div><div><p class="k">Closer to $134 than to $107</p><p class="v" id="scrmlr">–</p></div></div>
+    </section>
   </main>
 </div>
 
@@ -169,7 +189,8 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
     document.getElementById('mine').textContent = p ? 'Sent: $' + p + '. Tap to change it.' : 'Your guess at The Office\'s price, anonymous';
   }
 
-  var views = ['home', 'price', 'room'];
+  var views = ['home', 'price', 'room', 'screen'];
+  var screenTimer = null;
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h === 'reset') { store.clear(); history.replaceState(null, '', location.pathname); h = 'home'; }
@@ -183,6 +204,9 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
       document.getElementById('pricestatus').textContent = p ? 'You sent $' + p + '. Send again to change it.' : '';
     }
     if (h === 'room') loadRoom();
+    document.body.classList.toggle('screen', h === 'screen');
+    if (screenTimer) { clearInterval(screenTimer); screenTimer = null; }
+    if (h === 'screen') { loadScreen(); screenTimer = setInterval(loadScreen, 5000); }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
@@ -260,6 +284,34 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
   }
   document.getElementById('roomcount').addEventListener('click', loadRoom);
 
+
+  function loadScreen() {
+    fetch(PRICES + '/room?round=' + encodeURIComponent(ROUND) + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var ps = d.prices || [];
+        document.getElementById('scrcount').textContent = d.count === 1 ? '1 guess' : d.count + ' guesses';
+        document.getElementById('scrmed').textContent = d.count ? money(d.median) : '–';
+        document.getElementById('scrwithin').textContent = d.count ? d.within10 + ' of ' + d.count : '–';
+        document.getElementById('scrmlr').textContent = d.count ? d.closerToMlr + ' of ' + d.count : '–';
+        var x = function (p) { return 40 + Math.min(Math.max(p, 0), 300) / 300 * 920; };
+        var out = '<line x1="40" y1="230" x2="960" y2="230" stroke="#000" stroke-width="3"/>';
+        [0, 50, 100, 150, 200, 250, 300].forEach(function (t) {
+          out += '<line x1="' + x(t) + '" y1="222" x2="' + x(t) + '" y2="238" stroke="#000" stroke-width="2"/><text x="' + x(t) + '" y="270" font-size="24" text-anchor="middle" fill="rgba(0,0,0,0.6)" font-family="Cooper Hewitt, Helvetica, Arial, sans-serif">$' + t + '</text>';
+        });
+        [[LINEAR, '$107', 'end', '#000'], [MLR, '$134', 'start', '#000'], [LEGO, "LEGO $119.99", 'middle', '#003865']].forEach(function (m, i) {
+          out += '<line x1="' + x(m[0]) + '" y1="' + (i === 2 ? 40 : 84) + '" x2="' + x(m[0]) + '" y2="230" stroke="' + m[3] + '" stroke-width="' + (i === 2 ? 4 : 2) + '" stroke-dasharray="' + (i === 2 ? '0' : '6 6') + '"/><text x="' + (x(m[0]) + (i === 0 ? -6 : i === 1 ? 6 : 0)) + '" y="' + (i === 2 ? 30 : 76) + '" font-size="24" font-weight="600" text-anchor="' + m[2] + '" fill="' + m[3] + '" font-family="Cooper Hewitt, Helvetica, Arial, sans-serif">' + m[1] + '</text>';
+        });
+        var seen = {};
+        ps.forEach(function (p) {
+          var cx = Math.round(x(p) / 16) * 16;
+          var n = seen[cx] = (seen[cx] || 0) + 1;
+          out += '<circle cx="' + cx + '" cy="' + Math.max(12, 216 - (n - 1) * 16) + '" r="7.5" fill="#E87722" stroke="#000" stroke-width="1.5"/>';
+        });
+        document.getElementById('scrstrip').innerHTML = out;
+      })
+      .catch(function () {});
+  }
   route();
 })();
 </script>
