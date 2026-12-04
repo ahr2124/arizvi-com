@@ -14,12 +14,14 @@
 <link rel="preload" href="/fonts/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* One file, like the Tulane class page was. The class page for the Bucknell campus visit: one button. It makes each
-   student's own copy of the class workbook (the /copy address), in the Google account they are signed in with, so they
-   can type in it. Both tabs of the copy work on their own with the same cells (K4, K15, K23 and the rest): "LEGO sets",
-   and "LEGO sets (phone)" in narrow columns. The 763 sets are folded away to the left on both. The look is the Tulane
-   class page's: one typeface, black on white, and the site's Bucknell highlighter (#FFB878, pale #FFEBD9, the tones
-   in global.css), always behind black text. */
+/* One file, like the Tulane class page was. The class page for the Bucknell campus visit: two buttons.
+   Button 1 takes each student's price for The Office (the guesstimate on slide 10) and sends it, anonymously, to the
+   price store (PRICES, near the end: a Netlify Function in the anh-api folder of this repo). #room shows the room's
+   prices; LEGO's own price stays hidden there until someone taps to show it. Button 2 makes each student's own copy
+   of the class workbook (the /copy address). Both tabs of the copy work on their own with the same cells (K4, K15,
+   K23 and the rest). ROUND names the set of prices the page reads and writes: a new ROUND starts the room clean.
+   #reset clears this phone's saved price and ID. The look is the Tulane class page's: one typeface, black on white,
+   and the site's Bucknell highlighter (#FFB878, pale #FFEBD9), always behind black text. */
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -59,6 +61,24 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
 .tile .what { display: flex; flex-direction: column; min-width: 0; }
 .tile .name { font-weight: 600; font-size: 21px; line-height: 1.2; }
 .tile .sub { font-size: 15px; color: rgba(0, 0, 0, 0.6); }
+/* Button 1's form and the room's numbers */
+.view[hidden] { display: none; }
+.back { display: inline-block; margin-top: 1.5rem; font-size: 15px; }
+h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0.5rem 0 0; }
+.facts { margin: 1rem 0 0; }
+.pricebox { display: flex; align-items: center; gap: 8px; margin: 1.25rem 0 0; max-width: 560px; }
+.pricebox .dollar { font-weight: 600; font-size: 40px; }
+.pricebox input { font: inherit; font-weight: 600; font-size: 40px; width: 100%; min-width: 0; padding: 8px 12px; border: 2px solid #000; border-radius: 0; background: #fff; -moz-appearance: textfield; }
+.pricebox input::-webkit-outer-spin-button, .pricebox input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.send { font: inherit; font-weight: 600; font-size: 21px; margin: 16px 0 0; width: 100%; max-width: 560px; min-height: 60px; border: 2px solid #000; background: var(--hl); color: #000; cursor: pointer; }
+.send:disabled { opacity: 0.5; cursor: default; }
+.status { min-height: 1.5em; margin: 12px 0 0; }
+.big { font-weight: 600; font-size: clamp(2.4rem, 10vw, 4rem); line-height: 1; margin: 0.5rem 0 0; }
+.stats { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 560px; }
+.stats li { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #000; padding: 10px 0; }
+.stats li span:last-child { font-weight: 600; }
+.strip { display: block; width: 100%; max-width: 560px; height: auto; margin: 1.25rem 0 0; }
+.show { font: inherit; font-size: 15px; margin: 12px 0 0; padding: 8px 14px; border: 2px solid #000; background: #fff; cursor: pointer; }
 /* Footer: the site's black band */
 .site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
 .site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
@@ -73,15 +93,46 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
   <div class="top-rule"></div>
 
   <main id="main">
-    <!-- One button: each student's own copy of the class workbook, to type in. -->
-    <section class="view">
+    <!-- Home: two buttons. -->
+    <section class="view" id="home">
       <div class="intro">
         <h1>Multiple linear regression for <mark>business decisions</mark></h1>
       </div>
       <ul class="tiles">
-        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num" aria-hidden="true">→</span><span class="what"><span class="name">Make your own copy</span><span class="sub">Of the workbook, into your Bucknell Google Drive</span></span></a></li>
+        <li><a class="tile" href="#price"><span class="num" aria-hidden="true">1</span><span class="what"><span class="name">Enter your price</span><span class="sub" id="mine">Your price for The Office, anonymous</span></span></a></li>
+        <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num" aria-hidden="true">2</span><span class="what"><span class="name">Make your own copy</span><span class="sub">Of the workbook, into your Bucknell Google Drive</span></span></a></li>
       </ul>
-      <p class="code small muted">Sign in with your Bucknell account, then tap Make a copy. On a phone, the tab marked (phone) has the same cells in narrow columns. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+      <p class="code small muted">Tap a button when we get to it in class. For button 2, sign in with your Bucknell account, then tap Make a copy. On a phone, the tab marked (phone) has the same cells in narrow columns. The room's prices from button 1: <a href="#room">the room</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+    </section>
+
+    <!-- Button 1: one price per phone; a second price replaces the first. -->
+    <section class="view" id="price" hidden>
+      <div class="intro">
+        <p class="small muted">Button 1</p>
+        <h2>What price goes on The Office?</h2>
+      </div>
+      <p class="facts">The Office has 1,164 pieces. Go by the four sets on the slide. No looking it up.</p>
+      <form id="priceform" novalidate>
+        <label class="pricebox"><span class="dollar" aria-hidden="true">$</span><input id="priceinput" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="0" aria-label="Your price for The Office, in dollars" required></label>
+        <button class="send" id="send" type="submit">Send my price</button>
+      </form>
+      <p class="status" id="pricestatus" role="status"></p>
+      <p class="small muted">Anonymous: the page sends only the price and a random number for this phone. Keep your number in mind; it comes back during class.</p>
+      <a class="back" href="#home">Back to the buttons</a>
+    </section>
+
+    <!-- The room's prices. LEGO's own price shows only after a tap. -->
+    <section class="view" id="room" hidden>
+      <div class="intro">
+        <p class="small muted">The room</p>
+        <h2>The room's prices for The Office</h2>
+      </div>
+      <p class="big" id="roomcount">…</p>
+      <svg class="strip" id="strip" viewBox="0 0 560 170" role="img" aria-label="The room's prices on a line from $0 to $300"></svg>
+      <ul class="stats" id="roomstats"></ul>
+      <button class="show" id="showlego" type="button">Show LEGO's price</button>
+      <p class="status" id="roomstatus" role="status"></p>
+      <a class="back" href="#home">Back to the buttons</a>
     </section>
   </main>
 </div>
@@ -91,5 +142,126 @@ mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inher
     <p>The sets and prices are real: LEGO's own US prices for 763 sets on sale from 2018 to 2020, priced $300 or less, from <a href="https://www.openintro.org/data/index.php?data=lego_population">OpenIntro's lego_population data</a>. LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this class.</p>
   </div>
 </footer>
+<script>
+(function () {
+  // The price store: a Netlify Function (anh-api/netlify/functions/bucknell.mts). A new ROUND starts the room clean.
+  var PRICES = 'https://delicate-douhua-bf9bf7.netlify.app/class/bucknell';
+  var ROUND = 'r1';
+  var LEGO = 119.99, LINEAR = 107, MLR = 134;
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem('bucknell.' + k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem('bucknell.' + k, v); } catch (e) {} },
+    clear: function () { try { for (var i = window.localStorage.length - 1; i >= 0; i--) { var k = window.localStorage.key(i); if (k && k.indexOf('bucknell.') === 0) window.localStorage.removeItem(k); } } catch (e) {} }
+  };
+  function visitor() {
+    var v = store.get('visitor');
+    if (!v) {
+      v = '';
+      var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      for (var i = 0; i < 20; i++) v += chars.charAt(Math.floor(Math.random() * chars.length));
+      store.set('visitor', v);
+    }
+    return v;
+  }
+  function money(x) { return '$' + (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function showMine() {
+    var p = store.get(ROUND + '.price');
+    document.getElementById('mine').textContent = p ? 'Sent: $' + p + '. Tap to change it.' : 'Your price for The Office, anonymous';
+  }
+
+  var views = ['home', 'price', 'room'];
+  function route() {
+    var h = (location.hash || '#home').slice(1);
+    if (h === 'reset') { store.clear(); history.replaceState(null, '', location.pathname); h = 'home'; }
+    if (views.indexOf(h) < 0) h = 'home';
+    views.forEach(function (v) { document.getElementById(v).hidden = v !== h; });
+    if (h === 'home') showMine();
+    if (h === 'price') {
+      var p = store.get(ROUND + '.price');
+      var input = document.getElementById('priceinput');
+      if (p && !input.value) input.value = p;
+      document.getElementById('pricestatus').textContent = p ? 'You sent $' + p + '. Send again to change it.' : '';
+    }
+    if (h === 'room') loadRoom();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('priceform').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = document.getElementById('priceinput');
+    var status = document.getElementById('pricestatus');
+    var price = Math.round(Number(input.value));
+    if (!(price >= 1 && price <= 1000)) { status.textContent = 'Type a price from $1 to $1,000, in whole dollars.'; input.focus(); return; }
+    var button = document.getElementById('send');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    fetch(PRICES + '/price', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ round: ROUND, visitor: visitor(), price: price })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error(res.j && res.j.error);
+        store.set(ROUND + '.price', String(price));
+        status.textContent = 'Sent: $' + price + '. Thank you. Keep it in mind.';
+      })
+      .catch(function () { status.textContent = 'That did not go through. Check the connection and tap Send again, or write your price on paper.'; })
+      .then(function () { button.disabled = false; });
+  });
+
+  var legoShown = false;
+  document.getElementById('showlego').addEventListener('click', function () { legoShown = true; this.hidden = true; loadRoom(); });
+
+  function draw(prices) {
+    var svg = document.getElementById('strip');
+    var x = function (p) { return 30 + Math.min(Math.max(p, 0), 300) / 300 * 490; };
+    var out = '<line x1="30" y1="110" x2="520" y2="110" stroke="#000" stroke-width="1.5"/>';
+    [0, 100, 200, 300].forEach(function (t) {
+      out += '<line x1="' + x(t) + '" y1="104" x2="' + x(t) + '" y2="116" stroke="#000"/><text x="' + x(t) + '" y="138" font-size="20" text-anchor="middle" fill="rgba(0,0,0,0.6)">$' + t + '</text>';
+    });
+    var marks = [[LINEAR, '$107'], [MLR, '$134']];
+    if (legoShown) marks.push([LEGO, 'LEGO']);
+    marks.forEach(function (m, i) {
+      out += '<line x1="' + x(m[0]) + '" y1="22" x2="' + x(m[0]) + '" y2="110" stroke="#000" stroke-dasharray="4 4"/><text x="' + x(m[0]) + '" y="' + (i === 2 ? 166 : 16) + '" font-size="18" font-weight="600" text-anchor="' + (i === 0 ? 'end' : i === 1 ? 'start' : 'middle') + '">' + m[1] + '</text>';
+    });
+    var seen = {};
+    prices.forEach(function (p) {
+      var cx = Math.round(x(p) / 10) * 10;
+      var n = seen[cx] = (seen[cx] || 0) + 1;
+      out += '<circle cx="' + cx + '" cy="' + Math.max(8, 101 - (n - 1) * 10) + '" r="5" fill="#E87722" stroke="#000" stroke-width="1"/>';
+    });
+    svg.innerHTML = out;
+  }
+
+  function loadRoom() {
+    var status = document.getElementById('roomstatus');
+    status.textContent = 'Loading…';
+    fetch(PRICES + '/room?round=' + encodeURIComponent(ROUND) + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        document.getElementById('roomcount').textContent = d.count === 1 ? '1 price' : d.count + ' prices';
+        var rows = [];
+        if (d.count) {
+          rows.push(['Middle price (median)', money(d.median)]);
+          rows.push(['Lowest and highest', money(d.prices[0]) + ' to ' + money(d.prices[d.prices.length - 1])]);
+          rows.push(['Closer to $134 (MLR) than to $107', String(d.closerToMlr)]);
+          rows.push(['Closer to $107 (linear regression)', String(d.closerToLinear)]);
+          if (legoShown) {
+            rows.push(["LEGO's price on the box", '$119.99']);
+            rows.push(['Within $10 of it', String(d.within10)]);
+          }
+        }
+        document.getElementById('roomstats').innerHTML = rows.map(function (r) { return '<li><span>' + r[0] + '</span><span>' + r[1] + '</span></li>'; }).join('');
+        draw(d.prices || []);
+        status.textContent = d.count ? 'Tap the number to refresh.' : 'The room\'s prices appear here once they come in.';
+      })
+      .catch(function () { status.textContent = 'Could not load the room\'s prices. Try again in a moment.'; });
+  }
+  document.getElementById('roomcount').addEventListener('click', loadRoom);
+
+  route();
+})();
+</script>
 </body>
 </html>
