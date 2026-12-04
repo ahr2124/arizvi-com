@@ -15,7 +15,7 @@
 <link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* One file, like the Tulane class page was. The class page for the Bucknell campus visit: two buttons.
-   Button 1 takes each student's price for The Office (the guesstimate on slide 10) and sends it, anonymously, to the
+   Button 1 takes each student's guess at The Office's price (the guesstimate on slide 10) and sends it, anonymously, to the
    price store (PRICES, near the end: a Netlify Function in the anh-api folder of this repo). #room shows the room's
    prices; LEGO's own price stays hidden there until someone taps to show it. Button 2 makes each student's own copy
    of the class workbook (the /copy address). Both tabs of the copy work on their own with the same cells (K4, K15,
@@ -99,10 +99,10 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
         <h1>Multiple linear regression for <mark>business decisions</mark></h1>
       </div>
       <ul class="tiles">
-        <li><a class="tile" href="#price"><span class="num" aria-hidden="true">1</span><span class="what"><span class="name">Enter your price</span><span class="sub" id="mine">Your price for The Office, anonymous</span></span></a></li>
+        <li><a class="tile" href="#price"><span class="num" aria-hidden="true">1</span><span class="what"><span class="name">Enter your guess</span><span class="sub" id="mine">Your guess at The Office's price, anonymous</span></span></a></li>
         <li><a class="tile" href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/copy" target="_blank" rel="noopener"><span class="num" aria-hidden="true">2</span><span class="what"><span class="name">Make your own copy</span><span class="sub">Of the workbook, into your Bucknell Google Drive</span></span></a></li>
       </ul>
-      <p class="code small muted">Tap a button when we get to it in class. For button 2, sign in with your Bucknell account, then tap Make a copy. On a phone, the tab marked (phone) has the same cells in narrow columns. The room's prices from button 1: <a href="#room">the room</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
+      <p class="code small muted">Tap a button when we get to it in class. For button 2, sign in with your Bucknell account, then tap Make a copy. On a phone, the tab marked (phone) has the same cells in narrow columns. The room's guesses from button 1: <a href="#room">the room</a>. Excel instead of Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1iJHAtTVEVXftP8RH3DUJepT9RPR0GOPwFlqmzwr9v3Y/export?format=xlsx">download the workbook</a>.</p>
     </section>
 
     <!-- Button 1: one price per phone; a second price replaces the first. -->
@@ -113,11 +113,11 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
       </div>
       <p class="facts">The Office has 1,164 pieces. Go by the four sets on the slide. No looking it up.</p>
       <form id="priceform" novalidate>
-        <label class="pricebox"><span class="dollar" aria-hidden="true">$</span><input id="priceinput" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="0" aria-label="Your price for The Office, in dollars" required></label>
-        <button class="send" id="send" type="submit">Send my price</button>
+        <label class="pricebox"><span class="dollar" aria-hidden="true">$</span><input id="priceinput" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="0" aria-label="Your guess at The Office's price, in dollars" required></label>
+        <button class="send" id="send" type="submit">Send my guess</button>
       </form>
       <p class="status" id="pricestatus" role="status"></p>
-      <p class="small muted">Anonymous: the page sends only the price and a random number for this phone. Keep your number in mind; it comes back during class.</p>
+      <p class="small muted">Anonymous: the page sends only your guess and a random number for this phone. Keep your number in mind; it comes back during class.</p>
       <a class="back" href="#home">Back to the buttons</a>
     </section>
 
@@ -125,10 +125,10 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
     <section class="view" id="room" hidden>
       <div class="intro">
         <p class="small muted">The room</p>
-        <h2>The room's prices for The Office</h2>
+        <h2>The room's guesses for The Office</h2>
       </div>
       <p class="big" id="roomcount">…</p>
-      <svg class="strip" id="strip" viewBox="0 0 560 170" role="img" aria-label="The room's prices on a line from $0 to $300"></svg>
+      <svg class="strip" id="strip" viewBox="0 0 560 170" role="img" aria-label="The room's guesses on a line from $0 to $300"></svg>
       <ul class="stats" id="roomstats"></ul>
       <button class="show" id="showlego" type="button">Show LEGO's price</button>
       <p class="status" id="roomstatus" role="status"></p>
@@ -166,7 +166,7 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
   function money(x) { return '$' + (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function showMine() {
     var p = store.get(ROUND + '.price');
-    document.getElementById('mine').textContent = p ? 'Sent: $' + p + '. Tap to change it.' : 'Your price for The Office, anonymous';
+    document.getElementById('mine').textContent = p ? 'Sent: $' + p + '. Tap to change it.' : 'Your guess at The Office\'s price, anonymous';
   }
 
   var views = ['home', 'price', 'room'];
@@ -192,7 +192,7 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
     var input = document.getElementById('priceinput');
     var status = document.getElementById('pricestatus');
     var price = Math.round(Number(input.value));
-    if (!(price >= 1 && price <= 1000)) { status.textContent = 'Type a price from $1 to $1,000, in whole dollars.'; input.focus(); return; }
+    if (!(price >= 1 && price <= 1000)) { status.textContent = 'Type a guess from $1 to $1,000, in whole dollars.'; input.focus(); return; }
     var button = document.getElementById('send');
     button.disabled = true;
     status.textContent = 'Sending…';
@@ -206,7 +206,7 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
         store.set(ROUND + '.price', String(price));
         status.textContent = 'Sent: $' + price + '. Thank you. Keep it in mind.';
       })
-      .catch(function () { status.textContent = 'That did not go through. Check the connection and tap Send again, or write your price on paper.'; })
+      .catch(function () { status.textContent = 'That did not go through. Check the connection and tap Send again, or write your guess on paper.'; })
       .then(function () { button.disabled = false; });
   });
 
@@ -240,10 +240,10 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
     fetch(PRICES + '/room?round=' + encodeURIComponent(ROUND) + '&t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        document.getElementById('roomcount').textContent = d.count === 1 ? '1 price' : d.count + ' prices';
+        document.getElementById('roomcount').textContent = d.count === 1 ? '1 guess' : d.count + ' guesses';
         var rows = [];
         if (d.count) {
-          rows.push(['Middle price (median)', money(d.median)]);
+          rows.push(['Middle guess (median)', money(d.median)]);
           rows.push(['Lowest and highest', money(d.prices[0]) + ' to ' + money(d.prices[d.prices.length - 1])]);
           rows.push(['Closer to $134 (MLR) than to $107', String(d.closerToMlr)]);
           rows.push(['Closer to $107 (linear regression)', String(d.closerToLinear)]);
@@ -254,9 +254,9 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
         }
         document.getElementById('roomstats').innerHTML = rows.map(function (r) { return '<li><span>' + r[0] + '</span><span>' + r[1] + '</span></li>'; }).join('');
         draw(d.prices || []);
-        status.textContent = d.count ? 'Tap the number to refresh.' : 'The room\'s prices appear here once they come in.';
+        status.textContent = d.count ? 'Tap the number to refresh.' : 'The room\'s guesses appear here once they come in.';
       })
-      .catch(function () { status.textContent = 'Could not load the room\'s prices. Try again in a moment.'; });
+      .catch(function () { status.textContent = 'Could not load the room\'s guesses. Try again in a moment.'; });
   }
   document.getElementById('roomcount').addEventListener('click', loadRoom);
 
