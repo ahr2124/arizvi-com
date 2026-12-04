@@ -130,7 +130,7 @@ body.screen .container { max-width: none; padding: 3vh 4vw; }
         <button class="send" id="send" type="submit">Send my guess</button>
       </form>
       <p class="status" id="pricestatus" role="status"></p>
-      <p class="small muted">Anonymous: the page sends only your guess and a random number for this phone. Keep your number in mind; it comes back during class.</p>
+      <p class="small muted">Anonymous: the page sends only your guess and a random number for this phone. Keep your guess in mind; it comes back during class.</p>
       <a class="back" href="#home">Back to the buttons</a>
     </section>
 
@@ -183,7 +183,7 @@ body.screen .container { max-width: none; padding: 3vh 4vw; }
     }
     return v;
   }
-  function money(x) { return '$' + (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function money(x) { var r = Math.round(x * 100) / 100; return '$' + r.toLocaleString('en-US', r % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }); }
   function showMine() {
     var p = store.get(ROUND + '.price');
     document.getElementById('mine').textContent = p ? 'Sent: $' + p + '. Tap to change it.' : 'Your guess at The Office\'s price, anonymous';
@@ -269,7 +269,7 @@ body.screen .container { max-width: none; padding: 3vh 4vw; }
         if (d.count) {
           rows.push(['Middle guess (median)', money(d.median)]);
           rows.push(['Lowest and highest', money(d.prices[0]) + ' to ' + money(d.prices[d.prices.length - 1])]);
-          rows.push(['Closer to $134 (MLR) than to $107', String(d.closerToMlr)]);
+          rows.push(['Closer to $134 (MLR, two inputs) than to $107', String(d.closerToMlr)]);
           rows.push(['Closer to $107 (linear regression)', String(d.closerToLinear)]);
           if (legoShown) {
             rows.push(["LEGO's price on the box", '$119.99']);
@@ -278,7 +278,7 @@ body.screen .container { max-width: none; padding: 3vh 4vw; }
         }
         document.getElementById('roomstats').innerHTML = rows.map(function (r) { return '<li><span>' + r[0] + '</span><span>' + r[1] + '</span></li>'; }).join('');
         draw(d.prices || []);
-        status.textContent = d.count ? 'Tap the number to refresh.' : 'The room\'s guesses appear here once they come in.';
+        status.textContent = d.count ? 'Tap the count of guesses to refresh.' : 'The room\'s guesses appear here once they come in.';
       })
       .catch(function () { status.textContent = 'Could not load the room\'s guesses. Try again in a moment.'; });
   }
