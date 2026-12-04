@@ -146,7 +146,7 @@ h2 { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; 
 (function () {
   // The price store: a Netlify Function (anh-api/netlify/functions/bucknell.mts). A new ROUND starts the room clean.
   var PRICES = 'https://delicate-douhua-bf9bf7.netlify.app/class/bucknell';
-  var ROUND = 'round1';
+  var ROUND = 'round1';   // 6 to 40 letters, digits, - or _ (the store refuses anything shorter)
   var LEGO = 119.99, LINEAR = 107, MLR = 134;
   var store = {
     get: function (k) { try { return window.localStorage.getItem('bucknell.' + k); } catch (e) { return null; } },
