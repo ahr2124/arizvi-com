@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.claude/
+.netlify/
+scripts/tim-sites/*/dist/

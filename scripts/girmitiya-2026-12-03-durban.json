@@ -1,0 +1,1260 @@
+{
+ "note": "South Africa, added on 3 December 2026 from the folder the Consulate General of India in Durban sent the Ministry on 1 December (forwarded by Masooma Rizvi on 3 December): 73 pictures at 600 ppi and a caption sheet, from the 1860 Heritage Centre in Durban and published sources. Section numbers follow the curator's item numbers: S3 passes and agreements, S4 archival photographs (4a to 4d), S5 an estate dwelling, S6 women, S7 objects, S11 families; the Consulate's 'Extra: Community life' items are S13. Plates are numbered in the Consulate's own order. The zip and the caption document stay outside the repository. This file is written by a script kept outside the repository. Run with scripts/girmitiya-add.py.",
+ "updated": "3 December 2026",
+ "countries": {
+  "southafrica": {
+   "label": "South Africa",
+   "letter": "S"
+  }
+ },
+ "sections": {
+  "S3": "passes and agreements south africa durban natal",
+  "S4": "archival photographs south africa durban natal",
+  "S5": "an estate dwelling south africa durban natal",
+  "S6": "women south africa durban natal",
+  "S7": "objects south africa durban natal",
+  "S11": "families south africa durban natal",
+  "S13": "community life south africa durban natal"
+ },
+ "items": [
+  {
+   "code": "S3.1",
+   "slug": "s3-1-emigration-certificate-with-the-emigrant-s-photograph-g",
+   "src": "Girmitiya_600ppi_images/01_Item3_B060.jpg",
+   "t": "Emigration certificate with the emigrant's photograph, Garden Reach, 1874",
+   "c": "Man's emigration certificate with photograph of the emigrant, signed by the surgeon-superintendent and emigration agent. Place: Garden Reach, Calcutta. Date: 5 December 1874 (ship appears to read S.S. Enmore). People: One man aged 36, photographed on the certificate; name on original.",
+   "cr": "Joy Brain Collection (per Desai & Vahed credits). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.60 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Certificate bears archive mark II/1/6 and Depot No. 4631 (as seen on the image). Language: None (English); handwriting. Consulate's picture B060 (1 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "01_Item3_B060.jpg",
+   "th": [
+    "passes",
+    "origins",
+    "portraits"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S3.2",
+   "slug": "s3-2-extract-from-a-ship-s-list-six-emigrants",
+   "src": "Girmitiya_600ppi_images/02_Item3_N07.jpg",
+   "t": "Extract from a ship's list: six emigrants",
+   "c": "Extract from a ship's list (copied particulars of six emigrants), showing colonial number in the first column and employer in the last. Place: Natal. Date: Undated. People: Six emigrants listed; names on original.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced; document courtesy of Natal Archives (KwaZulu-Natal Archives, Pietermaritzburg). Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.23 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Indian Immigration Papers II/1/6: 99/1880 (as printed in Natalia). Language: English, handwritten. Consulate's picture N07 (2 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "02_Item3_N07.jpg",
+   "th": [
+    "passes",
+    "arrival"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S3.3",
+   "slug": "s3-3-marriage-register-entry-ramjuthan-chedie-and-rampirjari",
+   "src": "Girmitiya_600ppi_images/03_Item3_M22.jpg",
+   "t": "Marriage register entry: Ramjuthan Chedie and Rampirjari, 1948",
+   "c": "Copy of Indian Immigrants' Marriage Register, Section 70, Law No. 25 of 1891, No. 9038, file 25/A/10/48. Entry for Ramjuthan Chedie (male, 26, Pietermaritzburg, Indian, Hindu) and Rampirjari (female, 18, Estcourt), declared and registered 26 October 1948, signed by a magistrate at Estcourt. 'True copy', Durban, Protector of Indian Immigrants. Place: 1860 Heritage Centre, Durban. Date: Marriage 26 October 1948. People: Ramjuthan Chedie and Rampirjari (as written).",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Language: Printed in Afrikaans and English (Union of South Africa). Entry handwritten in English. Consulate's picture M22 (3 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "03_Item3_M22.jpg",
+   "th": [
+    "passes",
+    "women"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S3.4",
+   "slug": "s3-4-framed-handwritten-list-of-names",
+   "src": "Girmitiya_600ppi_images/04_Item3_M23.jpg",
+   "t": "Framed handwritten list of names",
+   "c": "Framed handwritten document of closely written lines (appears to be a list of names), under glass. Place: 1860 Heritage Centre, Durban. Date: Undated. People: Not read; to be confirmed.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M23 (4 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "04_Item3_M23.jpg",
+   "th": [
+    "passes"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S3.5",
+   "slug": "s3-5-framed-certificate-with-a-revenue-stamp",
+   "src": "Girmitiya_600ppi_images/05_Item3_M24.jpg",
+   "t": "Framed certificate with a revenue stamp",
+   "c": "Framed old certificate or document with a revenue stamp at the lower right, under glass. Place: 1860 Heritage Centre, Durban. Date: Undated. People: Not read; to be confirmed.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M24 (5 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "05_Item3_M24.jpg",
+   "th": [
+    "passes"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S3.6",
+   "slug": "s3-6-natal-driver-s-licence-1943",
+   "src": "Girmitiya_600ppi_images/06_Item3_M45.jpg",
+   "t": "Natal driver's licence, 1943",
+   "c": "Framed driver's licence, Natal Province, issued under Ordinance No. 10 of 1937, number 59902, with photograph and signature of a man surnamed Naidoo; date of birth October 1896; dated 22 December 1943. Given names and address are handwritten and not fully legible. Plate: 'Drivers licence'. Place: 1860 Heritage Centre, Durban. Date: 22 December 1943. People: One man; name to be confirmed from the document.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Language: Printed in English and Afrikaans. Consulate's picture M45 (6 of 73), item 3 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "06_Item3_M45.jpg",
+   "th": [
+    "passes",
+    "portraits"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S4.1",
+   "slug": "s4-1-calcutta-docks-about-1870",
+   "src": "Girmitiya_600ppi_images/07_Item4a_N01.jpg",
+   "t": "Calcutta docks, about 1870",
+   "c": "Scene at Calcutta docks showing sailing ships, quayside and barrels. Place: Calcutta, India. Date: c. 1870. People: No individuals identifiable; dock workers.",
+   "cr": "India Office Library and Record Office, London (now British Library). Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.18 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N01 (7 of 73), item 4(a) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "07_Item4a_N01.jpg",
+   "th": [
+    "ships",
+    "origins"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.2",
+   "slug": "s4-2-newly-landed-emigrants-beside-a-shed-port-natal",
+   "src": "Girmitiya_600ppi_images/08_Item4a_N09.jpg",
+   "t": "Newly landed emigrants beside a shed, Port Natal",
+   "c": "Newly landed emigrants standing in a group beside a shed. Place: Port Natal (Durban). Date: Undated. People: Large group of men in white clothing; not named.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced. Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.24 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N09 (8 of 73), item 4(a) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "08_Item4a_N09.jpg",
+   "th": [
+    "arrival"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.3",
+   "slug": "s4-3-emigrants-coming-ashore-by-boat-port-natal",
+   "src": "Girmitiya_600ppi_images/09_Item4a_B002.jpg",
+   "t": "Emigrants coming ashore by boat, Port Natal",
+   "c": "Emigrants crowded in a boat coming ashore, with ships in the harbour behind. Place: Port Natal (Durban). Date: Undated. People: Crowd of men in turbans and white clothing; not named.",
+   "cr": "Documentation Centre, University of KwaZulu-Natal. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.ii (frontispiece) Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B002 (9 of 73), item 4(a) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "09_Item4a_B002.jpg",
+   "th": [
+    "arrival",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.4",
+   "slug": "s4-4-emigrants-boarding-a-ship-by-gangway-calcutta",
+   "src": "Girmitiya_600ppi_images/10_Item4a_B036.jpg",
+   "t": "Emigrants boarding a ship by gangway, Calcutta",
+   "c": "Emigrants walking along a long gangway to board a ship (two-page spread joined). Place: Calcutta, India. Date: Undated. People: Long line of men on the gangway; not named.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book pp.36-37 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B036 (10 of 73), item 4(a) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "10_Item4a_B036.jpg",
+   "th": [
+    "ships",
+    "origins"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.5",
+   "slug": "s4-5-emigrants-carrying-bundles-from-the-landing-port-natal",
+   "src": "Girmitiya_600ppi_images/11_Item4a_B058.jpg",
+   "t": "Emigrants carrying bundles from the landing, Port Natal",
+   "c": "Emigrants walking from the landing carrying bundles, with logs and a shed behind (two-page spread joined). Place: Port Natal (Durban). Date: Undated. People: Group of men in turbans and white clothing; not named.",
+   "cr": "National Archives (Maritzburg, Durban and Pretoria). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book pp.58-59 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B058 (11 of 73), item 4(a) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "11_Item4a_B058.jpg",
+   "th": [
+    "arrival"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.6",
+   "slug": "s4-6-labourers-and-ox-carts-in-a-cane-field",
+   "src": "Girmitiya_600ppi_images/12_Item4b_N15.jpg",
+   "t": "Labourers and ox carts in a cane field",
+   "c": "Indian labourers working in a cane field with ox-drawn carts. Place: Natal. Date: Undated. People: Labourers and ox carts in a field; not named.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced. Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.28 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N15 (12 of 73), item 4(b) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "12_Item4b_N15.jpg",
+   "th": [
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.7",
+   "slug": "s4-7-bagging-sugar-in-the-mill-tongaat",
+   "src": "Girmitiya_600ppi_images/13_Item4b_N19.jpg",
+   "t": "Bagging sugar in the mill, Tongaat",
+   "c": "Bagging sugar inside a mill building. Place: Tongaat, Natal. Date: Undated. People: Workers and a supervisor at a sugar bin; not named.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced. Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.30 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N19 (13 of 73), item 4(b) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "13_Item4b_N19.jpg",
+   "th": [
+    "mills"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.8",
+   "slug": "s4-8-loading-cut-cane-onto-an-ox-cart",
+   "src": "Girmitiya_600ppi_images/14_Item4b_B102a.jpg",
+   "t": "Loading cut cane onto an ox-cart",
+   "c": "Workers loading cut sugar cane onto an ox-cart in a field. Place: Natal. Date: Undated. People: Workers and a supervisor on the cart; not named.",
+   "cr": "Killie Campbell Manuscript Library (UKZN); Private collections; Meer (1960) (the book lists three sources for p.102 and does not say which is which). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.102 (top) Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Killie Campbell ref. d46-067 is listed for p.102. Consulate's picture B102a (14 of 73), item 4(b) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "14_Item4b_B102a.jpg",
+   "th": [
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.9",
+   "slug": "s4-9-handling-cane-in-a-mill",
+   "src": "Girmitiya_600ppi_images/15_Item4b_B102b.jpg",
+   "t": "Handling cane in a mill",
+   "c": "Workers handling cane inside a mill or shed. Place: Natal. Date: Undated. People: Workers and a supervisor; not named.",
+   "cr": "Killie Campbell Manuscript Library (UKZN); Private collections; Meer (1960) (see B102a). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.102 (bottom) Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Killie Campbell ref. d46-067 is listed for p.102. Consulate's picture B102b (15 of 73), item 4(b) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "15_Item4b_B102b.jpg",
+   "th": [
+    "mills",
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.10",
+   "slug": "s4-10-cutting-cane",
+   "src": "Girmitiya_600ppi_images/16_Item4b_B124.jpg",
+   "t": "Cutting cane",
+   "c": "Workers cutting cane among tall stalks (two-page spread joined). Place: Natal. Date: Undated. People: Workers cutting cane, one in white clothing at right; not named.",
+   "cr": "Killie Campbell Manuscript Library (UKZN). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book pp.124-125 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Killie Campbell ref. c12-015 (p.124). Consulate's picture B124 (16 of 73), item 4(b) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "16_Item4b_B124.jpg",
+   "th": [
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.11",
+   "slug": "s4-11-african-boating-company-barracks-point-durban-about-19",
+   "src": "Girmitiya_600ppi_images/17_Item4c_N22.jpg",
+   "t": "African Boating Company barracks, Point, Durban, about 1908",
+   "c": "African Boating Company barracks, a multi-storey building where workers lived. Place: Point, Durban. Date: c. 1908. People: Passers-by in the street; not named.",
+   "cr": "Joy B. Brain collection (printed as \"Author's Collection\" in Natalia and \"Joy Brain Collection\" in Desai & Vahed). Present holder to be traced. Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.31 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N22 (17 of 73), item 4(c) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "17_Item4c_N22.jpg",
+   "th": [
+    "homes",
+    "places"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.12",
+   "slug": "s4-12-muharram-tazias-at-the-umgeni-river",
+   "src": "Girmitiya_600ppi_images/18_Item4d_N29.jpg",
+   "t": "Muharram tazias at the Umgeni River",
+   "c": "Mohorrum (Muharram) festival: crowd and decorated tazias at a river. Place: Umgeni River, Durban. Date: 19th century (\"the last century\" in Natalia). People: Large crowd, many spectators on the bridge; not named.",
+   "cr": "Kimberley Public Library (Natalia credit). Source: Natalia 15 (1985), 'Natal Indians in Pictures' by Joy B. Brain, p.35 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture N29 (18 of 73), item 4(d) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "18_Item4d_N29.jpg",
+   "th": [
+    "faith"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.13",
+   "slug": "s4-13-wedding-portrait",
+   "src": "Girmitiya_600ppi_images/19_Item4d_B196.jpg",
+   "t": "Wedding portrait",
+   "c": "Studio wedding portrait of a bride in white holding a bouquet and a groom in a dark suit. Place: Natal. Date: Undated. People: Bride and groom; not named.",
+   "cr": "Not listed in the book's photo credits. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.196 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B196 (19 of 73), item 4(d) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "19_Item4d_B196.jpg",
+   "th": [
+    "portraits",
+    "faith"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.14",
+   "slug": "s4-14-tazias-among-a-crowd-durban",
+   "src": "Girmitiya_600ppi_images/20_Item4d_B220.jpg",
+   "t": "Tazias among a crowd, Durban",
+   "c": "Decorated festival structures (tazias) among a standing crowd. Place: Durban. Date: Undated. People: Large crowd; not named.",
+   "cr": "Local History Museum, Durban. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.220 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B220 (20 of 73), item 4(d) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "20_Item4d_B220.jpg",
+   "th": [
+    "faith"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.15",
+   "slug": "s4-15-costumed-festival-participants",
+   "src": "Girmitiya_600ppi_images/21_Item4d_B222.jpg",
+   "t": "Costumed festival participants",
+   "c": "Men in painted bodies and decorated costumes taking part in a festival. Place: Durban area. Date: Undated. People: Costumed participants; not named.",
+   "cr": "Local History Museum, Durban. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.222 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B222 (21 of 73), item 4(d) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "21_Item4d_B222.jpg",
+   "th": [
+    "faith",
+    "music"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S4.16",
+   "slug": "s4-16-mosque-prayer-hall",
+   "src": "Girmitiya_600ppi_images/22_Item4d_B282.jpg",
+   "t": "Mosque prayer hall",
+   "c": "Interior of a mosque prayer hall with a worshipper kneeling at the right. Place: Durban area. Date: Undated. People: One worshipper; not named.",
+   "cr": "Saib Collection. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.282 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B282 (22 of 73), item 4(d) on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "22_Item4d_B282.jpg",
+   "th": [
+    "faith",
+    "places"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S5.1",
+   "slug": "s5-1-reconstructed-estate-lines-kitchen",
+   "src": "Girmitiya_600ppi_images/23_Item5_M01.jpg",
+   "t": "Reconstructed estate-lines kitchen",
+   "c": "Reconstructed estate-lines kitchen: corrugated iron walls, wooden floor, hearth with a kadai on brick supports, lamps, water pots and a milk can. Wall panel 'the indian kitchen...' at left. Place: 1860 Heritage Centre, Durban. Date: Reconstruction; undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M01 (23 of 73), item 5 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "23_Item5_M01.jpg",
+   "th": [
+    "homes",
+    "food",
+    "daily-life"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S5.2",
+   "slug": "s5-2-the-hearth-kadai-firewood-and-lamps",
+   "src": "Girmitiya_600ppi_images/24_Item5_M02.jpg",
+   "t": "The hearth: kadai, firewood and lamps",
+   "c": "Close view of the hearth in the reconstructed kitchen: large iron kadai on cement blocks, firewood, hurricane lamp, pressure lamp, oil lamp, cooking pots and a wicker basket. Place: 1860 Heritage Centre, Durban. Date: Reconstruction; undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M02 (24 of 73), item 5 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "24_Item5_M02.jpg",
+   "th": [
+    "homes",
+    "food",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S5.3",
+   "slug": "s5-3-panel-the-indian-kitchen",
+   "src": "Girmitiya_600ppi_images/25_Item5_M03.jpg",
+   "t": "Panel: the Indian kitchen",
+   "c": "Display panel 'the indian kitchen...' beside the corrugated-iron wall, with a photograph of a woman in a pink sari making roti at a clay hearth. Panel text: the women brought little with them but used the natural resources of Africa to make healthy, tasty meals with oral recipes passed down generations. Place: 1860 Heritage Centre, Durban. Date: Panel and reconstruction; undated. People: One woman (photograph on panel); not named.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M03 (25 of 73), item 5 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "25_Item5_M03.jpg",
+   "th": [
+    "homes",
+    "food",
+    "women"
+   ],
+   "ty": "panel",
+   "er": "recent"
+  },
+  {
+   "code": "S6.1",
+   "slug": "s6-1-indentured-woman-with-her-child",
+   "src": "Girmitiya_600ppi_images/26_Item6_B105.jpg",
+   "t": "Indentured woman with her child",
+   "c": "Portrait of an indentured woman in a sari holding a young child. Book caption: \"Indentured women faced enormous challenges. They were paid lower wages and given smaller food rations than men...\". Place: Natal. Date: Undated. People: One woman and one child; not named.",
+   "cr": "National Archives (Maritzburg, Durban and Pretoria); Private collections (the book lists both for p.105). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.105 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B105 (26 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "26_Item6_B105.jpg",
+   "th": [
+    "women",
+    "children",
+    "portraits"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.2",
+   "slug": "s6-2-woman-and-girl-in-heavy-silver-jewellery",
+   "src": "Girmitiya_600ppi_images/27_Item6_B170.jpg",
+   "t": "Woman and girl in heavy silver jewellery",
+   "c": "Two women or girls wearing heavy silver jewellery (nose ring, necklaces, bangles, rings), one holding a doll. Place: Natal. Date: Undated. People: Woman and girl; not named.",
+   "cr": "Dhupelia-Mesthrie (2000), as reproduced in Desai & Vahed. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.170 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B170 (27 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "27_Item6_B170.jpg",
+   "th": [
+    "women",
+    "children",
+    "portraits"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.3",
+   "slug": "s6-3-woman-and-girl-studio-portrait",
+   "src": "Girmitiya_600ppi_images/28_Item6_B171.jpg",
+   "t": "Woman and girl, studio portrait",
+   "c": "Studio-style portrait of a woman in a white blouse with a girl wearing a necklace. Place: Natal. Date: Undated. People: Woman and girl; not named.",
+   "cr": "Not listed in the book's photo credits. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.171 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B171 (28 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "28_Item6_B171.jpg",
+   "th": [
+    "women",
+    "children",
+    "portraits"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.4",
+   "slug": "s6-4-an-elder-with-three-girls",
+   "src": "Girmitiya_600ppi_images/29_Item6_B195.jpg",
+   "t": "An elder with three girls",
+   "c": "Seated older woman in traditional dress and nose ring with three girls on a garden bench. Place: Natal. Date: Undated. People: One older woman and three girls; not named.",
+   "cr": "Dhupelia-Mesthrie (2000), as reproduced in Desai & Vahed. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.195 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B195 (29 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "29_Item6_B195.jpg",
+   "th": [
+    "women",
+    "children",
+    "portraits",
+    "elders"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.5",
+   "slug": "s6-5-postcard-a-coolie-girl-natal",
+   "src": "Girmitiya_600ppi_images/30_Item6_B340.jpg",
+   "t": "Postcard: \"A Coolie Girl, Natal\"",
+   "c": "Smiling young woman with a nose stud; the postcard caption reads \"A Coolie Girl, Natal\". Place: Natal. Date: Undated (postcard). People: One young woman; not named.",
+   "cr": "Private collections (not named in the book). Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.340 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B340 (30 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "30_Item6_B340.jpg",
+   "th": [
+    "women",
+    "portraits"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.6",
+   "slug": "s6-6-women-and-children-passive-resisters-1913",
+   "src": "Girmitiya_600ppi_images/31_Item6_B382.jpg",
+   "t": "Women and children passive resisters, 1913",
+   "c": "Women and children passive resisters (caption lists Mrs M Tommy, Mrs K Murugasa Pillay, Miss Baikum Murugasa Pillay and others). Place: Natal / Transvaal border. Date: 1913. People: Named women and children (see book caption for full list).",
+   "cr": "Documentation Centre, University of KwaZulu-Natal. Source: Desai & Vahed, Inside Indian Indenture (HSRC Press, 2010), Book p.382 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: none given. Consulate's picture B382 (31 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "31_Item6_B382.jpg",
+   "th": [
+    "women",
+    "children",
+    "justice"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.7",
+   "slug": "s6-7-silver-necklaces-and-chains",
+   "src": "Girmitiya_600ppi_images/32_Item6_M25.jpg",
+   "t": "Silver necklaces and chains",
+   "c": "Display of silver necklaces and chains on black busts, with a bracelet below. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M25 (32 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "32_Item6_M25.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.8",
+   "slug": "s6-8-silver-necklaces-and-anklets-in-a-case",
+   "src": "Girmitiya_600ppi_images/33_Item6_M26.jpg",
+   "t": "Silver necklaces and anklets in a case",
+   "c": "Glass case with silver necklaces on busts, heavy silver anklets or bangles, small ornaments and descriptive labels. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M26 (33 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "33_Item6_M26.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.9",
+   "slug": "s6-9-pendant-necklace-and-anklets-in-a-case",
+   "src": "Girmitiya_600ppi_images/34_Item6_M27.jpg",
+   "t": "Pendant necklace and anklets in a case",
+   "c": "Glass case with a pendant necklace on a bust, silver anklets or bangles and small ornaments with labels. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M27 (34 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "34_Item6_M27.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.10",
+   "slug": "s6-10-woman-in-heavy-neck-and-nose-ornaments",
+   "src": "Girmitiya_600ppi_images/35_Item6_M28.jpg",
+   "t": "Woman in heavy neck and nose ornaments",
+   "c": "Framed black-and-white portrait of a woman wearing heavy neck ornaments, ear ornaments and a nose ring. Place: 1860 Heritage Centre, Durban. Date: Undated. People: One woman; not named.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M28 (35 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "35_Item6_M28.jpg",
+   "th": [
+    "women",
+    "portraits"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S6.11",
+   "slug": "s6-11-kanjeevaram-silk-sari-1840s",
+   "src": "Girmitiya_600ppi_images/36_Item6_M31.jpg",
+   "t": "Kanjeevaram silk sari, 1840s",
+   "c": "Framed Kanjeevaram silk sari with gold-thread square motifs and woven borders at the foot. Plate: 'Kanjeevaram sari 1840-2013 (179 years old). This sari was brought to South Africa in 1860. Rasamal left the legacy of this 8th generation family heirloom to her daughter Cecile which has since been donated to the museum'. Place: 1860 Heritage Centre, Durban. Date: 1840s (as labelled); brought to South Africa 1860.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M31 (36 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "36_Item6_M31.jpg",
+   "th": [
+    "women",
+    "objects",
+    "origins"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.12",
+   "slug": "s6-12-the-kanjeevaram-sari-s-woven-border",
+   "src": "Girmitiya_600ppi_images/37_Item6_M32.jpg",
+   "t": "The Kanjeevaram sari's woven border",
+   "c": "Close view of the woven border of the Kanjeevaram sari and its display plate. Place: 1860 Heritage Centre, Durban. Date: As labelled: 1840 to 2013.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M32 (37 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "37_Item6_M32.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.13",
+   "slug": "s6-13-newspaper-the-silk-sari-in-the-family-for-160-years",
+   "src": "Girmitiya_600ppi_images/38_Item6_M33.jpg",
+   "t": "Newspaper: the silk sari in the family for 160 years",
+   "c": "Newspaper cutting 'What an heirloom: silk sari in the family for 160 years' (Niyanta Singh; picture Deena Pillay) and 'Heirloom sari finds new home' (Charmaine Pillay; picture Terry Haywood), with family photographs. It tells how a silk sari from Karaikal reached Natal on the Truro in 1860 and was donated by Mrs Rasamal Kathan of Port Elizabeth to the Durban Cultural and Documentation Centre. Newspaper name and date not shown. Place: 1860 Heritage Centre, Durban. Date: Undated newspaper article. People: Mrs Rasamal Kathan (aged 89 in the article), her daughter Cecile Kathan, and older family photographs.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M33 (38 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "38_Item6_M33.jpg",
+   "th": [
+    "women",
+    "objects",
+    "elders"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S6.14",
+   "slug": "s6-14-silver-choker-with-a-heart-pendant-and-coins",
+   "src": "Girmitiya_600ppi_images/39_Item6_M34.jpg",
+   "t": "Silver choker with a heart pendant and coins",
+   "c": "Silver choker necklace with a large heart-shaped pendant and coins, a heavy silver bangle, and an archival photograph of a woman wearing heavy silver head, ear, nose and neck ornaments. Labels: 'Choker - silver necklace: vintage antique old silver necklace was traditionally worn by indentured Indian women'. Place: 1860 Heritage Centre, Durban. Date: Undated. People: One woman in the archival photograph; not named.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M34 (39 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "39_Item6_M34.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.15",
+   "slug": "s6-15-silver-choker-and-ball-end-bracelet",
+   "src": "Girmitiya_600ppi_images/40_Item6_M35.jpg",
+   "t": "Silver choker and ball-end bracelet",
+   "c": "Silver choker on a black bust and a silver bracelet with ball ends, with the label 'Vintage antique necklace and hand bracelets' and a silver necklace with coins at left. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M35 (40 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "40_Item6_M35.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S6.16",
+   "slug": "s6-16-glass-stone-necklace-head-ornament-and-waist-belt",
+   "src": "Girmitiya_600ppi_images/41_Item6_M36.jpg",
+   "t": "Glass-stone necklace, head ornament and waist belt",
+   "c": "Glass-stone necklace and head ornament on a bust, a matching stone-set waist belt and a bead waist chain, in a display case. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M36 (41 of 73), item 6 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "41_Item6_M36.jpg",
+   "th": [
+    "women",
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.1",
+   "slug": "s7-1-five-tier-food-carrier",
+   "src": "Girmitiya_600ppi_images/42_Item7_M04.jpg",
+   "t": "Five-tier food carrier",
+   "c": "Metal food carrier of five round compartments joined to a central brass frame with a brass handle, seen from above. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M04 (42 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "42_Item7_M04.jpg",
+   "th": [
+    "objects",
+    "food"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.2",
+   "slug": "s7-2-trunk-marked-reddy-durban",
+   "src": "Girmitiya_600ppi_images/43_Item7_M05.jpg",
+   "t": "Trunk marked REDDY DURBAN",
+   "c": "Metal trunk, lid with painted name 'REDDY DURBAN', view of the top. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M05 (43 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "43_Item7_M05.jpg",
+   "th": [
+    "objects",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.3",
+   "slug": "s7-3-trunk-with-a-steamship-baggage-label",
+   "src": "Girmitiya_600ppi_images/44_Item7_M06.jpg",
+   "t": "Trunk with a steamship baggage label",
+   "c": "Metal trunk with painted lettering and the number 2006 on the lid and a steamship baggage-room label on the side ('Lloyd Triestino', 'Baggage Room', 'Cabin No.'), view of side and lid. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M06 (44 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "44_Item7_M06.jpg",
+   "th": [
+    "objects",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.4",
+   "slug": "s7-4-the-same-trunk-side-view",
+   "src": "Girmitiya_600ppi_images/45_Item7_M07.jpg",
+   "t": "The same trunk, side view",
+   "c": "Metal trunk, second side view showing latches, rust and the same baggage-room label. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M07 (45 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "45_Item7_M07.jpg",
+   "th": [
+    "objects",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.5",
+   "slug": "s7-5-wooden-mortar-and-pestle",
+   "src": "Girmitiya_600ppi_images/46_Item7_M08.jpg",
+   "t": "Wooden mortar and pestle",
+   "c": "Wooden mortar and long wooden pestle standing on a carpeted floor, with straw brooms behind. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M08 (46 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "46_Item7_M08.jpg",
+   "th": [
+    "objects",
+    "food"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.6",
+   "slug": "s7-6-the-mortar-from-above",
+   "src": "Girmitiya_600ppi_images/47_Item7_M09.jpg",
+   "t": "The mortar from above",
+   "c": "Close view from above of the wooden mortar, its metal band and the pestle. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M09 (47 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "47_Item7_M09.jpg",
+   "th": [
+    "objects",
+    "food"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.7",
+   "slug": "s7-7-hand-cranked-machine-by-r-hunt-co",
+   "src": "Girmitiya_600ppi_images/48_Item7_M10.jpg",
+   "t": "Hand-cranked machine by R. Hunt & Co.",
+   "c": "Hand-cranked cast-iron machine with a large spoked flywheel, lettered 'R. Hunt & Co. Ltd, Earls Colne, England'. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M10 (48 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "48_Item7_M10.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.8",
+   "slug": "s7-8-the-machine-s-maker-s-badge",
+   "src": "Girmitiya_600ppi_images/49_Item7_M11.jpg",
+   "t": "The machine's maker's badge",
+   "c": "Maker's badge 'NORTHHUNT' on the housing of the same hand-cranked machine, with a paper tag tied to it. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M11 (49 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "49_Item7_M11.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.9",
+   "slug": "s7-9-the-hand-cranked-machine-from-above",
+   "src": "Girmitiya_600ppi_images/50_Item7_M12.jpg",
+   "t": "The hand-cranked machine from above",
+   "c": "The same hand-cranked machine seen from a higher angle, with its flywheel and base. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M12 (50 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "50_Item7_M12.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.10",
+   "slug": "s7-10-wind-instrument-probably-a-nadaswaram",
+   "src": "Girmitiya_600ppi_images/51_Item7_M13.jpg",
+   "t": "Wind instrument, probably a nadaswaram",
+   "c": "Long wooden wind instrument with a flared wooden bell, hung on a wall beside bamboo flutes (appears to be a nadaswaram; to be confirmed). Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M13 (51 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "51_Item7_M13.jpg",
+   "th": [
+    "objects",
+    "music"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.11",
+   "slug": "s7-11-the-instrument-s-bell-with-flutes-and-cymbals",
+   "src": "Girmitiya_600ppi_images/52_Item7_M14.jpg",
+   "t": "The instrument's bell, with flutes and cymbals",
+   "c": "Same wind instrument, view of the flared bell end, with bamboo flutes and a pair of small cymbals on the wall. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M14 (52 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "52_Item7_M14.jpg",
+   "th": [
+    "objects",
+    "music"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.12",
+   "slug": "s7-12-hand-sickle",
+   "src": "Girmitiya_600ppi_images/53_Item7_M15.jpg",
+   "t": "Hand sickle",
+   "c": "Hand sickle with a curved iron blade and a wooden handle, fixed to a white board. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M15 (53 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "53_Item7_M15.jpg",
+   "th": [
+    "objects",
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.13",
+   "slug": "s7-13-market-garden-tools",
+   "src": "Girmitiya_600ppi_images/54_Item7_M16.jpg",
+   "t": "Market garden tools",
+   "c": "Display of farm tools on a board headed 'Market Gardens': sickle, hoe-like tools and a basket. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M16 (54 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "54_Item7_M16.jpg",
+   "th": [
+    "objects",
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.14",
+   "slug": "s7-14-yashica-8-cine-camera",
+   "src": "Girmitiya_600ppi_images/55_Item7_M17.jpg",
+   "t": "Yashica-8 cine camera",
+   "c": "Cine camera marked 'Yashica-8 Reflex Power Zoom', held in a hand. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M17 (55 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "55_Item7_M17.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.15",
+   "slug": "s7-15-national-four-track-tape-recorder",
+   "src": "Girmitiya_600ppi_images/56_Item7_M18.jpg",
+   "t": "National four-track tape recorder",
+   "c": "Portable tape recorder marked 'National Solid State 4 Track System', AC and battery, with a museum label '102'. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M18 (56 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "56_Item7_M18.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.16",
+   "slug": "s7-16-water-pot-and-milk-can",
+   "src": "Girmitiya_600ppi_images/57_Item7_M19.jpg",
+   "t": "Water pot and milk can",
+   "c": "Large embossed brass or copper water pot and a lidded milk can with a wire handle on a wooden floor. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M19 (57 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "57_Item7_M19.jpg",
+   "th": [
+    "objects",
+    "food"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.17",
+   "slug": "s7-17-small-brass-pot",
+   "src": "Girmitiya_600ppi_images/58_Item7_M20.jpg",
+   "t": "Small brass pot",
+   "c": "Small round brass pot with a narrow neck. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M20 (58 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "58_Item7_M20.jpg",
+   "th": [
+    "objects",
+    "food"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.18",
+   "slug": "s7-18-tamil-bible-printed-in-madras-1914",
+   "src": "Girmitiya_600ppi_images/59_Item7_M21.jpg",
+   "t": "Tamil Bible printed in Madras, 1914",
+   "c": "Tamil Bible open at a page headed 'Rasamal Kathan', with display plates: 'Bible was printed in Tamil 1914 (Madras India). Has been in the family for many years' and 'The Bible will be 100 years in 2014'. Place: 1860 Heritage Centre, Durban. Date: Printed 1914.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Language: Tamil text (printed at the S.P.C.K. Press, Vepery, Madras, 1914). The page appears to be from the Book of Revelation, chapter 22. English gist to be confirmed by a Tamil reader. Consulate's picture M21 (59 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "59_Item7_M21.jpg",
+   "th": [
+    "objects",
+    "faith"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.19",
+   "slug": "s7-19-painted-ceremonial-headdress",
+   "src": "Girmitiya_600ppi_images/60_Item7_M37.jpg",
+   "t": "Painted ceremonial headdress",
+   "c": "Painted wooden ceremonial headdress or crown with blue curved fins, beads, mirror pieces and red tassels, in a display case (identification to be confirmed). Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M37 (60 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "60_Item7_M37.jpg",
+   "th": [
+    "objects",
+    "faith"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.20",
+   "slug": "s7-20-domed-travelling-trunk",
+   "src": "Girmitiya_600ppi_images/61_Item7_M38.jpg",
+   "t": "Domed travelling trunk",
+   "c": "Domed travelling trunk with embossed metal covering, wooden bands and three clasps, front view. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M38 (61 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "61_Item7_M38.jpg",
+   "th": [
+    "objects",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.21",
+   "slug": "s7-21-the-domed-trunk-from-above",
+   "src": "Girmitiya_600ppi_images/62_Item7_M39.jpg",
+   "t": "The domed trunk from above",
+   "c": "The same domed travelling trunk, seen from above and the front. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M39 (62 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "62_Item7_M39.jpg",
+   "th": [
+    "objects",
+    "ships"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.22",
+   "slug": "s7-22-harmonium-made-in-bombay",
+   "src": "Girmitiya_600ppi_images/63_Item7_M40.jpg",
+   "t": "Harmonium made in Bombay",
+   "c": "Harmonium in a wooden case with plate 'SINGH, 292 S.V.P. Road, near Alankar Cinema, Bombay-4'. Display label: 'Harmonium: an Indian musical instrument that is always part of the classical musical ensemble'. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M40 (63 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "63_Item7_M40.jpg",
+   "th": [
+    "objects",
+    "music"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.23",
+   "slug": "s7-23-the-dice-game-dayakattai",
+   "src": "Girmitiya_600ppi_images/64_Item7_M41.jpg",
+   "t": "The dice game Dayakattai",
+   "c": "Display on the dice game 'Dayakattai or Dayaam': printed description (2 to 4 players, a pair of cuboid brass dice, a Ludo-like board), a printed board and a brass die in a perspex case. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M41 (64 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "64_Item7_M41.jpg",
+   "th": [
+    "objects",
+    "daily-life"
+   ],
+   "ty": "panel",
+   "er": "recent"
+  },
+  {
+   "code": "S7.24",
+   "slug": "s7-24-hand-sickle-second-view",
+   "src": "Girmitiya_600ppi_images/65_Item7_M42.jpg",
+   "t": "Hand sickle, second view",
+   "c": "Hand sickle with a curved iron blade and wooden handle, fixed to a white wall (second view). Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M42 (65 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "65_Item7_M42.jpg",
+   "th": [
+    "objects",
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.25",
+   "slug": "s7-25-tag-cane-cutting-knives-donated",
+   "src": "Girmitiya_600ppi_images/66_Item7_M43.jpg",
+   "t": "Tag: cane cutting knives, donated",
+   "c": "Paper tag tied with string, printed 'Official. Amptelik' and 'Cane cutting knives', with a handwritten note 'Donated by' a Mr or Mrs Iyer of Kearsney or Stanger (handwriting partly legible). Place: 1860 Heritage Centre, Durban. Date: Undated. People: Donor named on tag (to be confirmed).",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Language: Printed in English and Afrikaans. Consulate's picture M43 (66 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "66_Item7_M43.jpg",
+   "th": [
+    "objects",
+    "plantations"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S7.26",
+   "slug": "s7-26-shoemaker-s-last-and-tools",
+   "src": "Girmitiya_600ppi_images/67_Item7_M44.jpg",
+   "t": "Shoemaker's last and tools",
+   "c": "Iron shoemaker's last, a wooden block with raised ornamental lettering and other small tools, on a black display shelf. Place: 1860 Heritage Centre, Durban. Date: Undated.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M44 (67 of 73), item 7 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "67_Item7_M44.jpg",
+   "th": [
+    "objects"
+   ],
+   "ty": "photo",
+   "er": "recent"
+  },
+  {
+   "code": "S11.1",
+   "slug": "s11-1-pass-to-indians-sewpersadh-dowra",
+   "src": "Girmitiya_600ppi_images/68_Item11_D-C.jpg",
+   "t": "Pass to Indians: Sewpersadh Dowra",
+   "c": "Pass to Indians (Natal), Birth Register No. 4809, issued to Sewpersadh, born in Natal, naming his father Dhondhe (reg. no. 128299) and his mother Parbati; right thumb print. Place: Natal. Date: 12 October 1920 birth; pass endorsed 1941 (age 21). People: Sewpersadh Dowra (born 1920); parents Dhondhe and Parbati.",
+   "cr": "S.S. Dowra and family; originals of registers at Natal Archives. Source: S.S. Dowra, The Life of an Indentured Labourer: Dhondhe Matan (1983), Appendix C Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Birth Register No. 4809; Dhondhe indenture no. 128299. Language: English and Afrikaans form; handwriting. Consulate's picture D-C (68 of 73), item 11 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "68_Item11_D-C.jpg",
+   "th": [
+    "passes",
+    "elders",
+    "children"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S11.2",
+   "slug": "s11-2-birth-register-sewpersadh-dowra-1920",
+   "src": "Girmitiya_600ppi_images/69_Item11_D-D.jpg",
+   "t": "Birth register: Sewpersadh Dowra, 1920",
+   "c": "Certified copy of the register of births of Indian immigrants' children: Sewpersadh Dowra, male, born 12 October 1920 at Lime Quarries, son of Dhondhe (no. 128299) and Parbati. Place: Lime Quarries, Port Shepstone district. Date: 12 October 1920; copy certified 3 April 1956. People: Sewpersadh Dowra, Dhondhe, Parbati.",
+   "cr": "S.S. Dowra and family; originals of registers at Natal Archives. Source: S.S. Dowra, The Life of an Indentured Labourer: Dhondhe Matan (1983), Appendix D Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Birth Register No. 4809 (1920). Language: English and Afrikaans form; handwriting. Consulate's picture D-D (69 of 73), item 11 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "69_Item11_D-D.jpg",
+   "th": [
+    "passes",
+    "elders",
+    "children"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S11.3",
+   "slug": "s11-3-birth-register-parbati-1902",
+   "src": "Girmitiya_600ppi_images/70_Item11_D-E.jpg",
+   "t": "Birth register: Parbati, 1902",
+   "c": "Certified copy of the register of births of Indian immigrants' children: Parbati, female, born 29 July 1902, father Lakhraj, mother Jessoodia, with registration of 1919. Place: Klip River County / Port Shepstone district (as written on the form). Date: 29 July 1902; copy certified 1961. People: Parbati (wife of Dhondhe); her parents Lakhraj and Jessoodia.",
+   "cr": "S.S. Dowra and family; originals of registers at Natal Archives. Source: S.S. Dowra, The Life of an Indentured Labourer: Dhondhe Matan (1983), Appendix E Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: Parents' numbers on form (60665 and 11548 as read). Language: English and Afrikaans form; handwriting. Consulate's picture D-E (70 of 73), item 11 on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "70_Item11_D-E.jpg",
+   "th": [
+    "passes",
+    "elders",
+    "women"
+   ],
+   "ty": "document",
+   "er": "historic"
+  },
+  {
+   "code": "S13.1",
+   "slug": "s13-1-ranjeni-orchestra-1937-to-1983",
+   "src": "Girmitiya_600ppi_images/71_ItemExtra_M29.jpg",
+   "t": "Ranjeni Orchestra, 1937 to 1983",
+   "c": "Framed studio photograph headed 'Ranjeni Orchestra 1937 to 1983': thirteen musicians with violin, guitars, saxophone, clarinet, banjo, harmonium and tabla. Names printed below. Studio mark: Crown Studios, Durban. Place: 1860 Heritage Centre, Durban. Date: 1937 to 1983 (as printed). People: Jack Chetty, Nadarajan Naidoo, Barney Naidoo (secretary/treasurer), Shanthi Naicker, Loganathan Moodley, T. A. Naidoo (chairman), Nantha Kisten (assistant manager), Strinjvasan Pillay, Prem Pillay, Madhavan Nair (band leader), Billy Kisten, Sgt S. M. Reddy (manager), Gopalan Govender (spellings as printed).",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M29 (71 of 73), item Extra on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "71_ItemExtra_M29.jpg",
+   "th": [
+    "music",
+    "daily-life"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S13.2",
+   "slug": "s13-2-emmamally-bros-football-cup-winners-1941",
+   "src": "Girmitiya_600ppi_images/72_ItemExtra_M30.jpg",
+   "t": "Emmamally Bros., football cup winners, 1941",
+   "c": "Studio photograph headed 'Northern Districts Indian Football Association. Winners: Emmamally Bros.' Senior Intertown Cup, 1941': a team and officials with the cup and a ball marked 'NDIFA 1941'. Place: 1860 Heritage Centre, Durban. Date: 1941. People: Team and officials; not named.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M30 (72 of 73), item Extra on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "72_ItemExtra_M30.jpg",
+   "th": [
+    "daily-life"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  },
+  {
+   "code": "S13.3",
+   "slug": "s13-3-ranjeni-orchestra-1966",
+   "src": "Girmitiya_600ppi_images/73_ItemExtra_M46.jpg",
+   "t": "Ranjeni Orchestra, 1966",
+   "c": "Framed studio photograph headed 'Ranjeni Orchestra, Durban (Estd. 1937), officials and members 1966': musicians with violin, clarinets, saxophones, tabla, double bass, banjo and a trophy. Names printed on the mount, not fully legible. Studio mark: Crown Studios, Durban. Place: 1860 Heritage Centre, Durban. Date: 1966. People: Orchestra members; names to be read from the original.",
+   "cr": "1860 Heritage Centre, Durban. Source: Photograph by the Consulate General of India, Durban, 27 November 2026 Supplied by the Consulate General of India, Durban.",
+   "n": "Reference: accession number not yet obtained. Consulate's picture M46 (73 of 73), item Extra on the curator's list.",
+   "s": "Caption from the Consulate's caption sheet.",
+   "f": "73_ItemExtra_M46.jpg",
+   "th": [
+    "music",
+    "daily-life"
+   ],
+   "ty": "photo",
+   "er": "historic"
+  }
+ ]
+}

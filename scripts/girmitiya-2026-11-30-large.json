@@ -1,0 +1,101 @@
+{
+  "note": "The large Mauritius files, added on 30 November 2026. They were over the Drive connector's 10 MB limit, so they were downloaded on Ali's Mac and brought in from there: Ponnammah (M9.6), Degchi 1, 2 and 4 (M10.1, M10.2, M10.4), Thari 1 to 4 (M10.17 to M10.20) and Men's Necklace 1 and 2 (M11.11, M11.12) from the Mahatma Gandhi Institute's folder, the children's song film (M12.2) from its Voices and Sound, and 16 steps (M3.5) from the Aapravasi Ghat Trust Fund's folder. M10.3 is here again only so its note no longer says the other three views are still to come. Captions for the objects and the jewellery are the Institute's own information sheets. Run with scripts/girmitiya-add.py.",
+  "updated": "30 November 2026",
+  "credits": {
+    "mgi": "Mahatma Gandhi Institute, Mauritius. Supplied by the High Commission of India, Port Louis.",
+    "agtf": "Aapravasi Ghat Trust Fund Collection. Supplied by the High Commission of India, Port Louis."
+  },
+  "notes": {
+    "portrait": "The Mission sent no caption or source for the portraits.",
+    "views": "One of several photographs of the same piece."
+  },
+  "items": [
+    {
+      "code": "M3.5", "slug": "m3-depot-16-steps", "src": "mauritius-large/16 steps.jpg", "f": "16 steps",
+      "t": "16 steps",
+      "c": "A flight of stone steps rising between walls of dressed stone. The file is named 16 steps in the Aapravasi Ghat Trust Fund's folder.",
+      "cr": "@agtf",
+      "n": "The original is a 55 MB file of 10,800 by 16,133 pixels. M3.1 shows the landing steps of the Immigration Depot from another side.",
+      "s": "Title from the file name; no caption was supplied.",
+      "th": ["arrival", "places"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M9.6", "slug": "m9-portraits-ponnammah", "src": "mauritius-large/Ponnammah.png",
+      "t": "Ponnammah",
+      "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Ponnammah.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M10.1", "slug": "m10-objects-degchi-1", "src": "mgi-objects/Objects/Degchi 1.JPG",
+      "t": "Degchi (cooking pot)",
+      "c": "The degchi was used for cooking or serving food. Dimensions: diameter at the top 15 cm; diameter at the bottom 8 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.2", "slug": "m10-objects-degchi-2", "src": "mgi-objects/Objects/Degchi 2.JPG",
+      "t": "Degchi (cooking pot), second view",
+      "c": "The degchi was used for cooking or serving food. Dimensions: diameter at the top 15 cm; diameter at the bottom 8 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.3", "slug": "m10-objects-degchi-3", "src": "mgi-objects/Objects/Degchi 3.JPG",
+      "t": "Degchi (cooking pot), from above",
+      "c": "The degchi was used for cooking or serving food. Dimensions: diameter at the top 15 cm; diameter at the bottom 8 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.4", "slug": "m10-objects-degchi-4", "src": "mgi-objects/Objects/Degchi 4.JPG",
+      "t": "Degchi (cooking pot), underside with its museum labels",
+      "c": "The degchi was used for cooking or serving food. Dimensions: diameter at the top 15 cm; diameter at the bottom 8 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.17", "slug": "m10-objects-thari-1", "src": "mgi-objects/Objects/Thari 1.JPG",
+      "t": "Thari (brass plate)",
+      "c": "Brass plate used for eating. Brass and copper tharis were also used for religious purposes. Dimensions: diameter at the top 23 cm; diameter at the bottom 17 cm; height 4 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects", "food"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.18", "slug": "m10-objects-thari-2", "src": "mgi-objects/Objects/Thari 2.JPG",
+      "t": "Thari (brass plate), from above",
+      "c": "Brass plate used for eating. Brass and copper tharis were also used for religious purposes. Dimensions: diameter at the top 23 cm; diameter at the bottom 17 cm; height 4 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects", "food"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.19", "slug": "m10-objects-thari-3", "src": "mgi-objects/Objects/Thari 3.JPG",
+      "t": "Thari (brass plate), underside with its museum labels",
+      "c": "Brass plate used for eating. Brass and copper tharis were also used for religious purposes. Dimensions: diameter at the top 23 cm; diameter at the bottom 17 cm; height 4 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects", "food"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.20", "slug": "m10-objects-thari-4", "src": "mgi-objects/Objects/Thari 4.JPG",
+      "t": "Thari (brass plate), from the side",
+      "c": "Brass plate used for eating. Brass and copper tharis were also used for religious purposes. Dimensions: diameter at the top 23 cm; diameter at the bottom 17 cm; height 4 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects", "food"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.11", "slug": "m11-jewellery-mens-necklace-1", "src": "mgi-jewellery/Jewellery/Men_s Necklace 1.JPG", "f": "Men's Necklace 1.JPG",
+      "t": "Men's necklace",
+      "c": "A traditional necklace in silver with coral beads. It was worn by Indian immigrants, especially the men.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.12", "slug": "m11-jewellery-mens-necklace-2", "src": "mgi-jewellery/Jewellery/Men_s Necklace 2.JPG", "f": "Men's Necklace 2.JPG",
+      "t": "Men's necklace, second view",
+      "c": "A traditional necklace in silver with coral beads. It was worn by Indian immigrants, especially the men.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.", "th": ["objects"], "ty": "photo", "er": "recent"
+    }
+  ],
+  "sounds": [
+    {
+      "code": "M12.2", "slug": "m12-film-childrens-song-chanda-mama-door-ke", "src": "mauritius-large/Children Song Chandaa Mama.mpg",
+      "film": true, "vf": "yadif,scale=1024:576,setsar=1", "poster_at": 20,
+      "t": "Children's song: Chanda Mama Door Ke (film)",
+      "c": "The traditional Bhojpuri children's song Chanda Mama Door Ke, in an animated film made as teaching material for Grade 3 pupils. The song introduces children to the Bhojpuri language through rhythm, melody and simple vocabulary. It also encourages language learning while preserving and promoting Bhojpuri folk traditions among the younger generation.",
+      "cr": "An MGI production: Department of Bhojpuri, Folklore and Oral Traditions, Mahatma Gandhi Institute, Mauritius. Supplied by the High Commission of India, Port Louis.",
+      "n": "Converted for the page from the Institute's 79 MB .mpg.",
+      "s": "Caption from the Mission's notes."
+    }
+  ]
+}

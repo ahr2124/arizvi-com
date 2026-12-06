@@ -1,0 +1,78 @@
+{
+  "note": "Pictures added on 28 November 2026: Jamaica, the eleven photographs of prominent Jamaicans of Girmitiya origin that the High Commission of India, Kingston, sent on 28 November. Names and descriptions are the Mission's own list. Run with scripts/girmitiya-add.py.",
+  "updated": "28 November 2026",
+  "countries": { "jamaica": { "label": "Jamaica", "letter": "J" } },
+  "sections": { "J1": "prominent descendants" },
+  "credits": {},
+  "notes": {
+    "list": "From the Mission's list of prominent Jamaicans of Girmitiya origin, 28 November 2026. The Mission gives no source or photographer."
+  },
+  "items": [
+    {
+      "code": "J1.1", "slug": "j1-descendants-01-toni-ann-singh", "src": "jamaica/01_Toni-Ann Singh.webp",
+      "t": "Toni-Ann Singh", "c": "Miss World.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.2", "slug": "j1-descendants-02-edward-philip-george-seaga", "src": "jamaica/02_Edward Philip George Seaga.avif",
+      "t": "Edward Philip George Seaga", "c": "Former Prime Minister of Jamaica.",
+      "cr": "Marked \"PBC Jamaica, Honouring Jamaica's Prime Ministers\" on the image.", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.3", "slug": "j1-descendants-03-andrew-holness", "src": "jamaica/03_Andrew-Holness.jpg",
+      "t": "Andrew Holness", "c": "Current Prime Minister of Jamaica.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.4", "slug": "j1-descendants-04-minister-grange", "src": "jamaica/04_Minister-Grange.jpg",
+      "t": "Olivia Grange", "c": "Current Minister of Culture.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.5", "slug": "j1-descendants-05-marlene-malahoo-forte", "src": "jamaica/05_Marlene Malahoo Forte.jpg",
+      "t": "Marlene Malahoo Forte", "c": "Minister of Legal and Constitutional Affairs of Jamaica.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.6", "slug": "j1-descendants-06-william-anthony-maragh", "src": "jamaica/06_William Anthony Maragh.png",
+      "t": "William Anthony Maragh (Super Cat)", "c": "Jamaican deejay, known as Super Cat.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits", "music"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.7", "slug": "j1-descendants-07-shaun-bridgmohan", "src": "jamaica/07_Shaun Bridgmohan.jpg",
+      "t": "Shaun Bridgmohan", "c": "Jamaican jockey.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.8", "slug": "j1-descendants-08-krishmar-santokie", "src": "jamaica/08_Krishmar Santokie.webp",
+      "t": "Krishmar Santokie", "c": "Former cricketer who played for Jamaica and represented the West Indies in Twenty20 Internationals.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.9", "slug": "j1-descendants-09-drnormanalexanderdunnjamaica", "src": "jamaica/09_DrNormanAlexanderDunnJamaica.jpg",
+      "t": "Norman Alexander Dunn, JP", "c": "Pharmacist and politician; former Member of Parliament for Saint Mary South Eastern (Jamaica Labour Party).",
+      "cr": "", "n": "From the Mission's list of prominent Jamaicans of Girmitiya origin, 28 November 2026. The Mission gives no source or photographer. The file looks like a photograph of a screen.", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.10", "slug": "j1-descendants-10-seth-george-ramocan", "src": "jamaica/10_Seth George Ramocan.webp",
+      "t": "H.E. Seth George Ramocan", "c": "Jamaica's High Commissioner to the United Kingdom (2016-2022); Consul General in Toronto, Canada (2009-2014); Jamaica Labour Party Senator in the 1980s; also a pastor.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "J1.11", "slug": "j1-descendants-11-rajiv-maragh", "src": "jamaica/11_Rajiv Maragh.jpg",
+      "t": "Rajiv Maragh", "c": "Indo-Jamaican jockey in American Thoroughbred racing, son of a jockey who rode in Jamaica; now based in Florida.",
+      "cr": "", "n": "@list", "s": "Caption from the Mission's notes.",
+      "th": ["leaders", "portraits"], "ty": "photo", "er": "recent"
+    }
+  ]
+}

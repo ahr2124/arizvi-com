@@ -1,0 +1,188 @@
+{
+  "note": "Pictures added on 28 November 2026 from the Mahatma Gandhi Institute's folder (the second folder in the High Commission of India, Port Louis, email of 26 November; it opened to Ali's account on 27 November). Captions for the objects and the jewellery are the Institute's own information sheets in that folder. The portraits came with no caption. Catalogue numbers follow the file numbers, so numbers are held for the ten files too large to fetch through the Drive connector: M9.6 Ponnammah; M10.1, M10.2 and M10.4 Degchi 1, 2 and 4; M10.17 to M10.20 Thari 1 to 4; M11.11 and M11.12 Men's Necklace 1 and 2. The folder's Voices and Sound (songs, a film, oral histories and their consent forms) is left out: the page is for pictures. Run with scripts/girmitiya-add.py.",
+  "updated": "28 November 2026",
+  "sections": {
+    "M9": "portraits from the mahatma gandhi institute",
+    "M10": "objects",
+    "M11": "jewellery"
+  },
+  "credits": {
+    "mgi": "Mahatma Gandhi Institute, Mauritius. Supplied by the High Commission of India, Port Louis."
+  },
+  "notes": {
+    "portrait": "The Mission sent no caption or source for the portraits.",
+    "views": "One of several photographs of the same piece."
+  },
+  "items": [
+    {
+      "code": "M9.1", "slug": "m9-portraits-bhugmoneea", "src": "mauritius-mgi/Bhugmoneea.jpg",
+      "t": "Bhugmoneea", "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Bhugmoneea.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M9.2", "slug": "m9-portraits-chendramah", "src": "mauritius-mgi/Chendramah.jpg",
+      "t": "Chendramah", "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Chendramah.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M9.3", "slug": "m9-portraits-ooma", "src": "mauritius-mgi/Ooma.jpg",
+      "t": "Ooma", "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Ooma.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M9.4", "slug": "m9-portraits-sadachee", "src": "mauritius-mgi/Sadachee.jpg",
+      "t": "Sadachee", "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Sadachee.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+    {
+      "code": "M9.5", "slug": "m9-portraits-soodee", "src": "mauritius-mgi/Soodee.jpg",
+      "t": "Soodee", "c": "A woman's portrait mounted on a register page, with her name written above it and a number below. Filed under the name Soodee.",
+      "cr": "@mgi", "n": "@portrait", "s": "Title from the file name; no caption was supplied.",
+      "th": ["portraits", "women"], "ty": "photo", "er": "historic"
+    },
+
+    {
+      "code": "M10.3", "slug": "m10-objects-degchi-3", "src": "mauritius-mgi/Degchi 3.JPG",
+      "t": "Degchi (cooking pot), from above", "c": "The degchi was used for cooking or serving food. Dimensions: diameter at the top 15 cm; diameter at the bottom 8 cm; height 15 cm.",
+      "cr": "@mgi", "n": "One of four photographs of the same piece. The other three (Degchi 1, 2 and 4) are still to come from the folder.", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.5", "slug": "m10-objects-katori-1", "src": "mauritius-mgi/Katori 1.JPG",
+      "t": "Katori (brass bowl)", "c": "Brass bowl used to serve gravy or curries. Dimensions: diameter 8 cm; height 2 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.6", "slug": "m10-objects-katori-2", "src": "mauritius-mgi/Katori 2.JPG",
+      "t": "Katori (brass bowl), second view", "c": "Brass bowl used to serve gravy or curries. Dimensions: diameter 8 cm; height 2 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.7", "slug": "m10-objects-katori-3", "src": "mauritius-mgi/Katori 3.JPG",
+      "t": "Katori (brass bowl), from above", "c": "Brass bowl used to serve gravy or curries. Dimensions: diameter 8 cm; height 2 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.8", "slug": "m10-objects-katori-4", "src": "mauritius-mgi/Katori 4.JPG",
+      "t": "Katori (brass bowl), underside", "c": "Brass bowl used to serve gravy or curries. Dimensions: diameter 8 cm; height 2 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.9", "slug": "m10-objects-lota-1", "src": "mauritius-mgi/Lota 1.JPG",
+      "t": "Lota (brass drinking vessel)", "c": "Brass container used for drinking purposes. Dimensions: diameter at the top 9 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.10", "slug": "m10-objects-lota-2", "src": "mauritius-mgi/Lota 2.JPG",
+      "t": "Lota (brass drinking vessel), with its museum number", "c": "Brass container used for drinking purposes. Dimensions: diameter at the top 9 cm; height 15 cm.",
+      "cr": "@mgi", "n": "One of several photographs of the same piece. The label on the vessel reads MGI.2013.157.", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.11", "slug": "m10-objects-lota-3", "src": "mauritius-mgi/Lota 3.JPG",
+      "t": "Lota (brass drinking vessel), on its side", "c": "Brass container used for drinking purposes. Dimensions: diameter at the top 9 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.12", "slug": "m10-objects-lota-4", "src": "mauritius-mgi/Lota 4.JPG",
+      "t": "Lota (brass drinking vessel), underside", "c": "Brass container used for drinking purposes. Dimensions: diameter at the top 9 cm; height 15 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.13", "slug": "m10-objects-sickle-1", "src": "mauritius-mgi/Sickle 1.JPG",
+      "t": "Sickle (faucille, hassua)", "c": "Other names: faucille, hassua. The sickle was used for weeding out grass and removing hay. Some women used it to cut grass for their cattle. They are of varying dimensions and labourers employed them according to their strength. Length: 30 cm.",
+      "cr": "@mgi", "n": "One of several photographs of the same piece. The label on the handle reads MGI 16.", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "plantations"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.14", "slug": "m10-objects-sickle-2", "src": "mauritius-mgi/Sickle 2.JPG",
+      "t": "Sickle (faucille, hassua), second view", "c": "Other names: faucille, hassua. The sickle was used for weeding out grass and removing hay. Some women used it to cut grass for their cattle. They are of varying dimensions and labourers employed them according to their strength. Length: 30 cm.",
+      "cr": "@mgi", "n": "One of several photographs of the same piece. The label on the handle reads MGI 16.", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "plantations"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.15", "slug": "m10-objects-sickle-3", "src": "mauritius-mgi/Sickle 3.JPG",
+      "t": "Sickle (faucille, hassua), other side", "c": "Other names: faucille, hassua. The sickle was used for weeding out grass and removing hay. Some women used it to cut grass for their cattle. They are of varying dimensions and labourers employed them according to their strength. Length: 30 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "plantations"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M10.16", "slug": "m10-objects-sickle-4", "src": "mauritius-mgi/Sickle 4.JPG",
+      "t": "Sickle (faucille, hassua), other side, second view", "c": "Other names: faucille, hassua. The sickle was used for weeding out grass and removing hay. Some women used it to cut grass for their cattle. They are of varying dimensions and labourers employed them according to their strength. Length: 30 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "plantations"], "ty": "photo", "er": "recent"
+    },
+
+    {
+      "code": "M11.1", "slug": "m11-jewellery-anklet-1", "src": "mauritius-mgi/Anklet 1.JPG",
+      "t": "Silver anklets", "c": "Massive rings of silver of equal thickness throughout and terminated by a knob at each end. It was worn by both men and women. Diameter: 11 x 11 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.2", "slug": "m11-jewellery-anklet-2", "src": "mauritius-mgi/Anklet 2.JPG",
+      "t": "Silver anklets, second view", "c": "Massive rings of silver of equal thickness throughout and terminated by a knob at each end. It was worn by both men and women. Diameter: 11 x 11 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.3", "slug": "m11-jewellery-ear-ornament-1", "src": "mauritius-mgi/Ear Ornament 1.JPG",
+      "t": "Pair of ear ornaments", "c": "A pair of ear ornaments worn by female Indian immigrants.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.4", "slug": "m11-jewellery-ear-ornament-2", "src": "mauritius-mgi/Ear Ornament 2.JPG",
+      "t": "Pair of ear ornaments, second view", "c": "A pair of ear ornaments worn by female Indian immigrants.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.5", "slug": "m11-jewellery-ear-ornament-3", "src": "mauritius-mgi/Ear Ornament 3.JPG",
+      "t": "Ear ornament, one of the pair", "c": "A pair of ear ornaments worn by female Indian immigrants.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.6", "slug": "m11-jewellery-ear-ornament-4", "src": "mauritius-mgi/Ear Ornament 4.JPG",
+      "t": "Ear ornament, one of the pair, second view", "c": "A pair of ear ornaments worn by female Indian immigrants.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "women"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.7", "slug": "m11-jewellery-hansuli-1", "src": "mauritius-mgi/Hansuli 1.JPG",
+      "t": "Hansuli (necklet)", "c": "Solid rounded necklets, commonly worn by Indian immigrants. The hansuli was carved with floral and linear patterns, either over the whole length or only in the front part. It was easily bent and thus could be put on and taken off.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.8", "slug": "m11-jewellery-hansuli-2", "src": "mauritius-mgi/Hansuli 2.JPG",
+      "t": "Hansuli (necklet), second view", "c": "Solid rounded necklets, commonly worn by Indian immigrants. The hansuli was carved with floral and linear patterns, either over the whole length or only in the front part. It was easily bent and thus could be put on and taken off.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.9", "slug": "m11-jewellery-kara-1", "src": "mauritius-mgi/Kara 1.JPG",
+      "t": "Child's kara", "c": "Small size kara for children, often used as an amulet for protection. Diameter: 6 x 6 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "children"], "ty": "photo", "er": "recent"
+    },
+    {
+      "code": "M11.10", "slug": "m11-jewellery-kara-2", "src": "mauritius-mgi/Kara 2.JPG",
+      "t": "Child's kara, second view", "c": "Small size kara for children, often used as an amulet for protection. Diameter: 6 x 6 cm.",
+      "cr": "@mgi", "n": "@views", "s": "Caption from the Mission's notes.",
+      "th": ["objects", "children"], "ty": "photo", "er": "recent"
+    }
+  ]
+}

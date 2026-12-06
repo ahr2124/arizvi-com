@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you | Ali Rizvi</title>
+<meta name="description" content="Thank you for hosting me at Tulane.">
+<link rel="canonical" href="https://arizvi.com/tulane/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /tulane after the campus visit (Ali, 2 Dec 2026: "shut down the Tulane site and leave a note saying: Thank you for
+   hosting me"). One file, no script. The class page that stood here from 24 Nov 2026 (three buttons, and the donation
+   page that sent to the Google Sheet) is no longer kept (the history was cleared on 5 Dec 2026). The class notebook and the farm's data
+   still sit beside this file, unlinked, so a saved Colab link still opens. The look is the class page's: one typeface,
+   black on white, and Tulane's highlighter (#A4D9C6), always behind black text. */
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Book.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cooper Hewitt'; src: url('/fonts/CooperHewitt-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  --font: 'Cooper Hewitt', Helvetica, Arial, sans-serif;
+  --max: 1100px;
+  --pad: 20px;
+  --hl: #A4D9C6;
+}
+@media (min-width: 768px) { :root { --pad: 48px; } }
+* { box-sizing: border-box; }
+html { background: #fff; color: #000; font-family: var(--font); font-weight: 400; font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+/* The black footer sits at the foot of the window even when the page is short. */
+body > .container { flex: 1 0 auto; width: 100%; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.container { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+/* The top of the page: a rule in the school's highlighter, and nothing else */
+.top-rule { height: 4px; margin-top: 20px; background: var(--hl); }
+.intro { padding-top: clamp(1.75rem, 6vw, 3.5rem); }
+h1 { font-weight: 600; font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.05; margin: 0; max-width: 16ch; text-wrap: balance; }
+mark { background: linear-gradient(transparent 56%, var(--hl) 56%); color: inherit; padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lede { margin: 1rem 0 0; max-width: 46ch; text-wrap: balance; }
+.sign { margin: 1.5rem 0 0; font-weight: 600; }
+/* Footer: the site's black band */
+.site-footer { background: #000; color: #fff; margin-top: clamp(3.5rem, 8vw, 6rem); padding: 40px 0 32px; font-size: 15px; }
+.site-footer p { margin: 0 0 0.9em; max-width: 70ch; }
+.site-footer p:last-child { margin-bottom: 0; }
+.site-footer a:focus-visible { outline-color: #fff; }
+@media print { .site-footer { background: none; color: #000; } }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5919cb1d-b858-44d6-91ef-4e808d62faec" data-domains="arizvi.com"></script>
+</head>
+<body>
+<div class="container">
+  <div class="top-rule"></div>
+
+  <main id="main">
+    <div class="intro">
+      <h1>Thank you for <mark>hosting&nbsp;me</mark></h1>
+      <p class="lede">I really enjoyed my visit to Tulane and meeting all of you.</p>
+      <p class="sign">Ali</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>The class page for A/B testing for business goals is now closed.</p>
+    <p><a href="/">arizvi.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
