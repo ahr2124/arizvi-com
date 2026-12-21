@@ -2,6 +2,9 @@
 
 Astro site, hosted on GitHub Pages from `ahr2124/arizvi-com`. Every push to `main` builds and deploys via `.github/workflows/deploy.yml`. `public/CNAME` holds the custom domain so it survives redeploys.
 
+## Off since 21 Dec 2026
+The site is turned off (Ali, 21 Dec 2026: "Turn off my arizvi.com -> just leave girmitiya"). Everything below still builds, then `siteOff` in `astro.config.mjs` takes every file out of `dist/` except the Girmitiya archive and what it loads (`girmitiya/`, `media/girmitiya/`, `favicon.svg` for the twin, and `CNAME`). Only `/girmitiya/` and `/girmitiya/twin/` are served; every other address, the home page included, gets GitHub's plain 404. Nothing was deleted, and `anh-api/` on Netlify was left running, so Anh's data is still there. To turn the site back on, take `siteOff` out of `integrations` in `astro.config.mjs`, and only at his word. The pages described below are as they stood when the site went off.
+
 ## Run locally
     npm install
     npm run dev        # dev server

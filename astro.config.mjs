@@ -1,7 +1,37 @@
 import { defineConfig } from 'astro/config';
+import { readdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// The site is off (Ali, 21 Dec 2026: "Turn off my arizvi.com -> just leave girmitiya").
+// Everything still builds, then siteOff takes every file out of the build except the Girmitiya
+// archive and what it loads, so only /girmitiya/ and /girmitiya/twin/ are served and every other
+// address, the home page included, gets GitHub's plain 404. Nothing was deleted from the repository.
+// To turn the site back on, take siteOff out of `integrations` below, and only at his word.
+const KEEP = ['CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya'];
+
+const siteOff = {
+  name: 'site-off',
+  hooks: {
+    'astro:build:done': async ({ dir, logger }) => {
+      const root = fileURLToPath(dir);
+      const prune = async (rel) => {
+        for (const entry of await readdir(join(root, rel), { withFileTypes: true })) {
+          const path = rel ? `${rel}/${entry.name}` : entry.name;
+          if (KEEP.includes(path)) continue;
+          if (entry.isDirectory() && KEEP.some((k) => k.startsWith(`${path}/`))) await prune(path);
+          else await rm(join(root, path), { recursive: true, force: true });
+        }
+      };
+      await prune('');
+      logger.info(`site off: kept only ${KEEP.join(', ')}`);
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://arizvi.com',
+  integrations: [siteOff],
   redirects: {
     '/research/': '/projects/',
     '/publications/': '/projects/#publications',
