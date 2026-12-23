@@ -10,14 +10,17 @@
 // stops (Ali: "Make the tail look like a blur after you tossed the wall to make it look like a tail wag", then "The tail
 // needs to stop when the pup stops, blkur when pup in motion"), and the ears flop ("Can you also make the ears flop
 // around?").
+// While the site is off (22 Dec 2026) siteOff is true: no menu, footer or home link, since they all lead back here.
+// Set it to false when siteOff comes out of astro.config.mjs.
 import Base from '../layouts/Base.astro';
+const siteOff = true;
 ---
-<Base title="Page not found" description="This page is not on arizvi.com." noindex invert>
+<Base title="Page not found" description="This page is not on arizvi.com." noindex invert bare={siteOff}>
   <section class="lost">
     <div class="lost-text">
       <h1>It looks like you lost your way.</h1>
       <p class="tagline">Now that you are here, toss the ball for him.</p>
-      <p><a href="/">Back to the home page</a></p>
+      {!siteOff && <p><a href="/">Back to the home page</a></p>}
     </div>
     <img class="lost-photo" src="/media/ruffle.jpg" alt="Ruffle, a golden-haired dog in a red checked bow tie, sitting and looking at the camera." width="640" height="640" />
     <div class="fetch" hidden>

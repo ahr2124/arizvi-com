@@ -8,8 +8,10 @@ import PageNav from '../components/PageNav.astro';
 // rail: a school page whose sections run to the right edge (/uis) keeps its in-page nav as the rail of dashes.
 // pageNav: the in-page nav on a page that is not a school page (the home page: Ali, 11 Nov 2026, "landing page needs
 // right nav too").
-interface Props { title: string; description?: string; noindex?: boolean; accent?: [string, string]; up?: [string, string]; rail?: boolean; pageNav?: boolean; image?: string; invert?: boolean; preload?: string }
-const { title, noindex = false, accent, up, rail = false, pageNav = false, image, invert = false, preload, description = 'Ali Rizvi - educator. PhD, University of Waterloo. AI and interactive systems for the other 80%.' } = Astro.props;
+// bare: no links into the rest of the site (no menu, no footer, the mark and name unlinked). The 404 page uses it while the
+// site is off, since every one of those links would only land on the 404 page again.
+interface Props { bare?: boolean; title: string; description?: string; noindex?: boolean; accent?: [string, string]; up?: [string, string]; rail?: boolean; pageNav?: boolean; image?: string; invert?: boolean; preload?: string }
+const { bare = false, title, noindex = false, accent, up, rail = false, pageNav = false, image, invert = false, preload, description = 'Ali Rizvi - educator. PhD, University of Waterloo. AI and interactive systems for the other 80%.' } = Astro.props;
 const path = Astro.url.pathname;
 const pageTitle = title === 'Ali Rizvi' ? title : `${title} - Ali Rizvi`;
 const notFound = path.replace(/\/$/, '') === '/404';
@@ -76,17 +78,17 @@ const tone = invert ? undefined : path === '/' ? 'home' : tones.find(([p]) => (p
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16" />
+    {!bare && <link rel="icon" href="/favicon.ico" sizes="16x16" />}
     {!notFound && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ali Rizvi" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {!notFound && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={shareImage} />
-    {!image && <meta property="og:image:width" content="1200" />}
-    {!image && <meta property="og:image:height" content="630" />}
-    {!image && <meta property="og:image:alt" content="Ali Rizvi. AI and interactive systems for the other 80%." />}
+    {!bare && <meta property="og:image" content={shareImage} />}
+    {!bare && !image && <meta property="og:image:width" content="1200" />}
+    {!bare && !image && <meta property="og:image:height" content="630" />}
+    {!bare && !image && <meta property="og:image:alt" content="Ali Rizvi. AI and interactive systems for the other 80%." />}
     <meta name="twitter:card" content="summary_large_image" />
     {preload && <link rel="preload" href={preload} as="image" fetchpriority="high" />}
     <link rel="preload" href="/fonts/CooperHewitt-Book.woff2" as="font" type="font/woff2" crossorigin />
@@ -99,17 +101,17 @@ const tone = invert ? undefined : path === '/' ? 'home' : tones.find(([p]) => (p
     <div class="container">
       <header class="site-header">
         <div class="brand">
-          <a class="mark-link" href="/attitude/" aria-label="About the mark"><img class="mark" src={invert ? '/media/mark-inverse.svg' : '/media/mark.svg'} alt="" width="28" height="28" /></a>
-          <a class="wordmark" href="/">Ali Rizvi</a>
+          {bare ? <><span class="mark-link"><img class="mark" src={invert ? '/media/mark-inverse.svg' : '/media/mark.svg'} alt="" width="28" height="28" /></span><span class="wordmark">Ali Rizvi</span></> : <><a class="mark-link" href="/attitude/" aria-label="About the mark"><img class="mark" src={invert ? '/media/mark-inverse.svg' : '/media/mark.svg'} alt="" width="28" height="28" /></a>
+          <a class="wordmark" href="/">Ali Rizvi</a></>}
         </div>
-        <nav class="label" aria-label="Primary">
+        {!bare && <nav class="label" aria-label="Primary">
           {nav.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
-        </nav>
+        </nav>}
       </header>
       <main id="main"><slot /></main>
     </div>
     {(accent || pageNav) && <PageNav up={up} rail={rail} />}
-    <footer class="site-footer">
+    {!bare && <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
@@ -136,6 +138,6 @@ const tone = invert ? undefined : path === '/' ? 'home' : tones.find(([p]) => (p
           <p>Updated {updated}</p>
         </div>
       </div>
-    </footer>
+    </footer>}
   </body>
 </html>

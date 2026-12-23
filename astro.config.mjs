@@ -6,9 +6,14 @@ import { fileURLToPath } from 'node:url';
 // The site is off (Ali, 21 Dec 2026: "Turn off my arizvi.com -> just leave girmitiya").
 // Everything still builds, then siteOff takes every file out of the build except the Girmitiya
 // archive and what it loads, so only /girmitiya/ and /girmitiya/twin/ are served and every other
-// address, the home page included, gets GitHub's plain 404. Nothing was deleted from the repository.
-// To turn the site back on, take siteOff out of `integrations` below, and only at his word.
-const KEEP = ['CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya'];
+// address, the home page included, gets the site's own 404 page (src/pages/404.astro). Nothing was deleted from the repository.
+// To turn the site back on, take siteOff out of `integrations` below and set siteOff to false in
+// src/pages/404.astro, and only at his word.
+// The 404 page is back on (Ali, 22 Dec 2026: "turn on the 404 page"), with the files it loads.
+const KEEP = [
+  'CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya',
+  '404.html', '_astro', 'fonts', 'media/ruffle.jpg', 'media/mark-inverse.svg',
+];
 
 const siteOff = {
   name: 'site-off',
