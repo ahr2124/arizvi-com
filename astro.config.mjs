@@ -9,9 +9,10 @@ import { fileURLToPath } from 'node:url';
 // address, the home page included, gets the site's own 404 page (src/pages/404.astro). Nothing was deleted from the repository.
 // To turn the site back on, take siteOff out of `integrations` below and set siteOff to false in
 // src/pages/404.astro, and only at his word.
+// /house/ is served too (Ali, 27 Dec 2026: "can you put it at arizvi.com/house").
 // The 404 page is back on (Ali, 22 Dec 2026: "turn on the 404 page"), with the files it loads.
 const KEEP = [
-  'CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya',
+  'CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya', 'house',
   '404.html', '_astro', 'fonts', 'media/ruffle.jpg', 'media/mark-inverse.svg',
 ];
 
