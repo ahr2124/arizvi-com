@@ -16,9 +16,9 @@ const plan=(svg,mini)=>{const g=el(svg,'g',{});
    for(let i=0;i+1<p.length;i+=2)d+=`M${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)}L${p[i+1][0].toFixed(1)} ${p[i+1][1].toFixed(1)}`}
   el(g,'path',{d,class:'contour'});
   el(g,'polyline',{points:H.PATH.map(p=>p[0]*S+','+-p[1]*S).join(' '),class:'path'})}
- const E=H.E,fl=E.filter(e=>e.k=='floor'),cls={red:'f-red',flag:'f-flag',sand:'f-sand'};
+ const E=H.E,fl=E.filter(e=>e.k=='floor'),cls={red:'f-red',redo:'f-red',flag:'f-flag',sand:'f-sand'};
  fl.forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,cls[e.mt||e.m]||'f-flag'));
- if(!mini){fl.filter(e=>(e.mt||e.m)=='red').forEach(e=>{for(let x=Math.ceil(e.x0/4)*4;x<e.x1;x+=4)if(x>e.x0)L(g,x,e.y0,x,e.y1,'score');for(let y=Math.ceil(e.y0/4)*4;y<e.y1;y+=4)if(y>e.y0)L(g,e.x0,y,e.x1,y,'score')});
+ if(!mini){fl.filter(e=>/^red/.test(e.mt||e.m)).forEach(e=>{for(let x=Math.ceil(e.x0/4)*4;x<e.x1;x+=4)if(x>e.x0)L(g,x,e.y0,x,e.y1,'score');for(let y=Math.ceil(e.y0/4)*4;y<e.y1;y+=4)if(y>e.y0)L(g,e.x0,y,e.x1,y,'score')});
   E.filter(e=>e.k=='step').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'step'))}
  H.Q.filter(q=>q.k=='water').forEach(q=>R(g,q.x0,q.x1,q.y0,q.y1,'water'));
  if(!mini){E.filter(e=>e.k=='eave').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'over'));
@@ -44,7 +44,7 @@ if(full){const g=plan(full,0);
  const sb=el(g,'g',{transform:`translate(${17*S},${21.5*S})`});[0,8,16,24].forEach((v,i)=>{if(i<3)el(sb,'rect',{x:v*S,y:0,width:8*S,height:5,class:i%2?'sb0':'sb1'});T(sb,v,-1.5,v+(v==24?' ft':''),'dimt')});
  H.ROOMS.forEach(r=>{const a=el(g,'g',{class:'rm',tabindex:0,role:'button','aria-label':'Show the '+r.n.toLowerCase()+' in 3D'});T(a,r.x,r.y,r.n.toUpperCase(),'rn',r.v?{transform:`rotate(-90 ${r.x*S} ${-r.y*S})`}:{});if(r.h&&!r.v&&r.a>=80)T(a,r.x,r.y-1.9,r.a+' sq ft','ra');
   const go=()=>window.HOUSE_GO&&window.HOUSE_GO(GO[r.n]);a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
- T(g,-6,24,'POOL','rn2');}
+ T(g,-7.5,24,'POOL','rn2');}
 const mm=$('map');if(mm){plan(mm,1);const me=el(mm,'g',{id:'me'});el(me,'path',{d:'M0 -30L16 14L0 6L-16 14Z',class:'me'})}
 
 // ---------- section A-A, looking east
@@ -54,9 +54,9 @@ if(sec){const X=-6,g=el(sec,'g',{}),P=(y,z)=>(y*S).toFixed(1)+','+(-z*S).toFixed
  el(g,'polygon',{points:pts.map(p=>P(p[0],p[1])).join(' '),class:'earth'});
  // beyond the cut: the gallery side of the court, the chimney, the tree
  [[16,28,H.C1,H.T1+.25],[28,40,H.C2,H.T2+.3]].forEach(([a,b,c,d])=>B(a,b,c,d,'beyond'));[16,20,24,28].forEach(y=>B(y-.2,y+.2,0,H.C1,'beyond'));[32,36,40].forEach(y=>B(y-.2,y+.2,H.UP,H.C2,'beyond'));B(28-.2,28.2,H.C1,H.C2,'beyond');
- B(4,10,H.T1,15.35,'beyond');B(4,10,.6,H.C1,'beyond2');
+ B(4,10,H.T1,H.CH+.35,'beyond');B(4,10,.6,H.C1,'beyond2');
  el(g,'line',{x1:24*S,y1:-H.CT*S,x2:24*S,y2:-9*S,class:'beyondl'});el(g,'circle',{cx:24*S,cy:-12.5*S,r:5*S,class:'canopy'});
- const cut={stone:'c-stone',sand:'c-stone',flag:'c-stone',red:'c-red',oak:'c-oak',oakw:'c-oak',copper:'c-roof',dark:'c-void',soil:'c-void',cane:'c-furn',linen:'c-furn',wool:'c-furn',white:'c-furn',logs:'c-furn'};
+ const cut={stone:'c-stone',sand:'c-stone',flag:'c-stone',red:'c-red',redo:'c-red',oak:'c-oak',oakw:'c-oak',copper:'c-roof',dark:'c-void',soil:'c-void',cane:'c-furn',linen:'c-furn',wool:'c-furn',white:'c-furn',logs:'c-furn'};
  H.E.filter(e=>e.x0<X&&e.x1>X&&e.k!='kerb').sort((a,b)=>(a.g=='int')-(b.g=='int')).forEach(e=>{const f=e.k=='furn'||e.g=='int'||e.g=='ext'&&(e.m=='cane'||e.m=='oak')?'c-furn':cut[e.m]||'c-stone';
   if(e.k=='roof'){B(e.y0,e.y1,e.z0,e.z1,'c-roof');B(e.y0,e.y1,e.z1-.75,e.z1,'c-soil');for(let y=e.y0+.4;y<e.y1;y+=.8)el(g,'line',{x1:y*S,y1:-e.z1*S,x2:(y+.25*Math.sin(y*7))*S,y2:-(e.z1+1.1+.6*Math.sin(y*3.1))*S,class:'grass'});return}
   B(e.y0,e.y1,(e.k=='step'||e.k=='floor')&&e.z1-e.z0>.8?e.z1-.6:e.z0,e.z1,e.k=='eave'?'c-eave':f)});
@@ -66,7 +66,7 @@ if(sec){const X=-6,g=el(sec,'g',{}),P=(y,z)=>(y*S).toFixed(1)+','+(-z*S).toFixed
  const w=Math.tan(25.56*Math.PI/180),s=Math.tan(72.44*Math.PI/180),ray=(y1,z1,len,k,c)=>el(g,'line',{x1:(y1-len)*S,y1:-(z1+len*k)*S,x2:y1*S,y2:-z1*S,class:c});
  ray(-4+9/w,0,30,w,'sunw');ray(34,11.3-w*18,31,w,'sunw');ray(52,H.C2-14*w,36,w,'sunw');ray(-4+9/s,0,6.2,s,'suns');ray(38+9/s,H.UP,3.6,s,'suns');
  const lab=(y,z,t,c)=>el(g,'text',{x:y*S,y:-z*S,class:c||'rn'},t);
- lab(7,4.4,'LIVING');lab(24,2.6,'COURT');lab(38,H.UP+4.4,'TERRACE');lab(46,H.UP+4.4,'BEDROOM');lab(-8,3.2,'SOUTH TERRACE');lab(8,13.4,'MEADOW ROOF');lab(47,H.T2+2.4,'MEADOW ROOF');
+ lab(7,4.4,'LIVING');lab(24,2.6,'COURT');lab(38,H.UP+4.4,'TERRACE');lab(46,H.UP+4.4,'BEDROOM');lab(-8,3.2,'SOUTH TERRACE');[[-.6,13],[47,H.T2+2.1]].forEach(([y,z])=>{lab(y,z+1.15,'MEADOW','rn2');lab(y,z,'ROOF','rn2')});lab(7,H.CH+1.25,'CHIMNEY','rn2');
  lab(-27,24.4,'21 December, noon: sun at 26°','sunt');lab(-11,20,'21 June, noon: 72°','sunt');
  [[0,0,'0'],[60,H.UP,'+5 ft 4 in'],[60,H.T2,'+16 ft 4 in']].forEach(([y,z,t])=>{el(g,'line',{x1:(y?56:-20)*S,y1:-z*S,x2:(y?60:-16)*S,y2:-z*S,class:'dim'});lab(y?60.6:-20.6,z-.35,t,y?'lv':'lv e')});
  lab(-20.6,H.T1-.35,'+11 ft','lv e');el(g,'line',{x1:-20*S,y1:-H.T1*S,x2:-16*S,y2:-H.T1*S,class:'dim'})}

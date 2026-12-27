@@ -19,7 +19,7 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
 - Entry slot wall x -14..-12, y -2..16, to z 9 (the entry is the 4 ft gap x -18..-14).
 - Court wall of the south range, y 14..16: stone at x -12..-8 and x 0..4; the rest is glass at y 16.
 - Kitchen front y -2..0, x 12..18, to z 9, with a window x 12.75..17.25, z 3.5..6.5.
-- Hearth: mass x 0.5..3.5, y 4..10, floor to 15.0 (chimney through the roof), cap 15..15.35.
+- Hearth: mass x 0.5..3.5, y 4..10, floor to 18.5 (chimney through the roof), cap 18.5..18.85.
   Firebox in its west face, y 5.5..8.5, z 0.6..3.2. Raised hearth slab x -0.7..0.5, y 4.6..9.4, to 0.6.
 - Lower wing walls y -2..0, stepping away from the house on both sides: x 20..28 top 11.25,
   28..36 top 8, 36..44 top 4.75, 44..52 top 1.5 (mirrored on the west).
@@ -28,11 +28,11 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   and two steps at its west end (x -22.4..-20, y -9..-2).
 
 ## Floors and court
-- Red concrete, scored at 4 ft: south range x -12..18, y 0..16; verandah x -12..12, y 16..20;
+- Red concrete, scored at 4 ft, polished indoors and broomed for grip outdoors (verandah, loggia, upper terrace): south range x -12..18, y 0..16; verandah x -12..12, y 16..20;
   loggia x -18..-12, y 16..29; gallery x 12..18, y 16..29; upper range x -18..18, y 40..52 at UP;
   upper terrace x -12..12, y 36..40 at UP; loggia and gallery landings y 36..40 at UP.
 - Court: sunken floor x -11..12, y 21..28 at -1.333, one step (top -0.667) along its south and west edges.
-  Pool x -10..-2, y 21..27. Tree at (8.5, 24).
+  Pool x -10..-5, y 21..27, clear of the front door's line. Tree at (8.5, 24).
 - Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
   2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (10 risers, y 27..36).
 - Loggia and gallery stairs: 8 risers at y 29..36, 1 ft treads.
@@ -64,9 +64,13 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   the lower roof (y 0.15), its court edge (y 15.85, x -12..12) and both link edges (x -12.15 and 12.15, y 15.85..26.2),
   with a return across each link roof at y 26.2, short of the clerestory eave; round the upper roof's court edges
   (y 40.15, x -12.15..12.15; x -12.15 and 12.15, y 28.15..40.15; y 28.15 out to x -20 and 20); and on every
-  wing wall step that has a drop below it.
+  wing wall step that has a drop below it. A short return at each of the four corners joins the roof guard to the
+  wing wall guard (x -20 and 20, y -1..0.15 lower and y 27..28.15 upper).
+- Guards 36 in high along the upper terrace edge (y 36.12), x -11.7..0 and x 4.25..11.75, either side of the court stair.
 - Bronze handrails on the gallery, loggia and court stairs.
-- The court pool is 6 in deep. The chimney has a raised cap with a spark screen and a 3 ft stone margin on the roof.
+- The court pool is 6 in deep. The chimney rises to 18.5 (7 ft 6 in above the lower meadow roof) with a raised cap
+  and spark screen and a 3 ft stone margin on the roof. Deck boards, membrane and insulation stand 2 in clear of
+  its stone, behind a sheet-metal fireblock and flashing.
 
 ## Roofs
 - Thick slabs (oak boards under, insulation, soil and meadow over; copper fascia on the exposed edges):

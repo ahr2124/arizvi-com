@@ -2,7 +2,7 @@
 // node bake.js  ->  src/ao.js
 const fs=require('fs'),H=require('./src/model.js'),buildGeo=require('./src/geo.js');
 const bat=buildGeo(H),NOAO={glass:1,water:1,meadow:1,rug:1,rug2:1,lamp:1};
-const ALB={bronze:.15,plaster:.7,red:.26,stone:.42,sand:.5,flag:.36,oak:.36,oakw:.36,boards:.42,copper:.2,linen:.6,white:.7,books:.25,soil:.15,cane:.5,logs:.3,wool:.12,soap:.12,steel:.4,dark:.03};
+const ALB={bronze:.15,plaster:.7,red:.26,redo:.26,stone:.42,sand:.5,flag:.36,oak:.36,oakw:.36,boards:.42,copper:.2,linen:.6,white:.7,books:.25,soil:.15,cane:.5,logs:.3,wool:.12,soap:.12,steel:.4,dark:.03};
 const occ=[];H.E.forEach(e=>{if(Math.min(e.x1-e.x0,e.y1-e.y0,e.z1-e.z0)<.1||e.m=='dark')return;occ.push(e.x0,e.y0,e.z0,e.x1,e.y1,e.z1,e.g=='roof'?1:0)});
 const NB=occ.length/7,O=new Float64Array(occ);let ha=0,hs=0;
 function trace(ox,oy,oz,dx,dy,dz,noRoof){const ix=1/dx,iy=1/dy,iz=1/dz;let best=1e9,ba=0;

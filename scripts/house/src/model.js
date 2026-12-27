@@ -1,7 +1,7 @@
 // Aangan House. One geometry model drives the 3D view, the drawings and the figures.
 // Feet. x east, y north, z up. Plan module 4 ft. Origin: south glass line, centre, lower floor.
 const HOUSE=(()=>{
-const UP=16/3,CT=-4/3,C1=9,C2=UP+9,T1=11,T2=UP+11,H1=8,H2=UP+8,GH=7.67,GH2=UP+GH;
+const UP=16/3,CT=-4/3,C1=9,C2=UP+9,T1=11,T2=UP+11,H1=8,H2=UP+8,GH=7.67,GH2=UP+GH,CH=T1+7.5;
 const E=[],G=[],P=[],C=[],Q=[],LEAF=[],LAMPS=[],RAIL=[];
 const b=(x0,x1,y0,y1,z0,z1,m,g,o)=>{const e=Object.assign({x0,x1,y0,y1,z0,z1,m,g:g||'shell'},o);E.push(e);return e};
 const S='stone',O='oak';
@@ -22,30 +22,30 @@ wall(12,12.5,28,36,-3.4,UP,0,'base');
 // hearth and chimney
 b(.5,3.5,4,10,0,.6,S,'int',{k:'wall'});b(-.7,.5,4.6,9.4,0,.6,S,'int',{k:'hearth'});
 b(.5,1.7,4,5.5,.6,3.2,S,'int');b(.5,1.7,8.5,10,.6,3.2,S,'int');b(1.7,3.5,4,10,.6,3.2,S,'int');
-b(.5,3.5,4,10,3.2,15,S,'shell');b(.3,3.7,3.8,10.2,15,15.35,S,'shell');
-b(.52,1.7,5.5,8.5,.6,.62,'dark','int',{nc:1});b(1.66,1.7,5.5,8.5,.6,3.2,'dark','int',{nc:1});b(1,3,5.5,8.5,15.35,15.37,'dark','shell',{nc:1});
+b(.5,3.5,4,10,3.2,CH,S,'shell');b(.3,3.7,3.8,10.2,CH,CH+.35,S,'shell');
+b(.52,1.7,5.5,8.5,.6,.62,'dark','int',{nc:1});b(1.66,1.7,5.5,8.5,.6,3.2,'dark','int',{nc:1});b(1,3,5.5,8.5,CH+.35,CH+.37,'dark','shell',{nc:1});
 [[.75,6.1],[1.0,7.0],[.8,7.8]].forEach(([x,y])=>b(x,x+.75,y-.2,y+.2,.62,.98,'dark','int',{nc:1}));
 Q.push({k:'fire',x:1.15,y:7,z:.95});
 b(.6,3.4,3.15,4,0,2.3,'logs','int',{k:'furn'});
 
 // ---- floors, terraces, court
-b(-12,18,0,16,-.7,0,'red','shell',{k:'floor'});b(-12,12,16,20,-.7,0,'red','shell',{k:'floor'});
-b(-18,-12,16,29,-.7,0,'red','shell',{k:'floor'});b(12,18,16,29,-.7,0,'red','shell',{k:'floor'});
+b(-12,18,0,16,-.7,0,'red','shell',{k:'floor'});b(-12,12,16,20,-.7,0,'redo','shell',{k:'floor'});
+b(-18,-12,16,29,-.7,0,'redo','shell',{k:'floor'});b(12,18,16,29,-.7,0,'red','shell',{k:'floor'});
 b(-18,18,40,52,UP-.7,UP,'red','shell',{k:'floor'});
 b(-18,-14,-2,16,-1.5,0,'flag','shell',{k:'floor'});
 b(-20,20,-14,-2,-1.5,0,'flag','ext',{k:'floor'});b(-12,12,-2,0,-1.5,0,'flag','ext',{k:'floor'});
 b(-20,21,-15,-14,-6,1.33,S,'ext',{k:'low'});b(20,21,-14,-2,-6,1.33,S,'ext',{k:'low'});b(-21,-20,-15,-9,-6,1.33,S,'ext',{k:'low'});
 b(-21.2,-20,-9,-2,-4,-.42,'flag','ext',{k:'step'});b(-22.4,-21.2,-9,-2,-4,-.84,'flag','ext',{k:'step'});
 b(-12,12,20,21,-3.4,CT/2,'sand','court',{k:'step'});b(-12,-11,21,28,-3.4,CT/2,'sand','court',{k:'step'});
-b(-11,-10,21,28,-3.4,CT,'flag','court',{k:'floor'});b(-10,-2,27,28,-3.4,CT,'flag','court',{k:'floor'});b(-2,12,21,28,-3.4,CT,'flag','court',{k:'floor'});
-b(-10,-2,21,27,-3.4,CT-.5,'dark','court');Q.push({k:'water',x0:-10,x1:-2,y0:21,y1:27,z:CT-.07});
+b(-11,-10,21,28,-3.4,CT,'flag','court',{k:'floor'});b(-10,-5,27,28,-3.4,CT,'flag','court',{k:'floor'});b(-5,12,21,28,-3.4,CT,'flag','court',{k:'floor'});
+b(-10,-5,21,27,-3.4,CT-.5,'dark','court');Q.push({k:'water',x0:-10,x1:-5,y0:21,y1:27,z:CT-.07});
 b(7,10,22.5,25.5,CT,CT+.03,'soil','court',{nc:1});Q.push({k:'tree',x:8.5,y:24,z:CT,h:17});
 wall(12,12.5,16,28,-3.4,-.7,'court','base');
 for(let i=0;i<4;i++)b(-12,12,28+2*i,30+2*i,-3.4,CT+4/3*(i+1),'sand','court',{k:'step'});
-b(-12,12,36,40,-3.4,UP,'sand','court',{k:'floor',mt:'red'});
+b(-12,12,36,40,-3.4,UP,'sand','court',{k:'floor',mt:'redo'});
 for(let i=0;i<5;i++)b(0,4,27+2*i,28+2*i,-3.4,CT+4/3*i+2/3,'sand','court',{k:'step'});
 for(let k=1;k<8;k++){b(-18,-12,28+k,29+k,-2,2/3*k,'sand','court',{k:'step'});b(12.5,18,28+k,29+k,-2,2/3*k,'sand','shell',{k:'step'})}
-b(-18,-12,36,40,-2,UP,'sand','court',{k:'floor',mt:'red'});b(12,18,36,40,-2,UP,'sand','shell',{k:'floor',mt:'red'});
+b(-18,-12,36,40,-2,UP,'sand','court',{k:'floor',mt:'redo'});b(12,18,36,40,-2,UP,'sand','shell',{k:'floor',mt:'red'});
 
 // ---- oak posts, plates
 const post=(x,y,z0,z1,w=.5,g='shell')=>b(x-w/2,x+w/2,y-w/2,y+w/2,z0,z1,O,g,{k:'post'});
@@ -84,9 +84,12 @@ const kerb=(x0,x1,y0,y1,t)=>b(x0,x1,y0,y1,t-.2,t+.3,'copper','roof',{k:'kerb'});
 kerb(-20,20,0,.3,T1);kerb(-12,12,15.7,16,T1);kerb(-12.3,-12,16,28,T1);kerb(12,12.3,16,28,T1);
 kerb(-12,12,40,40.3,T2);kerb(-12.3,-12,28,40,T2);kerb(12,12.3,28,40,T2);kerb(-20,-12,28,28.3,T2);kerb(12,20,28,28.3,T2);
 // bronze guards, 42 in, along every roof edge and wall top with a drop below it
-const rl=(a,c,g)=>RAIL.push({a,b:c,g:g||'roof'});
+const rl=(a,c,g,h)=>RAIL.push({a,b:c,g:g||'roof',h});
 rl([-20,.15,T1+.3],[20,.15,T1+.3]);rl([-12,15.85,T1+.3],[12,15.85,T1+.3]);rl([-12.15,15.85,T1+.3],[-12.15,26.2,T1+.3]);rl([12.15,15.85,T1+.3],[12.15,26.2,T1+.3]);rl([-20,26.2,T1+.3],[-12.15,26.2,T1+.3]);rl([12.15,26.2,T1+.3],[20,26.2,T1+.3]);
 rl([-12.15,40.15,T2+.3],[12.15,40.15,T2+.3]);rl([-12.15,28.15,T2+.3],[-12.15,40.15,T2+.3]);rl([12.15,28.15,T2+.3],[12.15,40.15,T2+.3]);rl([-20,28.15,T2+.3],[-12.15,28.15,T2+.3]);rl([12.15,28.15,T2+.3],[20,28.15,T2+.3]);
+// returns close the corners between the roof guards and the wing wall guards; 36 in guards at the upper terrace, either side of the stair
+for(const s of[-1,1]){rl([s*20,-1,T1+.3],[s*20,.15,T1+.3]);rl([s*20,27,T2+.3],[s*20,28.15,T2+.3])}
+rl([-11.7,36.12,UP],[-.08,36.12,UP],'court',3);rl([4.25,36.12,UP],[11.75,36.12,UP],'court',3);
 for(const s of[-1,1]){[11.25,8,4.75].forEach((t,i)=>rl([s*(20+8*i),-1,t],[s*(28+8*i),-1,t],'ext'));[16.63,13.4,10.2,7].forEach((t,i)=>rl([s*(20+8*i),27,t],[s*(28+8*i),27,t],'ext'))}
 // handrails on the gallery and loggia stairs
 for(const x of[17.86,-17.94])P.push({ax:'x',lo:x,hi:x+.08,poly:[[28.6,2.75],[36.4,UP+2.9],[36.4,UP+3.02],[28.6,2.87]],m:'bronze',g:'shell',nc:1});
@@ -191,10 +194,10 @@ const STOPS=[
  {n:'Upper gallery',c:'Half a storey up, the stair arrives under a south clerestory. The court and both meadow roofs are in view.',p:[13.3,37.8,u],t:[-2.5,25,1.6],v:[[15,21,e],[15,28.4,e],[15,30.5,e+1.67],[15,33.5,e+3.67],[14.6,36,u]],ev:1.3},
  {n:'Sun gallery',c:'The upper range is one room deep. Winter sun crosses the court, comes through 24 ft of glass and lands on the red floor and the oak wall behind it.',p:[10.4,41.5,u],t:[-6,40.6,UP+4.2],v:[[15.2,40.6,u],[13,42,u]],ev:1.4},
  {n:'Bedroom',c:'The bedroom takes the west end, with its own door to the upper loggia.',p:[-6.6,42,u],t:[-13.4,49.5,UP+2.2],v:[[3,42,u],[-2.6,42,u]],ev:1.6},
- {n:'Terrace',c:'The upper terrace faces south over the court under an oak frame strung with wires for a vine: bare to the winter sun, in leaf through the summer.',p:[-6.6,37.9,u],t:[3.5,21,-2],v:[[-10.5,42,u],[-15.4,41.6,u],[-15.4,38.4,u],[-11,38,u]],ev:1.05},
+ {n:'Terrace',c:'The upper terrace faces south over the court under an oak frame strung with wires for a vine: bare to the winter sun, in leaf through the summer.',p:[-6.6,36.75,u],t:[3.5,21,-2],v:[[-10.5,42,u],[-15.4,41.6,u],[-15.4,38.4,u],[-11,38,u]],ev:1.05},
  {n:'Roof meadow',c:'The roofs are meadow. From the hill behind, the house is two planted terraces around an open court.',p:[5,46.5,T2+5.4],t:[-2,-40,-6],cut:1,ev:1},
  {n:'From above',c:'Two U-shaped roofs, one half a storey above the other, close a 24 ft square court.',p:[-66,-70,74],t:[0,26,4],cut:1,ev:1}];
 
-return{UP,CT,C1,C2,T1,T2,H1,H2,GH,GH2,E,G,P,C,Q,LEAF,LAMPS,RAIL,ROOMS,STOPS,T,nat,VOID,PATH,LO,HI,sm};
+return{UP,CT,C1,C2,T1,T2,H1,H2,GH,GH2,CH,E,G,P,C,Q,LEAF,LAMPS,RAIL,ROOMS,STOPS,T,nat,VOID,PATH,LO,HI,sm};
 })();
 if(typeof module!='undefined')module.exports=HOUSE;

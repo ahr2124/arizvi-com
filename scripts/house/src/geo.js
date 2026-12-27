@@ -33,10 +33,10 @@ const glaze=g=>{const Pt=(s,off,z)=>g.ax=='y'?[s,g.at+off,z]:[g.at+off,s,z];
  const n=g.door||1,w=(g.b-g.a)/n;for(let i=1;i<n;i++)fr(g.a+w*i-t*.8,g.a+w*i+t*.8,g.z0,g.z1);
  if(g.door)fr(g.a,g.b,g.z0+3.1,g.z0+3.24,.06);pane()};
 H.G.forEach(glaze);H.LEAF.forEach(l=>glaze(Object.assign({door:1},l)));
-(H.RAIL||[]).forEach(r=>{const dx=r.b[0]-r.a[0],dy=r.b[1]-r.a[1],l=Math.hypot(dx,dy),n=Math.max(1,Math.round(l/4)),z=r.a[2],ax=Math.abs(dx)>Math.abs(dy),t=.045;
- for(let i=0;i<=n;i++){const x=r.a[0]+dx*i/n,y=r.a[1]+dy*i/n;box({x0:x-t,x1:x+t,y0:y-t,y1:y+t,z0:z,z1:z+3.5,m:'bronze',g:r.g,nc:1})}
+(H.RAIL||[]).forEach(r=>{const dx=r.b[0]-r.a[0],dy=r.b[1]-r.a[1],l=Math.hypot(dx,dy),n=Math.max(1,Math.round(l/4)),z=r.a[2],ax=Math.abs(dx)>Math.abs(dy),t=.045,hh=r.h||3.5;
+ for(let i=0;i<=n;i++){const x=r.a[0]+dx*i/n,y=r.a[1]+dy*i/n;box({x0:x-t,x1:x+t,y0:y-t,y1:y+t,z0:z,z1:z+hh,m:'bronze',g:r.g,nc:1})}
  const x0=Math.min(r.a[0],r.b[0]),x1=Math.max(r.a[0],r.b[0]),y0=Math.min(r.a[1],r.b[1]),y1=Math.max(r.a[1],r.b[1]);
- [[3.42,3.52,.05],[2.3,2.34,.02],[1.2,1.24,.02]].forEach(([a,b,w])=>box(ax?{x0,x1,y0:y0-w,y1:y1+w,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}:{x0:x0-w,x1:x1+w,y0,y1,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}))});
+ [[hh-.08,hh+.02,.05],[hh*.657,hh*.657+.04,.02],[hh*.343,hh*.343+.04,.02]].forEach(([a,b,w])=>box(ax?{x0,x1,y0:y0-w,y1:y1+w,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}:{x0:x0-w,x1:x1+w,y0,y1,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}))});
 H.Q.forEach(q=>{const z=q.z,r=(m,g)=>quad([q.x0,q.y0,z],[q.x1,q.y0,z],[q.x1,q.y1,z],[q.x0,q.y1,z],m,g,{nc:1});
  if(q.k=='water')r('water','court');if(q.k=='meadow')r('meadow','roof');if(q.k=='rug')r(q.v?'rug2':'rug','int')});
 return bat}
