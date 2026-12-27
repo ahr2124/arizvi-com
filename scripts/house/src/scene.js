@@ -38,7 +38,7 @@ $('zin').onclick=()=>{orb.dist=Math.max(50,orb.dist*.82);dirty=true};$('zout').o
 // ---------- sun, sky, seasons
 const sunAt=()=>{const h=+$('hour').value,dec=[-23.44,0,23.44][season]*D,la=41*D,HA=(h-12)*15*D,sa=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(HA);
  return{h,al:Math.asin(sa),sa,e:-Math.cos(dec)*Math.sin(HA),n:Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(HA)}};
-let envT=0;const cA=new THREE.Color(),cB=new THREE.Color();
+let envT=0,cA,cB;
 const SEA={meadow:[0x937e5c,0x7c7d49,0x4c6535],tuft:[0xdcbc8e,0xa39d5c,0x6b8a44],field:[0xb3a182,0xa9b074,0x8fb466],ridge:[0x4f4a52,0x44583f,0x30523a],floor:[0x77664f,0x6f6d42,0x55703c],leaf:[0x777060,0x8f8c3e,0x436b2e],cleaf:[0,0xc0652a,0x5b8c3e],flower:[0,0xd7b23a,0xb99ad6],gnd:[0x8a7b5e,0x76804c,0x56753a]};
 const lightUp=()=>{const{h,al,sa,e,n}=sunAt(),m=Math.round((h%1)*60),deg=al/D,hh=Math.floor(h);
  $('hl').textContent=(h==12?'Noon':`${hh>12?hh-12:hh}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`)+(deg>0?`, sun at ${Math.round(deg)}°`:', after sunset');
@@ -257,11 +257,11 @@ const step=dt=>{
  else if(play&&!dg){hold+=dt;if(hold>3.6){hold=0;if(cur<ST.length-1)go(cur+1);else setPlay(false)}}};
 let last=0,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)dirty=true}).observe(box);
 const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(seen){step(dt);if(dirty){dirty=false;draw()}}if(!window.__stop)requestAnimationFrame(loop)};
-try{if(!window.THREE)throw new Error('no three');build();cur=0;pos=ST[0].p.slice();[yaw,pit]=aim(ST[0]);label();setSeason(0);mkEnv();requestAnimationFrame(loop);
+try{if(!window.THREE)throw new Error('no three');cA=new THREE.Color();cB=new THREE.Color();build();cur=0;pos=ST[0].p.slice();[yaw,pit]=aim(ST[0]);label();setSeason(0);mkEnv();requestAnimationFrame(loop);
  const settle=()=>{meterN=8;for(let i=0;i<9&&(i<1||meterN>0);i++)draw()};
  window.__t={shot(i){setMode('walk');cur=i;pos=ST[i].p.slice();[yaw,pit]=aim(ST[i]);ox=oy=0;label();settle()},path(i,k){cur=i-1;pos=ST[i-1].p.slice();[yaw,pit]=aim(ST[i-1]);go(i);if(mv){step(mv.T*k)}settle()},
   season(s,h){$('hour').value=h;setSeason(s);mkEnv()},
   model(az,el,dist,lf){setMode('model');orb.az=az;orb.el=el;orb.dist=dist;lift=liftTo=lf||0;setLift();settle()},
   cam(p,t){mode='walk';pos=p;[yaw,pit]=aim({p,t});ox=oy=0;settle()},paths(){return ST.map((s,i)=>{if(!i||s.cut||ST[i-1].cut)return null;const cv=new THREE.CatmullRomCurve3([ST[i-1].p,...(s.v||[]),s.p].map(p=>new THREE.Vector3(...p)),false,'centripetal');return cv.getSpacedPoints(140).map(p=>[p.x,p.y,p.z])})}};
-}catch(e){console.error(e);const w=$('wait');if(w)w.textContent='This browser could not start the 3D view. The drawings below show the house.'}
+}catch(e){console.error(e);const w=$('wait');if(w)w.textContent='This browser could not start the 3D view. The drawings below show the house.';box.classList.add('off')}
 }
