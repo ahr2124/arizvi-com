@@ -44,15 +44,29 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   gallery x 12 at y 20,24 (lower), 28 (0 to 13.33), 32,36,40 (upper); loggia x -12 at y 24, 28 (tall), 32, 36;
   upper ring y 36 at x -4, 4 (5 in, to 13.83); north glass y 40 at x -12,-8,...,12.
 - Plates 6 x 4 in on the posts at 7.67..8.0 (and +UP).
-- Beams 6 x 12 in at 4 ft centres, running north-south: lower, soffit 8.0, at x -16,-8,-4,0,4,8,12,16
-  from y 0 to 20 (to 28 at x -16, 12, 16); upper, soffit 13.33, at x -16,-12,12,16 from y 28 to 52 and
-  x -8..8 from y 40 to 52, each with a 2 ft tapered tip to y 38. Edge beams on the court posts: y 20 (x -12..12),
-  x -12 (y 16..28); cross beams at y 28 over both links at both levels.
+- Beams at 4 ft centres, running north-south. Lower, 8 in wide, top at 9.0: at x -8,-4,0,4,8 from y 0 to 20 and
+  at x 12, 16 from y 0 to 28. Each is 16 in deep between the plates (soffit 7.67, level with the glass heads,
+  y 0.92..15.08), rising in a sloped haunch to 12 in where it sits on the plates at y 0 and y 16. No beam over the
+  4 ft entry slot: the deck spans wall to wall there. Loggia beams 6 x 12 in at x -16 and -12 from y 16 to 28.
+  Upper, 6 x 12 in, soffit 13.33: at x -16,-12,12,16 from y 28 to 52 and x -8..8 from y 40 to 52, each with a
+  2 ft tapered tip to y 38; a 6 x 12 in ledger on the north wall carries their ends.
+  Edge and cross beams, 6 x 12 in: tie beam at y 20 (x -18..18), header at y 16 over the kitchen opening
+  (x 12.33..18), cross beams at y 28 over both links at both levels and at y 40 over both links (upper).
 - Upper terrace (x -12..12, y 36..40) has no solid roof. A light 4 x 6 in rail runs along y 36 at 13.83..14.33 on
   the two posts, tied back at x -4 and 4, with stainless wires at 1 ft from the rail to the eave for a deciduous vine.
-- Eave ends: every lower beam line carries a tapered tip from y 0 to -4 (12 in deep at the wall, 4.5 in at the tip).
+- Eave ends: the lower beams at x -8..16 carry a tapered tip from y 0 to -4 (12 in deep at the wall, 4.5 in at the
+  tip). Oak brackets 6 in wide, built 2 ft into the wall ends at x -19, -13 and 19, carry the eave beyond them.
   Short tapered outriggers carry the 2 ft court eaves of the links (y 24, 28 lower; y 32 upper) and the
   1.5 ft eave over the clerestories (y 26.5..28).
+
+## Edges and stairs
+- Bronze guards 42 in high, 2 in posts at no more than 4 ft, flat top rail, cables between: along the south edge of
+  the lower roof (y 0.15), its court edge (y 15.85, x -12..12) and both link edges (x -12.15 and 12.15, y 15.85..26.2),
+  with a return across each link roof at y 26.2, short of the clerestory eave; round the upper roof's court edges
+  (y 40.15, x -12.15..12.15; x -12.15 and 12.15, y 28.15..40.15; y 28.15 out to x -20 and 20); and on every
+  wing wall step that has a drop below it.
+- Bronze handrails on the gallery, loggia and court stairs.
+- The court pool is 6 in deep. The chimney has a raised cap with a spark screen and a 3 ft stone margin on the roof.
 
 ## Roofs
 - Thick slabs (oak boards under, insulation, soil and meadow over; copper fascia on the exposed edges):
