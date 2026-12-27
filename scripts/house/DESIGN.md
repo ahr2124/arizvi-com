@@ -38,7 +38,9 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   (x -11.5..-10.67, y 20.5).
   A powered safety cover runs in grooves in the inner faces of the long copings; its reel sits in a vault behind the
   west pool wall (x -13.25..-11.67), under a walk-on lid that takes the place of the west coping. Coping and treads
-  are flamed for grip. Stone pads at floor level carry the parts of the court-edge post bases that overhang a coping.
+  are flamed for grip. Stone pads carry the parts of the court-edge post bases that overhang a coping or a seat
+  step (seven on the coping, one under the loggia stair post, three at the terrace edge); the upper gallery base is
+  x 11.75..12.5. No post stands over the cover vault: the loggia edge beam spans y 20..28.
   Tree at (9, 29), planted in the first seat step.
 - Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
   2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (the north coping is its first step; 10 risers, y 27..36).

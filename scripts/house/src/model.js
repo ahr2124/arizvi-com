@@ -16,7 +16,7 @@ pw(-18,18,52,54,UP-2,C2,{y0:'plaster'});
 wall(-14,-12,-2,16,-2,C1);
 wall(-12,-8,14,16,-2,C1);wall(0,4,14,16,-2,C1);
 wall(12,18,-2,0,-2,3.5,0,'sill');wall(12,18,-2,0,6.5,C1,0,'head');wall(12,12.75,-2,0,3.5,6.5);wall(17.25,18,-2,0,3.5,6.5);
-wall(12,12.5,28,36,-3.4,UP,0,'base');
+wall(11.75,12.5,28,36,-3.4,UP,0,'base');
 [11.25,8,4.75,1.5].forEach((t,i)=>{wall(20+8*i,28+8*i,-2,0,-5,t,'ext');wall(-28-8*i,-20-8*i,-2,0,-5,t,'ext')});
 [16.63,13.4,10.2,7].forEach((t,i)=>{wall(20+8*i,28+8*i,26,28,t-13,t,'ext');wall(-28-8*i,-20-8*i,26,28,t-13,t,'ext')});
 // hearth and chimney
@@ -44,8 +44,9 @@ b(-11.67,11.67,20.33,21,PF-.6,CO-.5,'pool','court',{k:'pool'});b(-11.67,11.67,27
 b(-11.67,-11,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});b(11,11.67,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});
 b(-11,11,21,27,PF-.6,PF,'pool','court',{k:'pool'});
 Q.push({k:'water',x0:-11,x1:11,y0:21,y1:27,z:PW,zb:PF});
-// stone pads at floor level under the post bases that stand on the edge of a slab
-[[-12,-11.71,20,20.29],[-4.29,-3.71,20,20.29],[3.71,4.29,20,20.29],[11.75,12,20,20.25],[11.75,12,23.75,24.25],[11.75,12,27.75,28],[-12,-11.71,27.71,28]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
+// stone pads under the post bases that stand on the edge of a slab, each 1 in bigger than the base on its open sides
+[[-4.375,-3.625,20,20.375],[3.625,4.375,20,20.375],[-12,-11.625,20,20.375],[-12,-11.625,27.625,28],[11.667,12,20,20.333],[11.667,12,27.667,28],[11.667,12,23.667,24.333]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
+b(-12.375,-11.625,31.625,32,4/3,8/3,'sand','court');b(-12.375,-11.625,35.625,36,4,UP,'sand','court');[-4,4].forEach(x=>b(x-.29,x+.29,35.71,36,4,UP,'sand','court'));
 // steps into the water in the south-west corner: four treads, five risers of 10.4 in, and a bronze grab hoop on the coping
 [-1.533,-2.4,-3.267,-4.133].forEach((z,i)=>b(-11+i,-10+i,21,24,PF,z,'pool','court',{k:'pstep'}));
 b(-11.56,-11.44,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-10.73,-10.61,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-11.56,-10.61,20.44,20.56,CO+2.71,CO+2.83,'bronze','court',{nc:1});
@@ -65,7 +66,7 @@ for(let x=-12;x<=12;x+=4){post(x,0,0,GH);post(x,40,UP,GH2)}
 plate(-12,12,-.25,.25,GH,H1);plate(-12,12,39.75,40.25,GH2,H2);
 [-8,-4,0,4,8,12].forEach(x=>post(x,16,0,GH));plate(-8,0,15.75,16.25,GH,H1);plate(4,12,15.75,16.25,GH,H1);
 [-12,-4,4].forEach(x=>post(x,20,0,H1,.58));post(12,20,0,GH);post(12,24,0,GH);post(12,28,0,H2);
-post(-12,28,0,H2,.58);post(-12,32,4/3,H2,.58);post(-12,36,UP,H2,.58);post(-4,36,UP,C2-.5,.42);post(4,36,UP,C2-.5,.42);
+post(-12,28,0,H2,.58);post(-12,32,8/3,H2,.58);post(-12,36,UP,H2,.58);post(-4,36,UP,C2-.5,.42);post(4,36,UP,C2-.5,.42);
 [32,36,40].forEach(y=>post(12,y,UP,GH2));
 plate(11.75,12.25,16,28,GH,H1);plate(11.75,12.25,28,40,GH2,H2);
 
