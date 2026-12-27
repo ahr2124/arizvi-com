@@ -34,9 +34,11 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
 - Court: a lap pool lies across the sunk floor. Water x -11..11, y 21..27 (22 x 6 ft), surface at -1.0, 4 ft deep
   (floor -5.0), walls 8 in. A stone coping step 1 ft wide and 6 in thick rings it at -0.667: y 20..21 and y 27..28
   across x -12..12, x -12..-11 and x 11..12 between. Steps into the water in the south-west corner (x -11..-7,
-  y 21..24): four treads at -1.533, -2.4, -3.267, -4.133, with a bronze grab hoop 26 in high on the south coping
-  (x -11.9..-11.1, y 20.5).
-  A powered safety cover runs on tracks under the long copings; its reel sits in a vault under the west coping.
+  y 21..24): four treads at -1.533, -2.4, -3.267, -4.133, with a bronze grab hoop 34 in high on the south coping
+  (x -11.5..-10.67, y 20.5).
+  A powered safety cover runs in grooves in the inner faces of the long copings; its reel sits in a vault behind the
+  west pool wall (x -13.25..-11.67), under a walk-on lid that takes the place of the west coping. Coping and treads
+  are flamed for grip. Stone pads at floor level carry the parts of the court-edge post bases that overhang a coping.
   Tree at (9, 29), planted in the first seat step.
 - Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
   2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (the north coping is its first step; 10 risers, y 27..36).
@@ -46,7 +48,7 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
 ## Oak frame
 - Posts 6 in (ring posts 7 in), floor to 7.67 or to the beam soffit:
   south glass y 0 at x -12,-8,...,12; court wall y 16 at x -8,-4,0,4,8,12; verandah y 20 at x -12,-4,4;
-  gallery x 12 at y 20,24 (lower), 28 (0 to 13.33), 32,36,40 (upper); loggia x -12 at y 24, 28 (tall), 32, 36;
+  gallery x 12 at y 20,24 (lower), 28 (0 to 13.33), 32,36,40 (upper); loggia x -12 at y 28 (tall), 32, 36;
   upper ring y 36 at x -4, 4 (5 in, to 13.83); north glass y 40 at x -12,-8,...,12.
 - Plates 6 x 4 in on the posts at 7.67..8.0 (and +UP).
 - Beams at 4 ft centres, running north-south. Lower, 8 in wide, top at 9.0: at x -8,-4,0,4,8 from y 0 to 20 and

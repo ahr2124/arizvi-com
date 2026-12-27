@@ -44,9 +44,11 @@ b(-11.67,11.67,20.33,21,PF-.6,CO-.5,'pool','court',{k:'pool'});b(-11.67,11.67,27
 b(-11.67,-11,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});b(11,11.67,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});
 b(-11,11,21,27,PF-.6,PF,'pool','court',{k:'pool'});
 Q.push({k:'water',x0:-11,x1:11,y0:21,y1:27,z:PW,zb:PF});
+// stone pads at floor level under the post bases that stand on the edge of a slab
+[[-12,-11.71,20,20.29],[-4.29,-3.71,20,20.29],[3.71,4.29,20,20.29],[11.75,12,20,20.25],[11.75,12,23.75,24.25],[11.75,12,27.75,28],[-12,-11.71,27.71,28]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
 // steps into the water in the south-west corner: four treads, five risers of 10.4 in, and a bronze grab hoop on the coping
 [-1.533,-2.4,-3.267,-4.133].forEach((z,i)=>b(-11+i,-10+i,21,24,PF,z,'pool','court',{k:'pstep'}));
-b(-11.94,-11.86,20.46,20.54,CO,CO+2.17,'bronze','court',{nc:1});b(-11.14,-11.06,20.46,20.54,CO,CO+2.17,'bronze','court',{nc:1});b(-11.94,-11.06,20.46,20.54,CO+2.09,CO+2.17,'bronze','court',{nc:1});
+b(-11.56,-11.44,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-10.73,-10.61,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-11.56,-10.61,20.44,20.56,CO+2.71,CO+2.83,'bronze','court',{nc:1});
 // the court tree stands in the first seat step, at the north-east corner of the pool
 b(7.7,10.3,28.2,29.8,0,.03,'soil','court',{nc:1});Q.push({k:'tree',x:9,y:29,z:0,h:16});
 wall(12,12.5,16,28,-3.4,-.7,'court','base');
@@ -63,7 +65,7 @@ for(let x=-12;x<=12;x+=4){post(x,0,0,GH);post(x,40,UP,GH2)}
 plate(-12,12,-.25,.25,GH,H1);plate(-12,12,39.75,40.25,GH2,H2);
 [-8,-4,0,4,8,12].forEach(x=>post(x,16,0,GH));plate(-8,0,15.75,16.25,GH,H1);plate(4,12,15.75,16.25,GH,H1);
 [-12,-4,4].forEach(x=>post(x,20,0,H1,.58));post(12,20,0,GH);post(12,24,0,GH);post(12,28,0,H2);
-post(-12,24,0,H1,.58);post(-12,28,0,H2,.58);post(-12,32,4/3,H2,.58);post(-12,36,UP,H2,.58);post(-4,36,UP,C2-.5,.42);post(4,36,UP,C2-.5,.42);
+post(-12,28,0,H2,.58);post(-12,32,4/3,H2,.58);post(-12,36,UP,H2,.58);post(-4,36,UP,C2-.5,.42);post(4,36,UP,C2-.5,.42);
 [32,36,40].forEach(y=>post(12,y,UP,GH2));
 plate(11.75,12.25,16,28,GH,H1);plate(11.75,12.25,28,40,GH2,H2);
 
@@ -106,9 +108,9 @@ P.push({ax:'x',lo:4,hi:4.08,poly:[[27.2,CT+3.167],[36.4,UP+2.9],[36.4,UP+3.02],[
 // stone margin round the chimney
 b(-2.5,6.5,1,13,T1+.02,T1+.1,'flag','roof',{nc:1});
 // rain spout and chain to a stone basin on the pool coping, so roof water stays out of the pool
-b(8.8,9.2,20.2,20.75,C1-.02,C1+.2,'copper','roof',{nc:1});C.push({x:9,y:20.6,r:.025,z0:CO+.4,z1:C1,m:'copper',g:'roof'});
-for(let z=CO+.6;z<C1-.2;z+=.42)C.push({x:9,y:20.6,r:.06,z0:z,z1:z+.15,m:'copper',g:'roof',n:6});
-b(8.45,9.55,20.1,20.95,CO,CO+.4,'sand','court');b(8.62,9.38,20.27,20.78,CO+.4,CO+.42,'dark','court',{nc:1});
+b(8.8,9.2,20.2,20.65,C1-.02,C1+.2,'copper','roof',{nc:1});C.push({x:9,y:20.5,r:.025,z0:CO+.58,z1:C1,m:'copper',g:'roof'});
+for(let z=CO+.75;z<C1-.2;z+=.42)C.push({x:9,y:20.5,r:.06,z0:z,z1:z+.15,m:'copper',g:'roof',n:6});
+b(8.5,9.5,20.08,20.92,CO,CO+.58,'sand','court');b(8.66,9.34,20.24,20.76,CO+.58,CO+.6,'dark','court',{nc:1});
 
 // ---- glass in oak frames
 const gl=(ax,at,a,c,z0,z1,g,o)=>G.push(Object.assign({ax,at,a,b:c,z0,z1,g:g||'shell'},o));
