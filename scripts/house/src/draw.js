@@ -50,7 +50,7 @@ const mm=$('map');if(mm){plan(mm,1);const me=el(mm,'g',{id:'me'});el(me,'path',{
 // ---------- section A-A, looking east
 const sec=$('section');
 if(sec){const X=-6,g=el(sec,'g',{}),P=(y,z)=>(y*S).toFixed(1)+','+(-z*S).toFixed(1),B=(y0,y1,z0,z1,c)=>el(g,'rect',{x:y0*S,y:-z1*S,width:(y1-y0)*S,height:(z1-z0)*S,class:c});
- const pts=[[-34,-9]];for(let y=-34;y<=-15;y+=1)pts.push([y,H.T(X,y)]);pts.push([-15,-1.5],[0,-1.5],[0,-.7],[20,-.7],[20,-1.27],[21,-1.27],[21,-3.4],[27,-3.4],[27,H.CT-.6],[28,H.CT-.6],[28,-.6],[30,-.6],[30,.73],[32,.73],[32,2.07],[34,2.07],[34,3.4],[36,3.4],[36,H.UP-.6],[40,H.UP-.6],[40,H.UP-.7],[54,H.UP-.7]);for(let y=54;y<=82;y+=1)pts.push([y,H.T(X,y+.01)]);pts.push([82,-9]);
+ const pts=[[-34,-9]];for(let y=-34;y<=-15;y+=1)pts.push([y,H.T(X,y)]);pts.push([-15,-1.5],[0,-1.5],[0,-.7],[20,-.7],[20,-1.27],[21,-1.27],[21,H.CT-1],[27,H.CT-1],[27,H.CT-.6],[28,H.CT-.6],[28,-.6],[30,-.6],[30,.73],[32,.73],[32,2.07],[34,2.07],[34,3.4],[36,3.4],[36,H.UP-.6],[40,H.UP-.6],[40,H.UP-.7],[54,H.UP-.7]);for(let y=54;y<=82;y+=1)pts.push([y,H.T(X,y+.01)]);pts.push([82,-9]);
  el(g,'polygon',{points:pts.map(p=>P(p[0],p[1])).join(' '),class:'earth'});
  // beyond the cut: the gallery side of the court, the chimney, the tree
  [[16,28,H.C1,H.T1+.25],[28,40,H.C2,H.T2+.3]].forEach(([a,b,c,d])=>B(a,b,c,d,'beyond'));[16,20,24,28].forEach(y=>B(y-.2,y+.2,0,H.C1,'beyond'));[32,36,40].forEach(y=>B(y-.2,y+.2,H.UP,H.C2,'beyond'));B(28-.2,28.2,H.C1,H.C2,'beyond');
@@ -60,7 +60,7 @@ if(sec){const X=-6,g=el(sec,'g',{}),P=(y,z)=>(y*S).toFixed(1)+','+(-z*S).toFixed
  H.E.filter(e=>e.x0<X&&e.x1>X&&e.k!='kerb').sort((a,b)=>(a.g=='int')-(b.g=='int')).forEach(e=>{const f=e.k=='furn'||e.g=='int'||e.g=='ext'&&(e.m=='cane'||e.m=='oak')?'c-furn':cut[e.m]||'c-stone';
   if(e.k=='roof'){B(e.y0,e.y1,e.z0,e.z1,'c-roof');B(e.y0,e.y1,e.z1-.75,e.z1,'c-soil');for(let y=e.y0+.4;y<e.y1;y+=.8)el(g,'line',{x1:y*S,y1:-e.z1*S,x2:(y+.25*Math.sin(y*7))*S,y2:-(e.z1+1.1+.6*Math.sin(y*3.1))*S,class:'grass'});return}
   B(e.y0,e.y1,(e.k=='step'||e.k=='floor')&&e.z1-e.z0>.8?e.z1-.6:e.z0,e.z1,e.k=='eave'?'c-eave':f)});
- H.Q.filter(q=>q.k=='water'&&q.x0<X&&q.x1>X).forEach(q=>B(q.y0,q.y1,-3,q.z,'water'));
+ H.Q.filter(q=>q.k=='water'&&q.x0<X&&q.x1>X).forEach(q=>B(q.y0,q.y1,H.CT-.5,q.z,'water'));
  H.G.filter(q=>q.ax=='y'&&q.a<X&&q.b>X&&!q.bare).forEach(q=>el(g,'line',{x1:q.at*S,y1:-q.z0*S,x2:q.at*S,y2:-q.z1*S,class:'glass'}));
  // noon sun, 21 December (25.6 degrees) and 21 June (72.4 degrees)
  const w=Math.tan(25.56*Math.PI/180),s=Math.tan(72.44*Math.PI/180),ray=(y1,z1,len,k,c)=>el(g,'line',{x1:(y1-len)*S,y1:-(z1+len*k)*S,x2:y1*S,y2:-z1*S,class:c});

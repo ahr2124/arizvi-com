@@ -2,7 +2,7 @@
 // Feet. x east, y north, z up. Plan module 4 ft. Origin: south glass line, centre, lower floor.
 const HOUSE=(()=>{
 const UP=16/3,CT=-4/3,C1=9,C2=UP+9,T1=11,T2=UP+11,H1=8,H2=UP+8,GH=7.67,GH2=UP+GH;
-const E=[],G=[],P=[],C=[],Q=[],LEAF=[],LAMPS=[];
+const E=[],G=[],P=[],C=[],Q=[],LEAF=[],LAMPS=[],RAIL=[];
 const b=(x0,x1,y0,y1,z0,z1,m,g,o)=>{const e=Object.assign({x0,x1,y0,y1,z0,z1,m,g:g||'shell'},o);E.push(e);return e};
 const S='stone',O='oak';
 const wall=(x0,x1,y0,y1,z0,z1,g,k)=>b(x0,x1,y0,y1,z0,z1,S,g||'shell',{k:k||'wall'});
@@ -38,7 +38,7 @@ b(-20,21,-15,-14,-6,1.33,S,'ext',{k:'low'});b(20,21,-14,-2,-6,1.33,S,'ext',{k:'l
 b(-21.2,-20,-9,-2,-4,-.42,'flag','ext',{k:'step'});b(-22.4,-21.2,-9,-2,-4,-.84,'flag','ext',{k:'step'});
 b(-12,12,20,21,-3.4,CT/2,'sand','court',{k:'step'});b(-12,-11,21,28,-3.4,CT/2,'sand','court',{k:'step'});
 b(-11,-10,21,28,-3.4,CT,'flag','court',{k:'floor'});b(-10,-2,27,28,-3.4,CT,'flag','court',{k:'floor'});b(-2,12,21,28,-3.4,CT,'flag','court',{k:'floor'});
-b(-10,-2,21,27,-3.4,-3,'dark','court');Q.push({k:'water',x0:-10,x1:-2,y0:21,y1:27,z:CT-.14});
+b(-10,-2,21,27,-3.4,CT-.5,'dark','court');Q.push({k:'water',x0:-10,x1:-2,y0:21,y1:27,z:CT-.07});
 b(7,10,22.5,25.5,CT,CT+.03,'soil','court',{nc:1});Q.push({k:'tree',x:8.5,y:24,z:CT,h:17});
 wall(12,12.5,16,28,-3.4,-.7,'court','base');
 for(let i=0;i<4;i++)b(-12,12,28+2*i,30+2*i,-3.4,CT+4/3*(i+1),'sand','court',{k:'step'});
@@ -60,8 +60,8 @@ plate(11.75,12.25,16,28,GH,H1);plate(11.75,12.25,28,40,GH2,H2);
 
 // ---- roof timber: beams at 4 ft, edge beams on the court posts, tapered eave ends
 const beam=(x0,x1,y0,y1,z)=>b(x0,x1,y0,y1,z,z+1,O,'roof',{k:'beam',uvr:1});
-[-16,-8,-4,0,4,8,12,16].forEach(x=>beam(x-.25,x+.25,0,Math.abs(x)>8?28:20,H1));
-[-16,-12,-8,-4,0,4,8,12,16].forEach(x=>P.push({ax:'x',lo:x-.25,hi:x+.25,poly:[[-4,H1+.62],[0,H1],[0,C1],[-4,C1]],m:O,g:'roof',uvr:1}));
+[-16,-8,-4,0,4,8,12,16].forEach(x=>beam(x-.333,x+.333,0,Math.abs(x)>8?28:20,H1));
+[-16,-12,-8,-4,0,4,8,12,16].forEach(x=>P.push({ax:'x',lo:x-.333,hi:x+.333,poly:[[-4,H1+.62],[0,H1],[0,C1],[-4,C1]],m:O,g:'roof',uvr:1}));
 beam(-12,12,19.75,20.25,H1);beam(-12.25,-11.75,16,28,H1);beam(-18,-12,27.75,28.25,H1);beam(12,18,27.75,28.25,H1);
 [-16,-12,12,16].forEach(x=>beam(x-.25,x+.25,28,52,H2));[-8,-4,0,4,8].forEach(x=>{beam(x-.25,x+.25,40,52,H2);P.push({ax:'x',lo:x-.25,hi:x+.25,poly:[[38,H2+.62],[40,H2],[40,C2],[38,C2]],m:O,g:'roof',uvr:1})});
 [-4,4].forEach(x=>b(x-.17,x+.17,36.17,38,C2-.5,C2,O,'roof',{k:'beam',uvr:1}));
@@ -80,6 +80,16 @@ eave(-12,12,38,40,C2);eave(-12,-10,28,35.7,C2);eave(10,12,28,35.7,C2);eave(-20,-
 const kerb=(x0,x1,y0,y1,t)=>b(x0,x1,y0,y1,t-.2,t+.3,'copper','roof',{k:'kerb'});
 kerb(-20,20,0,.3,T1);kerb(-12,12,15.7,16,T1);kerb(-12.3,-12,16,28,T1);kerb(12,12.3,16,28,T1);
 kerb(-12,12,40,40.3,T2);kerb(-12.3,-12,28,40,T2);kerb(12,12.3,28,40,T2);kerb(-20,-12,28,28.3,T2);kerb(12,20,28,28.3,T2);
+// bronze guards, 42 in, along every roof edge and wall top with a drop below it
+const rl=(a,c,g)=>RAIL.push({a,b:c,g:g||'roof'});
+rl([-20,.15,T1+.3],[20,.15,T1+.3]);rl([-12,15.85,T1+.3],[12,15.85,T1+.3]);rl([-12.15,15.85,T1+.3],[-12.15,28,T1+.3]);rl([12.15,15.85,T1+.3],[12.15,28,T1+.3]);
+rl([-12.15,40.15,T2+.3],[12.15,40.15,T2+.3]);rl([-12.15,28.15,T2+.3],[-12.15,40.15,T2+.3]);rl([12.15,28.15,T2+.3],[12.15,40.15,T2+.3]);rl([-20,28.15,T2+.3],[-12.15,28.15,T2+.3]);rl([12.15,28.15,T2+.3],[20,28.15,T2+.3]);
+for(const s of[-1,1]){[11.25,8,4.75].forEach((t,i)=>rl([s*(20+8*i),-1,t],[s*(28+8*i),-1,t],'ext'));[16.63,13.4,10.2,7].forEach((t,i)=>rl([s*(20+8*i),27,t],[s*(28+8*i),27,t],'ext'))}
+// handrails on the gallery and loggia stairs
+for(const x of[17.86,-17.94])P.push({ax:'x',lo:x,hi:x+.08,poly:[[28.6,2.75],[36.4,UP+2.9],[36.4,UP+3.02],[28.6,2.87]],m:'bronze',g:'shell',nc:1});
+P.push({ax:'x',lo:4,hi:4.08,poly:[[26.6,CT+2.75],[36.4,UP+2.9],[36.4,UP+3.02],[26.6,CT+2.87]],m:'bronze',g:'court',nc:1});[27,31.5,36].forEach(y=>b(4,4.08,y-.04,y+.04,CT+(y-27)*.667+.3,CT+(y-27)*.667+2.85+(y>35?.1:0),'bronze','court',{nc:1}));
+// stone margin round the chimney
+b(-2.5,6.5,1,13,T1+.02,T1+.1,'flag','roof',{nc:1});
 // rain spout and chain into the court pool
 b(-9.2,-8.8,20.2,21.5,C1-.02,C1+.2,'copper','roof',{nc:1});C.push({x:-9,y:21.35,r:.025,z0:CT-.1,z1:C1,m:'copper',g:'roof'});
 for(let z=CT+.2;z<C1-.2;z+=.42)C.push({x:-9,y:21.35,r:.06,z0:z,z1:z+.15,m:'copper',g:'roof',n:6});
@@ -182,6 +192,6 @@ const STOPS=[
  {n:'Roof meadow',c:'The roofs are meadow. From the hill behind, the house is two planted terraces around an open court.',p:[5,46.5,T2+5.4],t:[-2,-40,-6],cut:1,ev:1},
  {n:'From above',c:'Two U-shaped roofs, one half a storey above the other, close a 24 ft square court.',p:[-66,-70,74],t:[0,26,4],cut:1,ev:1}];
 
-return{UP,CT,C1,C2,T1,T2,H1,H2,GH,GH2,E,G,P,C,Q,LEAF,LAMPS,ROOMS,STOPS,T,nat,VOID,PATH,LO,HI,sm};
+return{UP,CT,C1,C2,T1,T2,H1,H2,GH,GH2,E,G,P,C,Q,LEAF,LAMPS,RAIL,ROOMS,STOPS,T,nat,VOID,PATH,LO,HI,sm};
 })();
 if(typeof module!='undefined')module.exports=HOUSE;
