@@ -5,7 +5,7 @@ const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e
 const R=(p,x0,x1,y0,y1,c,a)=>el(p,'rect',Object.assign({x:x0*S,y:-y1*S,width:(x1-x0)*S,height:(y1-y0)*S,class:c},a));
 const L=(p,x0,y0,x1,y1,c)=>el(p,'line',{x1:x0*S,y1:-y0*S,x2:x1*S,y2:-y1*S,class:c});
 const T=(p,x,y,s,c,a)=>el(p,'text',Object.assign({x:x*S,y:-y*S,class:c},a),s);
-const GO={Living:4,Dining:5,Kitchen:5,Gallery:6,'Sun gallery':8,Study:8,Bedroom:9,Entry:2,Loggia:3,Court:3,Terrace:10,'South terrace':1};
+const GO={Living:5,Dining:6,Kitchen:6,Gallery:7,'Sun gallery':9,Study:9,Bedroom:10,Entry:2,Loggia:3,Court:3,Pool:4,Terrace:11,'South terrace':1};
 
 // ---------- plan
 const plan=(svg,mini)=>{const g=el(svg,'g',{});
@@ -20,7 +20,7 @@ const plan=(svg,mini)=>{const g=el(svg,'g',{});
  fl.forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,cls[e.mt||e.m]||'f-flag'));
  if(!mini){fl.filter(e=>/^red/.test(e.mt||e.m)).forEach(e=>{for(let x=Math.ceil(e.x0/4)*4;x<e.x1;x+=4)if(x>e.x0)L(g,x,e.y0,x,e.y1,'score');for(let y=Math.ceil(e.y0/4)*4;y<e.y1;y+=4)if(y>e.y0)L(g,e.x0,y,e.x1,y,'score')});
   E.filter(e=>e.k=='step').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'step'))}
- H.Q.filter(q=>q.k=='water').forEach(q=>R(g,q.x0,q.x1,q.y0,q.y1,'water'));
+ H.Q.filter(q=>q.k=='water').forEach(q=>R(g,q.x0,q.x1,q.y0,q.y1,'water'));if(!mini)E.filter(e=>e.k=='pstep').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'step'));
  if(!mini){E.filter(e=>e.k=='eave').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'over'));
   E.filter(e=>e.k=='low'||e.k=='hearth'||e.k=='sill').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'low'));
   E.filter(e=>e.k=='furn').forEach(e=>R(g,e.x0,e.x1,e.y0,e.y1,'furn'));
@@ -44,23 +44,23 @@ if(full){const g=plan(full,0);
  const sb=el(g,'g',{transform:`translate(${17*S},${21.5*S})`});[0,8,16,24].forEach((v,i)=>{if(i<3)el(sb,'rect',{x:v*S,y:0,width:8*S,height:5,class:i%2?'sb0':'sb1'});T(sb,v,-1.5,v+(v==24?' ft':''),'dimt')});
  H.ROOMS.forEach(r=>{const a=el(g,'g',{class:'rm',tabindex:0,role:'button','aria-label':'Show the '+r.n.toLowerCase()+' in 3D'});T(a,r.x,r.y,r.n.toUpperCase(),'rn',r.v?{transform:`rotate(-90 ${r.x*S} ${-r.y*S})`}:{});if(r.h&&!r.v&&r.a>=80)T(a,r.x,r.y-1.9,r.a+' sq ft','ra');
   const go=()=>window.HOUSE_GO&&window.HOUSE_GO(GO[r.n]);a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
- T(g,-7.5,24,'POOL','rn2');}
+}
 const mm=$('map');if(mm){plan(mm,1);const me=el(mm,'g',{id:'me'});el(me,'path',{d:'M0 -30L16 14L0 6L-16 14Z',class:'me'})}
 
 // ---------- section A-A, looking east
 const sec=$('section');
 if(sec){const X=-6,g=el(sec,'g',{}),P=(y,z)=>(y*S).toFixed(1)+','+(-z*S).toFixed(1),B=(y0,y1,z0,z1,c)=>el(g,'rect',{x:y0*S,y:-z1*S,width:(y1-y0)*S,height:(z1-z0)*S,class:c});
- const pts=[[-34,-9]];for(let y=-34;y<=-15;y+=1)pts.push([y,H.T(X,y)]);pts.push([-15,-1.5],[0,-1.5],[0,-.7],[20,-.7],[20,-1.27],[21,-1.27],[21,H.CT-1],[27,H.CT-1],[27,H.CT-.6],[28,H.CT-.6],[28,-.6],[30,-.6],[30,.73],[32,.73],[32,2.07],[34,2.07],[34,3.4],[36,3.4],[36,H.UP-.6],[40,H.UP-.6],[40,H.UP-.7],[54,H.UP-.7]);for(let y=54;y<=82;y+=1)pts.push([y,H.T(X,y+.01)]);pts.push([82,-9]);
+ const pts=[[-34,-9]];for(let y=-34;y<=-15;y+=1)pts.push([y,H.T(X,y)]);pts.push([-15,-1.5],[0,-1.5],[0,-.7],[20,-.7],[20,-1.17],[20.33,-1.17],[20.33,-5.6],[27.67,-5.6],[27.67,-1.17],[28,-1.17],[28,-.6],[30,-.6],[30,.73],[32,.73],[32,2.07],[34,2.07],[34,3.4],[36,3.4],[36,H.UP-.6],[40,H.UP-.6],[40,H.UP-.7],[54,H.UP-.7]);for(let y=54;y<=82;y+=1)pts.push([y,H.T(X,y+.01)]);pts.push([82,-9]);
  el(g,'polygon',{points:pts.map(p=>P(p[0],p[1])).join(' '),class:'earth'});
  // beyond the cut: the gallery side of the court, the chimney, the tree
  [[16,28,H.C1,H.T1+.25],[28,40,H.C2,H.T2+.3]].forEach(([a,b,c,d])=>B(a,b,c,d,'beyond'));[16,20,24,28].forEach(y=>B(y-.2,y+.2,0,H.C1,'beyond'));[32,36,40].forEach(y=>B(y-.2,y+.2,H.UP,H.C2,'beyond'));B(28-.2,28.2,H.C1,H.C2,'beyond');
  B(4,10,H.T1,H.CH+.35,'beyond');B(4,10,.6,H.C1,'beyond2');
- el(g,'line',{x1:24*S,y1:-H.CT*S,x2:24*S,y2:-9*S,class:'beyondl'});el(g,'circle',{cx:24*S,cy:-12.5*S,r:5*S,class:'canopy'});
+ H.Q.filter(q=>q.k=='tree').forEach(q=>{el(g,'line',{x1:q.y*S,y1:-q.z*S,x2:q.y*S,y2:-(q.z+9)*S,class:'beyondl'});el(g,'circle',{cx:q.y*S,cy:-(q.z+12.4)*S,r:5*S,class:'canopy'})});
  const cut={stone:'c-stone',sand:'c-stone',flag:'c-stone',red:'c-red',redo:'c-red',oak:'c-oak',oakw:'c-oak',copper:'c-roof',dark:'c-void',soil:'c-void',cane:'c-furn',linen:'c-furn',wool:'c-furn',white:'c-furn',logs:'c-furn'};
  H.E.filter(e=>e.x0<X&&e.x1>X&&e.k!='kerb').sort((a,b)=>(a.g=='int')-(b.g=='int')).forEach(e=>{const f=e.k=='furn'||e.g=='int'||e.g=='ext'&&(e.m=='cane'||e.m=='oak')?'c-furn':cut[e.m]||'c-stone';
   if(e.k=='roof'){B(e.y0,e.y1,e.z0,e.z1,'c-roof');B(e.y0,e.y1,e.z1-.75,e.z1,'c-soil');for(let y=e.y0+.4;y<e.y1;y+=.8)el(g,'line',{x1:y*S,y1:-e.z1*S,x2:(y+.25*Math.sin(y*7))*S,y2:-(e.z1+1.1+.6*Math.sin(y*3.1))*S,class:'grass'});return}
   B(e.y0,e.y1,(e.k=='step'||e.k=='floor')&&e.z1-e.z0>.8?e.z1-.6:e.z0,e.z1,e.k=='eave'?'c-eave':f)});
- H.Q.filter(q=>q.k=='water'&&q.x0<X&&q.x1>X).forEach(q=>B(q.y0,q.y1,H.CT-.5,q.z,'water'));
+ H.Q.filter(q=>q.k=='water'&&q.x0<X&&q.x1>X).forEach(q=>B(q.y0,q.y1,q.zb,q.z,'water'));
  H.G.filter(q=>q.ax=='y'&&q.a<X&&q.b>X&&!q.bare).forEach(q=>el(g,'line',{x1:q.at*S,y1:-q.z0*S,x2:q.at*S,y2:-q.z1*S,class:'glass'}));
  // noon sun, 21 December (25.6 degrees) and 21 June (72.4 degrees)
  const w=Math.tan(25.56*Math.PI/180),s=Math.tan(72.44*Math.PI/180),ray=(y1,z1,len,k,c)=>el(g,'line',{x1:(y1-len)*S,y1:-(z1+len*k)*S,x2:y1*S,y2:-z1*S,class:c});

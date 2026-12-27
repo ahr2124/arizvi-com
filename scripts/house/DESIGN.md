@@ -31,10 +31,15 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
 - Red concrete, scored at 4 ft, polished indoors and broomed for grip outdoors (verandah, loggia, upper terrace): south range x -12..18, y 0..16; verandah x -12..12, y 16..20;
   loggia x -18..-12, y 16..29; gallery x 12..18, y 16..29; upper range x -18..18, y 40..52 at UP;
   upper terrace x -12..12, y 36..40 at UP; loggia and gallery landings y 36..40 at UP.
-- Court: sunken floor x -11..12, y 21..28 at -1.333, one step (top -0.667) along its south and west edges.
-  Pool x -10..-5, y 21..27, clear of the front door's line. Tree at (8.5, 24).
+- Court: a lap pool lies across the sunk floor. Water x -11..11, y 21..27 (22 x 6 ft), surface at -1.0, 4 ft deep
+  (floor -5.0), walls 8 in. A stone coping step 1 ft wide and 6 in thick rings it at -0.667: y 20..21 and y 27..28
+  across x -12..12, x -12..-11 and x 11..12 between. Steps into the water in the south-west corner (x -11..-7,
+  y 21..24): four treads at -1.533, -2.4, -3.267, -4.133, with a bronze grab hoop 26 in high on the south coping
+  (x -11.9..-11.1, y 20.5).
+  A powered safety cover runs on tracks under the long copings; its reel sits in a vault under the west coping.
+  Tree at (9, 29), planted in the first seat step.
 - Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
-  2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (10 risers, y 27..36).
+  2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (the north coping is its first step; 10 risers, y 27..36).
 - Loggia and gallery stairs: 8 risers at y 29..36, 1 ft treads.
 - Stone base under the gallery glass: x 12..12.5, y 16..28 to z 0 and y 28..36 to z 5.333.
 
@@ -68,7 +73,7 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   wing wall guard (x -20 and 20, y -1..0.15 lower and y 27..28.15 upper).
 - Guards 36 in high along the upper terrace edge (y 36.12), x -11.7..0 and x 4.25..11.75, either side of the court stair.
 - Bronze handrails on the gallery, loggia and court stairs.
-- The court pool is 6 in deep. The chimney rises to 18.5 (7 ft 6 in above the lower meadow roof) with a raised cap
+- The chimney rises to 18.5 (7 ft 6 in above the lower meadow roof) with a raised cap
   and spark screen and a 3 ft stone margin on the roof. Deck boards, membrane and insulation stand 2 in clear of
   its stone, behind a sheet-metal fireblock and flashing.
 
@@ -80,7 +85,8 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   verandah x -12..12, y 16..20.3; link eaves x +-12..+-10, y 20.3..28 (lower) and y 28..35.7 (upper);
   upper range x -12..12, y 38..40 (2 ft); over the clerestories y 26.5..28 on both links.
 - Copper kerbs 6 in above the meadow along every exposed slab edge.
-- A copper spout and rain chain drop from the verandah eave to the pool at (-9, 21.35).
+- A copper spout and rain chain drop from the verandah eave to a stone basin on the south coping at (9, 20.6), so
+  roof water stays out of the pool.
 
 ## Glass (oak frames, triple glazed)
 - South, y 0: six bays x -12..12, floor to 7.67, doors in bays 2 and 5; transoms 8..9 between beams.

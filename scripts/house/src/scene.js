@@ -53,7 +53,7 @@ const lightUp=()=>{const{h,al,sa,e,n}=sunAt(),m=Math.round((h%1)*60),deg=al/D,hh
  hemi.intensity=(.42+.26*sm(deg/35))*(1-night*.5);
  const wn=sm((58-deg)/28)*day;bounce.forEach(b=>{b.l.intensity=b.i*wn});
  lamps.forEach(l=>{l.l.intensity=l.i*(l.fire?(season==0?.45+.8*night:0):.04+1.1*night)});
- mats.lamp.emissiveIntensity=.45+2.4*night;mats.fire.visible=season==0;mats.glow.opacity=.35+.6*night;
+ mats.lamp.emissiveIntensity=.45+2.4*night;mats.water.emissiveIntensity=.02*night;mats.pool.emissiveIntensity=.16*night;mats.fire.visible=season==0;mats.glow.opacity=.35+.6*night;
  mats.meadow.color.set(SEA.meadow[season]);mats.tuft.color.set(SEA.tuft[season]);mats.field.color.set(SEA.field[season]);ridges.forEach(m=>{m.uniforms.uA.value.set(SEA.ridge[season]).multiplyScalar(1-night*.7).lerp(su.uHor.value,m.userData.f);m.uniforms.uB.value.copy(m.uniforms.uA.value).lerp(su.uHor.value,.55)});
  mats.leaf.color.set(SEA.leaf[season]);mats.leaf.visible=season>0;mats.cleaf.visible=season>0;mats.cleaf.color.set(SEA.cleaf[season]);mats.flower.visible=season>0;mats.flower.color.set(SEA.flower[season]);
  Gr.site.traverse(o=>{if(o.userData.crown)o.castShadow=season>0});
@@ -114,9 +114,9 @@ const build=()=>{
  // ----- materials. Baked surfaces carry skylight in the ao attribute
  const patch=sh=>{sh.uniforms.uOpen=U.uOpen;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float ao;attribute float ao2;uniform float uOpen;varying float vAo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAo=.085+1.2*mix(ao,ao2,uOpen);');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=vAo;reflectedLight.indirectSpecular*=vAo;').replace('#include <lights_physical_pars_fragment>','#include <lights_physical_pars_fragment>\nvoid RE_Direct_Geo(const in IncidentLight directLight,const in GeometricContext geometry,const in PhysicalMaterial material,inout ReflectedLight reflectedLight){IncidentLight l=directLight;l.color*=smoothstep(-.02,.06,dot(normalize(vNormal)*(gl_FrontFacing?1.:-1.),l.direction));RE_Direct_Physical(l,geometry,material,reflectedLight);}\n#undef RE_Direct\n#define RE_Direct RE_Direct_Geo')};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=vAo;reflectedLight.indirectSpecular*=vAo;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.2+2.2*vAo;').replace('#include <lights_physical_pars_fragment>','#include <lights_physical_pars_fragment>\nvoid RE_Direct_Geo(const in IncidentLight directLight,const in GeometricContext geometry,const in PhysicalMaterial material,inout ReflectedLight reflectedLight){IncidentLight l=directLight;l.color*=smoothstep(-.02,.06,dot(normalize(vNormal)*(gl_FrontFacing?1.:-1.),l.direction));RE_Direct_Physical(l,geometry,material,reflectedLight);}\n#undef RE_Direct\n#define RE_Direct RE_Direct_Geo')};
  const M=(k,o,raw)=>{const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.9,metalness:0},o));if(!raw)m.onBeforeCompile=patch;return mats[k]=m};
- M('stone',{map:tStone.map,bumpMap:tStone.bump,bumpScale:.04,roughness:.95});M('flag',{map:tFlag.map,bumpMap:tFlag.bump,bumpScale:.012,roughness:.8});M('sand',{map:tSand,roughness:.88});
+ M('stone',{map:tStone.map,bumpMap:tStone.bump,bumpScale:.04,roughness:.95});M('flag',{map:tFlag.map,bumpMap:tFlag.bump,bumpScale:.012,roughness:.8});M('sand',{map:tSand,roughness:.88});M('pool',{map:tSand,color:0x7f9a96,roughness:.9,emissive:0x1f97a2,emissiveIntensity:0});
  M('red',{map:tRed,roughness:.36,envMapIntensity:.75});M('redo',{map:tRed,roughness:.92,envMapIntensity:.2});M('oak',{map:tOak,roughness:.62});M('oakw',{map:tOakw.map,bumpMap:tOakw.bump,bumpScale:.012,roughness:.66});M('boards',{map:tBoards.map,bumpMap:tBoards.bump,bumpScale:.012,roughness:.7});
  M('copper',{map:tCopper,roughness:.5,metalness:.72,envMapIntensity:.9});M('bronze',{color:0x3a2c22,roughness:.45,metalness:.7});M('cane',{map:tCane,roughness:.8});M('linen',{map:weave('#d6cdba'),roughness:1});M('wool',{map:weave('#3b4a62'),roughness:1});
  M('books',{map:tBooks});M('logs',{map:tLogs});M('soap',{color:0x3b403e,roughness:.45});M('steel',{color:0x9da2a0,roughness:.3,metalness:.7});M('white',{color:0xe6e2d8,roughness:.6});M('dark',{color:0x191816,roughness:.7});M('soil',{color:0x4a3b2c,roughness:1});
@@ -129,7 +129,9 @@ const build=()=>{
  mats.glow=new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.4,depthWrite:false,fog:false});
  mats.glass=new THREE.MeshStandardMaterial({color:0x0c1110,transparent:true,roughness:.015,metalness:0,envMapIntensity:1.25,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
  mats.glass.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <output_fragment>','float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),4.);outgoingLight=reflectedLight.indirectSpecular+vec3(.004,.006,.006);diffuseColor.a=.05+.5*fr;\n#include <output_fragment>')};
- mats.water=new THREE.MeshStandardMaterial({color:0x0b1614,roughness:.03,metalness:.0,envMapIntensity:2.4});
+ // water: the pool floor shows through from above and the sky takes over at a low angle; underwater lamps come on at dusk
+ mats.water=new THREE.MeshStandardMaterial({color:0x15484d,emissive:0x1f8d94,emissiveIntensity:0,transparent:true,roughness:.04,metalness:0,envMapIntensity:1.15,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
+ mats.water.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <output_fragment>','float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.);diffuseColor.a=.52+.42*fr;\n#include <output_fragment>')};
 
  // ----- the house: batches with baked skylight
  const b64=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
