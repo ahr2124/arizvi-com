@@ -1,0 +1,86 @@
+# Aangan House: geometry for the full-size model
+
+A Wright-style hillside house in Pennsylvania sandstone and oak around a Kerala court. Two U-shaped
+ranges, the upper one half a storey above the lower, close a 24 ft square court. Flat meadow roofs,
+thin copper-edged eaves, red concrete floors. 1,000 sq ft heated. Contractor-built, full size.
+
+Feet. x east, y north, z up. Front (south, the glass) faces -Y. Origin: south glass line, centre,
+lower floor. Plan module 4 ft. The single source is `/home/claude/house/src/model.js` (boxes
+`b(x0,x1,y0,y1,z0,z1,material,group)`); the lists below are the same numbers.
+
+Levels: lower floor 0, court floor -1.333, upper floor UP = 5.333 (8 risers of 8 in).
+Lower ceiling 9.0, lower roof top 11.0. Upper ceiling 14.333, upper roof top 16.333.
+Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
+
+## Sandstone (2 ft thick, ledge courses)
+- West wall x -20..-18: y -2..28 to z 9; y 28..54 to z 14.33. East wall x 18..20 the same.
+  Inside the heated rooms the buried walls (east wall, north wall, west wall of the bedroom) are lime plastered.
+- North wall y 52..54, x -18..18, to z 14.33.
+- Entry slot wall x -14..-12, y -2..16, to z 9 (the entry is the 4 ft gap x -18..-14).
+- Court wall of the south range, y 14..16: stone at x -12..-8 and x 0..4; the rest is glass at y 16.
+- Kitchen front y -2..0, x 12..18, to z 9, with a window x 12.75..17.25, z 3.5..6.5.
+- Hearth: mass x 0.5..3.5, y 4..10, floor to 15.0 (chimney through the roof), cap 15..15.35.
+  Firebox in its west face, y 5.5..8.5, z 0.6..3.2. Raised hearth slab x -0.7..0.5, y 4.6..9.4, to 0.6.
+- Lower wing walls y -2..0, stepping away from the house on both sides: x 20..28 top 11.25,
+  28..36 top 8, 36..44 top 4.75, 44..52 top 1.5 (mirrored on the west).
+- Upper wing walls y 26..28, both sides: x 20..28 top 16.63, 28..36 top 13.4, 36..44 top 10.2, 44..52 top 7.
+- South terrace x -20..20, y -14..-2 at z 0, with a low wall (top 1.33) on its south and east edges
+  and two steps at its west end (x -22.4..-20, y -9..-2).
+
+## Floors and court
+- Red concrete, scored at 4 ft: south range x -12..18, y 0..16; verandah x -12..12, y 16..20;
+  loggia x -18..-12, y 16..29; gallery x 12..18, y 16..29; upper range x -18..18, y 40..52 at UP;
+  upper terrace x -12..12, y 36..40 at UP; loggia and gallery landings y 36..40 at UP.
+- Court: sunken floor x -11..12, y 21..28 at -1.333, one step (top -0.667) along its south and west edges.
+  Pool x -10..-2, y 21..27. Tree at (8.5, 24).
+- Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
+  2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (10 risers, y 27..36).
+- Loggia and gallery stairs: 8 risers at y 29..36, 1 ft treads.
+- Stone base under the gallery glass: x 12..12.5, y 16..28 to z 0 and y 28..36 to z 5.333.
+
+## Oak frame
+- Posts 6 in (ring posts 7 in), floor to 7.67 or to the beam soffit:
+  south glass y 0 at x -12,-8,...,12; court wall y 16 at x -8,-4,0,4,8,12; verandah y 20 at x -12,-4,4;
+  gallery x 12 at y 20,24 (lower), 28 (0 to 13.33), 32,36,40 (upper); loggia x -12 at y 24, 28 (tall), 32, 36;
+  upper ring y 36 at x -4, 4 (5 in, to 13.83); north glass y 40 at x -12,-8,...,12.
+- Plates 6 x 4 in on the posts at 7.67..8.0 (and +UP).
+- Beams 6 x 12 in at 4 ft centres, running north-south: lower, soffit 8.0, at x -16,-8,-4,0,4,8,12,16
+  from y 0 to 20 (to 28 at x -16, 12, 16); upper, soffit 13.33, at x -16,-12,12,16 from y 28 to 52 and
+  x -8..8 from y 40 to 52, each with a 2 ft tapered tip to y 38. Edge beams on the court posts: y 20 (x -12..12),
+  x -12 (y 16..28); cross beams at y 28 over both links at both levels.
+- Upper terrace (x -12..12, y 36..40) has no solid roof. A light 4 x 6 in rail runs along y 36 at 13.83..14.33 on
+  the two posts, tied back at x -4 and 4, with stainless wires at 1 ft from the rail to the eave for a deciduous vine.
+- Eave ends: every lower beam line carries a tapered tip from y 0 to -4 (12 in deep at the wall, 4.5 in at the tip).
+  Short tapered outriggers carry the 2 ft court eaves of the links (y 24, 28 lower; y 32 upper) and the
+  1.5 ft eave over the clerestories (y 26.5..28).
+
+## Roofs
+- Thick slabs (oak boards under, insulation, soil and meadow over; copper fascia on the exposed edges):
+  lower, z 9..11: x -20..20, y 0..16; x -20..-12, y 16..28; x 12..20, y 16..28.
+  upper, z 14.33..16.33: x -20..20, y 40..54; x -20..-12, y 28..40; x 12..20, y 28..40.
+- Thin eaves (boards under, copper over, 3 in thick) at ceiling level: south x -20.5..20.5, y -4..0;
+  verandah x -12..12, y 16..20.3; link eaves x +-12..+-10, y 20.3..28 (lower) and y 28..35.7 (upper);
+  upper range x -12..12, y 38..40 (2 ft); over the clerestories y 26.5..28 on both links.
+- Copper kerbs 6 in above the meadow along every exposed slab edge.
+- A copper spout and rain chain drop from the verandah eave to the pool at (-9, 21.35).
+
+## Glass (oak frames, triple glazed)
+- South, y 0: six bays x -12..12, floor to 7.67, doors in bays 2 and 5; transoms 8..9 between beams.
+- Court wall, y 16: bays -8..-4 (fixed), -4..0 (the front door), 4..8 and 8..12 (fixed); transoms.
+- Gallery, x 12: bays y 16..28 from the floor, y 28..40 from UP; transoms. Clerestory at y 28, x 12.25..18, z 11.3..13.33.
+- North range, y 40: six bays x -12..12 from UP, doors in bay 4; transoms.
+- Kitchen window above.
+
+## Upper range partitions (oak boards)
+- Bedroom east wall x -4, y 43.6..52, sliding door y 40.4..43.6. Bath and utility front y 44, x -4..6, to 13.33
+  with glass above. Walls at x 2 and x 6, y 44..52. Bedroom south wall x -18..-12 at y 40 with a door x -17..-14.
+
+## Rooms
+South range: living x -12..0.5, dining x 3.5..12, kitchen x 12..18 (one room, hearth between).
+Gallery x 12..18, y 14..40 with the stair. Upper range: bedroom x -18..-4, bath x -4..2, utility x 2..6,
+study x 6..18, sun gallery y 40..44 along the glass. Outside: entry slot, loggia x -18..-12 (open, with stair),
+verandah, court, upper terrace, south terrace.
+
+## Earth
+The hill rises north at 15%. Earth is banked to the roof on the west, north and east at 1 in 2.5 and
+carries over both roofs. The wing walls retain it at the south front and at the level change.

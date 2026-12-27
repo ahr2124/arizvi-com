@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aangan House</title>
+<meta name="claude:search" content="Aangan House, a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside: Frank Lloyd Wright's Usonian house and the Kerala court in sandstone, oak and red concrete under meadow roofs. Walk through it in 3D, take the roofs off, change the season and hour, and read the plan, section, monthly heat balance, materials and specifications.">
+<meta name="description" content="Aangan House: a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside. Sandstone, oak and red concrete around a 24 ft court, under meadow roofs, heated mostly by the sun.">
+<!--EXTRA-->
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--paper:light-dark(#f5f0e6,#151310);--panel:light-dark(#ece5d6,#1e1b17);--ink:light-dark(#1f1b16,#efe8dc);--soft:light-dark(#665e52,#a89f90);--rule:light-dark(#cfc6b4,#3d372f);--red:light-dark(#8a3324,#cf6a53);--gold:#c8962e;
+ --c1:light-dark(#3f78b8,#4f8fd6);--c2:light-dark(#e0a21a,#c58f14);--c3:light-dark(#b5472f,#d04e3a);--sans:"Josefin Sans","Century Gothic","Avenir Next",Futura,sans-serif;--serif:Spectral,"Iowan Old Style",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.62 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sans);font-weight:300;margin:0;text-transform:uppercase;letter-spacing:.16em;line-height:1.2}
+h2{font-size:clamp(22px,2.5vw,32px)}h3{font-size:14px;font-weight:600;letter-spacing:.2em}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}.scroll{overflow-x:auto;scrollbar-width:thin}
+.head{display:flex;align-items:baseline;gap:20px;margin-bottom:clamp(22px,3vw,40px)}.head::after{content:"";flex:1;height:1px;background:var(--rule);transform:translateY(-.45em)}.head span{font:300 clamp(22px,2.5vw,32px) var(--sans);color:var(--red);letter-spacing:.1em}
+button{font:400 14px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:3px 15px 0;border-radius:0;border:1px solid #ffffff44;background:none;color:inherit;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#ffffffaa}button:focus-visible,input:focus-visible,a:focus-visible,.rm:focus-visible,.col:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:#efe8dc;color:#1f1b16;border-color:#efe8dc}
+.bar{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);height:54px;background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule)}
+.bar b{font:600 15px var(--sans);letter-spacing:.3em;white-space:nowrap;padding-top:3px}.bar nav{display:flex;gap:26px;font:400 13px var(--sans);letter-spacing:.16em;text-transform:uppercase}.bar nav a{text-decoration:none;white-space:nowrap;padding:18px 0 14px}.bar nav a:hover{color:var(--red)}
+#view{position:relative;height:min(84vh,860px);min-height:430px;background:#3b3a44;overflow:hidden;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}
+#view canvas{display:block;width:100%;height:100%}#view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px #0000005c;background:linear-gradient(#0000 55%,#0000004d)}
+#fade{position:absolute;inset:0;background:#151310;opacity:0;pointer-events:none;transition:opacity .22s;z-index:2}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#efe8dc;font:300 14px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
+#title{position:absolute;left:max(5vw,18px);bottom:clamp(26px,6vh,64px);right:18px;color:#fff;pointer-events:none;text-shadow:0 1px 22px #000a;transition:opacity .4s;z-index:1}
+#title h1{font-size:clamp(34px,6.4vw,96px);letter-spacing:.2em;line-height:1.05}#title p{font:italic 400 clamp(17px,1.7vw,23px)/1.35 var(--serif);margin-top:14px;max-width:36ch}
+#title button{pointer-events:auto;margin-top:22px;background:#efe8dc;color:#1f1b16;border-color:#efe8dc;font-weight:600;text-shadow:none}
+#cap{position:absolute;left:max(5vw,18px);bottom:20px;max-width:min(440px,62%);background:#151310e6;color:#efe8dc;padding:14px 18px 12px;font-size:15.5px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
+#cap b{display:block;font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;color:var(--gold)}
+#map{position:absolute;right:max(5vw,18px);bottom:20px;width:min(128px,22%);background:#151310e6;padding:8px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
+#map .f-red,#map .f-flag,#map .f-sand{fill:#3a342c}#map .w-stone{fill:#efe8dc}#map .w-oak{fill:#a89f90}#map .glass{stroke:#7cc4f5;stroke-width:5}#map .water{fill:#2f5566}.me{fill:var(--gold);stroke:#151310;stroke-width:3}
+#view.on #title{opacity:0;visibility:hidden}#view.on #cap,#view.on #map{opacity:1}#view.model #cap,#view.model #map{opacity:0}
+#big{position:absolute;right:max(5vw,18px);top:16px;background:#151310b8;color:#efe8dc;z-index:1}
+.ctl{background:#1b1815;color:#efe8dc;padding:14px max(5vw,18px) 18px}.ctl .in{display:grid;gap:10px}.row{display:flex;gap:8px;align-items:center}.row.scroll{padding:3px 0}.row button{flex:none}
+#play{background:var(--gold);color:#1b1815;border-color:var(--gold);font-weight:600}.seg{display:flex}.seg button+button{border-left:0}
+#stops button{counter-increment:st}#stops{counter-reset:st}#stops button::before{content:counter(st,decimal-leading-zero);opacity:.55;margin-right:8px;font-size:11px}
+.sunrow{flex-wrap:wrap;gap:10px 16px}.sunrow label{display:flex;align-items:center;gap:14px;flex:1 1 300px}.sunrow input{flex:1;height:44px;accent-color:var(--gold);max-width:420px}#hl{min-width:11.5em;font:400 14px var(--sans);letter-spacing:.06em}
+body.full{overflow:hidden}body.full #view{position:fixed;inset:0;height:100%;z-index:20;touch-action:none}body.full .ctl{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#151310ee}body.full #cap,body.full #map{bottom:auto;top:74px}body.full .bar{display:none}
+svg{display:block;width:100%;height:auto}#plan{max-width:940px;margin:auto}#section .rn{font-size:11px}#section .lv{font-size:11px}svg text{font-family:var(--sans)}
+.contour{fill:none;stroke:var(--rule);stroke-width:.7}.path{fill:none;stroke:var(--soft);stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round}
+.f-red{fill:light-dark(#ebd2c6,#4b2b22)}.f-flag{fill:light-dark(#e7e0d1,#2a2620)}.f-sand{fill:light-dark(#ddd4c0,#343027)}.score{stroke:light-dark(#c9a696,#6e4335);stroke-width:.5}
+.step{fill:none;stroke:var(--soft);stroke-width:.6}.water{fill:light-dark(#a8c4cf,#27434e)}.over{fill:none;stroke:var(--soft);stroke-width:.6;stroke-dasharray:4 3}
+.low{fill:light-dark(#d6cdb9,#3a342b);stroke:var(--ink);stroke-width:.6}.furn{fill:light-dark(#faf6ee,#28241d);stroke:var(--soft);stroke-width:.6}.canopy{fill:light-dark(#8fa57a40,#6d825a40);stroke:var(--soft);stroke-width:.7;stroke-dasharray:3 3}
+.w-stone,.post,.northa,.c-stone{fill:var(--ink)}.w-oak,.c-oak{fill:light-dark(#8b6a45,#b08a5e)}.glass{stroke:light-dark(#2f7fae,#7cc4f5);stroke-width:2.4}.tick{stroke:light-dark(#2f7fae,#7cc4f5);stroke-width:1}
+.leaf{stroke:var(--ink);stroke-width:1.3}.swing{fill:none;stroke:var(--soft);stroke-width:.7}.dim,.beyondl{stroke:var(--soft);stroke-width:.7}.dimt,.lv{font-size:12.5px;fill:var(--soft);text-anchor:middle;letter-spacing:.06em}.lv{text-anchor:start}.e{text-anchor:end}
+.cutline{stroke:var(--red);stroke-width:1;stroke-dasharray:16 4 3 4}.mark{font-size:13px;font-weight:600;fill:var(--red);text-anchor:middle}.north{fill:none;stroke:var(--ink)}.sb0{fill:var(--paper);stroke:var(--ink);stroke-width:.8}.sb1{fill:var(--ink)}
+.rn,.rn2{font-size:13px;font-weight:600;letter-spacing:.16em;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}.rn2{font-size:11px;fill:var(--soft);stroke:none}.ra{font-size:11.5px;text-anchor:middle;fill:var(--soft);letter-spacing:.04em;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.rm{cursor:pointer}.rm:hover .rn,.rm:focus-visible .rn{fill:var(--red)}
+.earth{fill:light-dark(#d9cfba,#2b261f)}.beyond{fill:none;stroke:var(--soft);stroke-width:.7}.beyond2{fill:none;stroke:var(--soft);stroke-width:.5;stroke-dasharray:3 3}
+.c-red{fill:var(--red)}.c-roof{fill:light-dark(#f1ebde,#3a352d);stroke:var(--ink);stroke-width:.8}.c-soil{fill:light-dark(#8a7a5a,#6f6248)}.c-eave{fill:#8a5a3c}.c-void{fill:light-dark(#3a342c,#0d0b09)}.c-furn{fill:light-dark(#faf6ee,#28241d);stroke:var(--soft);stroke-width:.6}.grass{stroke:light-dark(#7d8a55,#93a06a);stroke-width:1}
+.sunw{stroke:var(--gold);stroke-width:1.7}.suns{stroke:var(--gold);stroke-width:1.7;stroke-dasharray:5 4}.sunt{font-size:11.5px;fill:light-dark(#7d5a0c,#e0b24a);letter-spacing:.04em}
+.grid{stroke:var(--rule);stroke-width:1}.tick.e,.tick.m{font-size:11px;fill:var(--soft);stroke:none;letter-spacing:.04em}.tick.m{text-anchor:middle}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.c3{fill:var(--c3)}.hit{fill:transparent}.col{outline:none;cursor:default}.col.on path{opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:760px){body{font-size:17px}#view{height:68vh}#cap{max-width:none;right:18px;bottom:14px;font-size:14.5px}#map{top:70px;bottom:auto;width:86px}.bar nav{display:none}#title h1{letter-spacing:.14em}}
+</style></head><body>
+<header class="bar"><b>AANGAN HOUSE</b><nav><a href="#idea">Idea</a><a href="#plan-s">Plan</a><a href="#section-s">Section</a><a href="#sun">Sun</a><a href="#materials">Materials</a><a href="#specs">Figures</a></nav></header>
+<div id="view" role="img" aria-label="3D view of Aangan House"><div id="wait">Building the house</div>
+<div id="title"><h1>Aangan House</h1><p>A courtyard house under a Pennsylvania meadow. 1,000 sq ft, heated mostly by the sun.</p><button id="start">Walk through it</button></div>
+<div id="cap"></div><svg id="map" viewBox="-230 -560 460 730" aria-hidden="true"></svg><button id="big">Full screen</button><div id="fade"></div></div>
+<div class="ctl"><div class="in">
+<div class="row scroll"><div class="seg" id="modes"><button data-m="walk" aria-pressed="true">Walk through</button><button data-m="model" aria-pressed="false">Whole house</button></div></div>
+<div class="row scroll" id="walkrow"><button id="play" aria-pressed="false">Play the walk</button><span class="row" id="stops"></span></div>
+<div class="row scroll" id="modelrow" hidden><span class="row" id="views"><button data-v="212,24,150">South-west</button><button data-v="180,7,118">Front</button><button data-v="150,34,150">South-east</button><button data-v="180,89,170">From above</button><button data-v="18,26,165">From uphill</button></span><button id="roofb" aria-pressed="false">Take the roofs off</button><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
+<div class="row sunrow"><span class="row" id="seas"></span><label for="hour"><span id="hl">4:30 pm</span><input id="hour" type="range" min="7.5" max="17.25" step="0.25" value="16.5"></label></div>
+</div></div>
+<!--BODY-->
+<script>
+/*MODEL*/
+</script>
+<script>
+/*GEO*/
+</script>
+<script>
+/*AO*/
+</script>
+<script>
+/*ENERGY*/
+</script>
+<script>
+/*DRAW*/
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+/*SCENE*/
+document.getElementById('start').onclick=()=>document.getElementById('play').click();
+</script></body></html>

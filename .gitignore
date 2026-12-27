@@ -5,3 +5,4 @@ dist/
 .claude/
 .netlify/
 scripts/tim-sites/*/dist/
+scripts/house/out/
