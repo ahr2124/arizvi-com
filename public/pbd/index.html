@@ -39,7 +39,7 @@ body.busy form{visibility:hidden}
 </main>
 <script>
 {
-const D={"salt":"vU+XZtK1YgTKAMRwL9I87Q==","it":600000,"iv":"JypRn0h8evJHUkPI","w":"WllszkXkJ4Tmk3zVOCXOHTOVHHF/lclr4gjf7Np8QThA6kUs/AX10/JQUdYYp6Q8","v":"56f4fad2"},KEY='pbd-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
+const D={"salt":"vU+XZtK1YgTKAMRwL9I87Q==","it":600000,"iv":"bT1x0shN/vTA3Xd7","w":"Jf2szbjKLI+Fn/cpMt3l2AuxaigdxB6OlJM6L2NRL7W7x6k17uOGGifh0v82nead","v":"db34cb8e"},KEY='pbd-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
 const ask=t=>{document.body.classList.remove('busy');$('sub').textContent='Private preview. Enter the password to open it.';if(t){$('msg').textContent=t;$('msg').className='err'}$('go').disabled=false;$('pw').focus()};
 async function start(raw){
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),mac=await crypto.subtle.importKey('raw',raw,{name:'HMAC',hash:'SHA-256'},false,['sign']);
