@@ -10,9 +10,10 @@ import { fileURLToPath } from 'node:url';
 // To turn the site back on, take siteOff out of `integrations` below and set siteOff to false in
 // src/pages/404.astro, and only at his word.
 // /house/ is served too (Ali, 27 Dec 2026: "can you put it at arizvi.com/house").
+// /pbd/ is served too (Ali, 30 Dec 2026: "Can we deploy the full 3-D model at arizvi.com/pbd").
 // The 404 page is back on (Ali, 22 Dec 2026: "turn on the 404 page"), with the files it loads.
 const KEEP = [
-  'CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya', 'house',
+  'CNAME', 'favicon.svg', 'girmitiya', 'media/girmitiya', 'house', 'pbd',
   '404.html', '_astro', 'fonts', 'media/ruffle.jpg', 'media/mark-inverse.svg',
 ];
 
