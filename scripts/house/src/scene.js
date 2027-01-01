@@ -142,7 +142,7 @@ const build=()=>{
 
  // ----- land: a grid of the terrain function, fine near the house
  const lines=(crit,c)=>{const s=new Set(crit);for(let v=-66;v<=66;v+=2)s.add(v+c);for(let v=-192;v<=192;v+=8)s.add(v+c);for(let v=-672;v<=672;v+=32)s.add(v+c);for(let v=-2560;v<=2560;v+=160)s.add(v+c);for(let v=-9600;v<=9600;v+=800)s.add(v+c);return[...s].sort((a,b)=>a-b)};
- const xs=lines([-56,-52,-44,-36,-28,-22.4,-21,-20,-12,12,20,21,28,36,44,52,56],0),ys=lines([-15,-14,-2,-1,0,16,26,27,28,40,54],20);
+ const xs=lines([-56,-52,-44,-36,-28,-22.4,-21,-20,-12,12,20,21,28,36,44,52,56],0),ys=lines([-15,-14,-2,-1,0,16,28,40,48,54],20);
  {const P=[],Nn=[],Uv=[],Cl=[],I=[];let k=0;const e=.3;
   for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length-1;j++){const x0=xs[i],x1=xs[i+1],y0=ys[j],y1=ys[j+1],cx=(x0+x1)/2,cy=(y0+y1)/2;if(H.VOID(cx,cy))continue;
    for(const[x,y]of[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]){const qx=x+(cx-x)*.002,qy=y+(cy-y)*.002,z=H.T(qx,qy),gx=(H.T(qx+e,qy)-H.T(qx-e,qy))/(2*e),gy=(H.T(qx,qy+(qy+e>-1&&qy<-1?0:e))-H.T(qx,qy-(qy-e<-1&&qy>-1?0:e)))/(2*e),l=Math.hypot(gx,gy,1);
@@ -180,7 +180,7 @@ const build=()=>{
   const tufts=(n,fn,grp)=>{const im=new THREE.InstancedMesh(tg,mats.tuft,n);let k=0;for(let i=0;i<n*4&&k<n;i++){const p=fn();if(!p)continue;o3.position.set(p[0],p[2]-.05,-p[1]);o3.rotation.set((rnd()-.5)*.3,rnd()*6.3,(rnd()-.5)*.3);const f=p[3]||1,hh=(1.5+rnd()*1.7)*f,ww=(1.6+rnd()*1.5)*(p[4]||1)*Math.min(1,.6+.4*f);o3.scale.set(ww,hh,ww);o3.updateMatrix();im.setMatrixAt(k,o3.matrix);col.setHSL(.075+rnd()*.045,.1+rnd()*.25,.5+rnd()*.3);im.setColorAt(k++,col)}im.count=k;im.receiveShadow=true;grp.add(im)};
   const MQ=H.Q.filter(q=>q.k=='meadow'),MA=MQ.map(q=>(q.x1-q.x0)*(q.y1-q.y0)),MT=MA.reduce((a,b)=>a+b,0);
   const onRoof=()=>{let r=rnd()*MT,i=0;while(r>MA[i])r-=MA[i++];const q=MQ[i],x=q.x0+.4+rnd()*(q.x1-q.x0-.8),y=q.y0+.4+rnd()*(q.y1-q.y0-.8);if(x>-2.7&&x<6.7&&y>.8&&y<13.2)return null;return[x,y,q.z]};
-  const land=(x,y,r)=>{if(H.VOID(x,y)||(y>-2.3&&y<.3&&Math.abs(x)<56)||(y>25.7&&y<28.3&&Math.abs(x)>19.7&&Math.abs(x)<52.3))return null;
+  const land=(x,y,r)=>{if(H.VOID(x,y)||(y>-2.3&&y<.3&&Math.abs(x)<56))return null;
    let dm=9;for(let i=0;i<H.PATH.length-1;i++){const p=H.PATH[i],q=H.PATH[i+1],vx=q[0]-p[0],vy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*vx+(y-p[1])*vy)/(vx*vx+vy*vy)));dm=Math.min(dm,Math.hypot(x-p[0]-vx*t,y-p[1]-vy*t))}if(dm<2.6)return null;
    const far=sm((r-50)/220),ed=1.02-sm((r-320)/100);return[x,y,H.T(x,y),(.3+.7*sm((dm-2.6)/9))*(1+far*.45)*ed,(1+far*1.9)*ed]};
   const onLand=()=>{const a=rnd()*6.283,r=14+410*Math.pow(rnd(),1.6);return land(Math.sin(a)*r,22+Math.cos(a)*r*.97,r)};
@@ -212,7 +212,7 @@ const build=()=>{
  // court tree: a multi-stem serviceberry
  H.Q.filter(q=>q.k=='tree').forEach(q=>{const g=treeGeo(97,4,1.25,1),m=new THREE.Mesh(g,M('cbark',{color:0x2e2a26,roughness:1},1));m.position.set(q.x,q.z,-q.y);m.scale.setScalar(q.h*1.35);m.castShadow=true;Gr.court.add(m);m.updateMatrix();
   const tips=g.userData.tips,lm=new THREE.InstancedMesh(new THREE.CircleGeometry(.22,5),mats.cleaf,700);for(let i=0;i<700;i++){const t=tips[Math.floor(rnd()*tips.length)].clone().applyMatrix4(m.matrix),rr=q.h*.2;o3.position.set(t.x+(rnd()-.5)*rr,t.y+(rnd()-.3)*rr*.9,t.z+(rnd()-.5)*rr);o3.rotation.set(rnd()*6,rnd()*6,0);o3.scale.setScalar(.7+rnd()*.9);o3.updateMatrix();lm.setMatrixAt(i,o3.matrix);col.setHSL(.08+rnd()*.05,.5,.5+rnd()*.25);lm.setColorAt(i,col)}lm.castShadow=true;Gr.court.add(lm)});
- // vine over the upper terrace
+ // vine over the north terrace
  H.Q.filter(q=>q.k=='vine').forEach(q=>{const P=[];for(let x=q.x0+1;x<q.x1;x+=1)P.push(x,q.z,-q.y0,x,q.z,-q.y1);const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));Gr.roof.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8a8f90})));
   const n=small?900:1900,lm=new THREE.InstancedMesh(new THREE.CircleGeometry(.24,5),mats.cleaf,n);for(let i=0;i<n;i++){o3.position.set(q.x0+.4+rnd()*(q.x1-q.x0-.8),q.z+(rnd()-.4)*.5,-(q.y0+rnd()*(q.y1-q.y0)));o3.rotation.set(-1.57+(rnd()-.5)*1.2,rnd()*6,0);o3.scale.setScalar(.7+rnd());o3.updateMatrix();lm.setMatrixAt(i,o3.matrix);col.setHSL(.1+rnd()*.04,.5,.5+rnd()*.3);lm.setColorAt(i,col)}lm.castShadow=true;Gr.roof.add(lm)});
  // fire
@@ -221,7 +221,7 @@ const build=()=>{
  // lamps and sun bounce
  const pl=(x,y,z,c,i,d)=>{const l=new THREE.PointLight(c,i,d,1.7);l.position.set(x,z,-y);sc.add(l);return l};
  H.LAMPS.forEach(l=>lamps.push({l:pl(l.x,l.y,l.z,l.fire?0xff8a3c:0xffdfbc,l.i,l.d),i:l.i,fire:l.fire}));
- [[-4.5,11.2,.35,.8],[8,5,.35,.75],[2,42.4,H.UP+.35,.8]].forEach(([x,y,z,i])=>bounce.push({l:pl(x,y,z,0xffc9a0,i,34),i}));
+ [[-4.5,11.2,.35,.8],[8,5,.35,.75],[2,42.4,.35,.8]].forEach(([x,y,z,i])=>bounce.push({l:pl(x,y,z,0xffc9a0,i,34),i}));
  // sky
  sky=new THREE.Mesh(new THREE.SphereGeometry(40000,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{uZen:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uGnd:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color()},uNight:{value:0}},
   vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',

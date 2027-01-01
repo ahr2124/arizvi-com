@@ -17,11 +17,11 @@ const blocked=(ox,oy,oz,dx,dy,dz)=>{const ix=1/(dx||1e-9),iy=1/(dy||1e-9),iz=1/(
 // glass of the heated envelope: [name group, axis, at, a, b, z0, z1, outward normal]
 const panes=[];
 H.G.forEach(g=>{if(g.bare||g.at==44)return;let n,grp;
- if(g.ax=='y'){if(g.at==0||g.at==-1){n=[0,-1];grp='South range, south glass'}else if(g.at==16){n=[0,1];grp='South range, court glass'}else if(g.at==28){n=[0,-1];grp='Clerestory'}else{n=[0,-1];grp='Upper range, south glass'}}
+ if(g.ax=='y'){if(g.at==0||g.at==-1){n=[0,-1];grp='South range, south glass'}else if(g.at==16){n=[0,1];grp='South range, court glass'}else{n=[0,-1];grp=g.hi?'North range, high windows':'North range, south glass'}}
  else{n=[-1,0];grp='Gallery, court glass'}
  panes.push({grp,ax:g.ax,at:g.at,a:g.a,b:g.b,z0:g.z0,z1:g.z1,n})});
 panes.push({grp:'South range, court glass',ax:'y',at:16,a:-3.75,b:-.25,z0:0,z1:H.GH,n:[0,1]});       // front door
-panes.push({grp:'Upper range, south glass',ax:'y',at:40,a:-17,b:-14,z0:H.UP,z1:H.GH2,n:[0,-1]});     // bedroom door
+panes.push({grp:'North range, south glass',ax:'y',at:40,a:-17,b:-14,z0:0,z1:H.GH,n:[0,-1]});     // bedroom door
 const sunDir=(dec,ha)=>{const sa=Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(ha);return[-Math.cos(dec)*Math.sin(ha),Math.cos(LAT)*Math.sin(dec)-Math.sin(LAT)*Math.cos(dec)*Math.cos(ha),sa]};
 const pts=p=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<4;j++){const s=p.a+(p.b-p.a)*(i+.5)/3,z=p.z0+(p.z1-p.z0)*(j+.5)/4;r.push(p.ax=='y'?[s,p.at+p.n[1]*.18,z]:[p.at+p.n[0]*.18,s,z])}return r};
 // sky and ground view factors (cosine weighted) for diffuse light
@@ -52,8 +52,9 @@ const byGroup=groups.map(g=>({name:g,area:Math.round(panes.filter(p=>p.grp==g).r
  shade:+(panes.reduce((s,p,i)=>s+(p.grp==g?M[11][i].beam*p.area:0),0)/Math.max(1e-9,panes.reduce((s,p,i)=>s+(p.grp==g?M[11][i].free*p.area:0),0))).toFixed(2),
  sunDec:+(panes.reduce((s,p,i)=>s+(p.grp==g?M[11][i].sunh*p.area:0),0)/panes.filter(p=>p.grp==g).reduce((s,p)=>s+p.area,0)).toFixed(1)}));
 // heat loss, Btu/h F
-const glassA=panes.reduce((s,p)=>s+p.area,0)/.9,AF=1000;
-const UA={glass:glassA*UG,roof:1060*(1/60),earthWalls:(12+36+52)*9.3*(1/32)*.62,openWalls:270*(1/30),floor:AF*(1/28)*.5,air:.018*AF*9.2*(.35*.15+.04)};
+// buried walls: east wall 40 ft at the 9 ft ceiling; east, north and west walls of the north range at 12 ft. The north range holds 432 sq ft x 3 ft more air
+const glassA=panes.reduce((s,p)=>s+p.area,0)/.9,AF=1000,BW=40*9.3+(12+36+12)*12.3,VOL=AF*9.2+432*3;
+const UA={glass:glassA*UG,roof:1060*(1/60),earthWalls:BW*(1/32)*.62,openWalls:290*(1/30),floor:AF*(1/28)*.5,air:.018*VOL*(.35*.15+.04)};
 UA.bridges=.05*Object.values(UA).reduce((a,b)=>a+b,0);const UAt=Object.values(UA).reduce((a,b)=>a+b,0);
 const TSET=68,GI=2.4*AF*FT2/1000*24,CAP=42500,tau=CAP/UAt,aa=1+tau/15;
 const rows=TM.map((t,m)=>{const loss=Math.max(0,UAt*(TSET-t)*24*DAYS[m]/3412),g=(solar[m]+GI)*DAYS[m],gam=g/Math.max(loss,1e-6),eta=loss<=0?0:Math.abs(gam-1)<1e-6?aa/(aa+1):(1-gam**aa)/(1-gam**(aa+1)),heat=Math.max(0,loss-eta*g);
@@ -64,6 +65,6 @@ const spot=(x,y,z)=>{const dec=-23.44*D;let h=0;for(let t=7;t<=17;t+=.1){const s
 const SEAS=[0,1,2,3,9,10,11],solarUsed=SEAS.reduce((s,m)=>s+(rows[m].loss-rows[m].heat)*rows[m].solar/(rows[m].solar+rows[m].internal),0);
 const out={solarShare:Math.round(100*solarUsed/lossSeason),seasonLoss:lossSeason,hdd:Math.round(HDD.reduce((a,b)=>a+b,0)),ghi:GHI,tm:TM,rows,UA:Object.fromEntries(Object.entries(UA).map(([k,v])=>[k,+v.toFixed(1)])),UAt:+UAt.toFixed(0),glassA:Math.round(glassA),groups:byGroup,
  heat,heatKbtuFt2:+(heat*3.412/AF).toFixed(1),heatKwhM2:+(heat/(AF*FT2)).toFixed(1),loss:lossH,sunShare:Math.round(100*(1-heat/lossSeason)),peakW:Math.round(UAt*(TSET-7)/3.412),peakBtu:Math.round(UAt*(TSET-7)/100)*100,
- cords:+(heat/(24e6*.78/3412)).toFixed(2),tauH:Math.round(tau),spots:{terrace:spot(0,38,H.UP+.2),court:spot(0,24.5,H.CT+.2),southTerrace:spot(0,-8,.2)}};
+ cords:+(heat/(24e6*.78/3412)).toFixed(2),tauH:Math.round(tau),spots:{terrace:spot(0,38,2.5),court:spot(0,34,H.CT+.2),southTerrace:spot(0,-8,.2)}};
 fs.writeFileSync(__dirname+'/src/energy.js','const ENERGY='+JSON.stringify(out)+';\n');
 console.log(JSON.stringify(out,null,1).slice(0,2600));
