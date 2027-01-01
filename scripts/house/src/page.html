@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aangan House</title>
-<meta name="claude:search" content="Aangan House, a 1,000 sq ft earth-sheltered courtyard house on one floor for a Pennsylvania hillside: Frank Lloyd Wright's Usonian house and the Kerala court in sandstone, oak and red concrete under meadow roofs. Walk through it in 3D, take the roofs off, change the season and hour, and read the plan, section, monthly heat balance, materials and specifications.">
-<meta name="description" content="Aangan House: a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside. Sandstone, oak and red concrete on one floor around a 24 ft court, under meadow roofs, heated mostly by the sun.">
+<meta name="claude:search" content="Aangan House, a 1,000 sq ft earth-sheltered courtyard house on one floor for a Pennsylvania hillside: Frank Lloyd Wright's Usonian house and the Kerala court in sandstone, oak and red concrete under meadow roofs. Walk through it in 3D, roll the glass roof over the court, lock the house up, take the roofs off, change the season and hour, and read the plan, section, monthly heat balance, materials and specifications.">
+<meta name="description" content="Aangan House: a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside. Sandstone, oak and red concrete on one floor around a 24 ft court with a sliding glass roof, under meadow roofs, heated mostly by the sun. It locks behind one gate.">
 <!--EXTRA-->
 <style>
 /*FONTS*/
@@ -52,17 +52,18 @@ svg{display:block;width:100%;height:auto}#plan{max-width:940px;margin:auto}#sect
 .rm{cursor:pointer}.rm:hover .rn,.rm:focus-visible .rn{fill:var(--red)}
 .earth{fill:light-dark(#d9cfba,#2b261f)}.beyond{fill:none;stroke:var(--soft);stroke-width:.7}.beyond2{fill:none;stroke:var(--soft);stroke-width:.5;stroke-dasharray:3 3}
 .c-red{fill:var(--red)}.c-roof{fill:light-dark(#f1ebde,#3a352d);stroke:var(--ink);stroke-width:.8}.c-soil{fill:light-dark(#8a7a5a,#6f6248)}.c-eave{fill:#8a5a3c}.c-void{fill:light-dark(#3a342c,#0d0b09)}.c-furn{fill:light-dark(#faf6ee,#28241d);stroke:var(--soft);stroke-width:.6}.grass{stroke:light-dark(#7d8a55,#93a06a);stroke-width:1}
+.pane{stroke:light-dark(#2f7fae,#7cc4f5);stroke-width:.8;stroke-dasharray:7 4}.rib{fill:#6a513d;opacity:.75}
 .sunw{stroke:var(--gold);stroke-width:1.7}.suns{stroke:var(--gold);stroke-width:1.7;stroke-dasharray:5 4}.sunt{font-size:11.5px;fill:light-dark(#7d5a0c,#e0b24a);letter-spacing:.04em}
 .grid{stroke:var(--rule);stroke-width:1}.tick.e,.tick.m{font-size:11px;fill:var(--soft);stroke:none;letter-spacing:.04em}.tick.m{text-anchor:middle}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.c3{fill:var(--c3)}.hit{fill:transparent}.col{outline:none;cursor:default}.col.on path{opacity:.8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:760px){body{font-size:17px}#view{height:68vh}#cap{max-width:none;right:18px;bottom:14px;font-size:14.5px}#map{top:70px;bottom:auto;width:86px}.bar nav{display:none}#title h1{letter-spacing:.14em}}
 </style></head><body>
-<header class="bar"><b>AANGAN HOUSE</b><nav><a href="#idea">Idea</a><a href="#plan-s">Plan</a><a href="#section-s">Section</a><a href="#sun">Sun</a><a href="#materials">Materials</a><a href="#specs">Figures</a></nav></header>
+<header class="bar"><b>AANGAN HOUSE</b><nav><a href="#idea">Idea</a><a href="#plan-s">Plan</a><a href="#section-s">Section</a><a href="#sun">Sun</a><a href="#away">Away</a><a href="#materials">Materials</a><a href="#specs">Figures</a></nav></header>
 <div id="view" role="img" aria-label="3D view of Aangan House"><div id="wait">Building the house</div>
 <div id="title"><h1>Aangan House</h1><p>A courtyard house under a Pennsylvania meadow. 1,000 sq ft, heated mostly by the sun.</p><button id="start">Walk through it</button></div>
 <div id="cap"></div><svg id="map" viewBox="-230 -560 460 730" aria-hidden="true"></svg><button id="big">Full screen</button><div id="fade"></div></div>
 <div class="ctl"><div class="in">
-<div class="row scroll"><div class="seg" id="modes"><button data-m="walk" aria-pressed="true">Walk through</button><button data-m="model" aria-pressed="false">Whole house</button></div></div>
+<div class="row scroll"><div class="seg" id="modes"><button data-m="walk" aria-pressed="true">Walk through</button><button data-m="model" aria-pressed="false">Whole house</button></div><button id="glassb" aria-pressed="false">Close the glass roof</button><button id="lockb" aria-pressed="false">Lock up</button></div>
 <div class="row scroll" id="walkrow"><button id="play" aria-pressed="false">Play the walk</button><span class="row" id="stops"></span></div>
 <div class="row scroll" id="modelrow" hidden><span class="row" id="views"><button data-v="212,24,150">South-west</button><button data-v="180,7,118">Front</button><button data-v="150,34,150">South-east</button><button data-v="180,89,170">From above</button><button data-v="18,32,150">From uphill</button></span><button id="roofb" aria-pressed="false">Take the roofs off</button><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div>
 <div class="row sunrow"><span class="row" id="seas"></span><label for="hour"><span id="hl">4:30 pm</span><input id="hour" type="range" min="7.5" max="17.25" step="0.25" value="16.5"></label></div>

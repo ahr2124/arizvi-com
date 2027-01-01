@@ -19,7 +19,7 @@ table{border-collapse:collapse;width:100%;font:400 14px/1.4 var(--sans);font-var
 th,td{text-align:right;padding:8px 0 5px 12px;border-bottom:1px solid var(--rule);font-weight:400}th:first-child{text-align:left;padding-left:0}
 #heattable tr:first-child th,thead th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .facts>div{border-top:1px solid var(--rule);padding:15px 0 13px}.facts b{font:300 clamp(28px,3vw,38px)/1 var(--sans);display:block}.facts b small{font-size:.5em;letter-spacing:.06em;margin-left:.25em}.facts>div>span{font-size:16px;color:var(--soft);display:block;margin-top:6px}
-.heat h3{margin:34px 0 10px}.note{font-size:15px;color:var(--soft);margin-top:18px}
+@media(min-width:561px){.gt td{white-space:nowrap}}@media(max-width:560px){.gt{font-size:12.5px}.gt th,.gt td{padding-left:7px}}.facts.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(18px,2.6vw,40px);margin-top:clamp(34px,4.5vw,60px)}.heat h3{margin:34px 0 10px}.note{font-size:15px;color:var(--soft);margin-top:18px}
 .mats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.8vw,40px)}.mats canvas{width:100%;aspect-ratio:3/2;display:block}
 .mats h3{margin:16px 0 6px}.mats p{font-size:16px;color:var(--soft)}
 .spec{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(28px,5vw,80px);margin:0}
@@ -27,11 +27,11 @@ th,td{text-align:right;padding:8px 0 5px 12px;border-bottom:1px solid var(--rule
 .spec dt{font:600 12px/2.1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}.spec dd{margin:0}
 footer{padding:34px max(5vw,18px) 60px;border-top:1px solid var(--rule);font:400 12.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
 .alt{background:var(--panel)}.alt .draw{background:var(--paper)}
-@media(max-width:880px){.intro,.heat,.three,.spec{grid-template-columns:1fr}.mats{grid-template-columns:repeat(2,1fr)}.spec div{grid-template-columns:7em 1fr}}
+@media(max-width:880px){.intro,.heat,.three,.spec{grid-template-columns:1fr}.facts.four{grid-template-columns:repeat(2,1fr)}.mats{grid-template-columns:repeat(2,1fr)}.spec div{grid-template-columns:7em 1fr}}
 </style>
 <section class="band" id="idea"><div class="in">
 <div class="intro">
-<p class="lede">Two low ranges of sandstone, oak and glass close a square court on a south-facing Pennsylvania slope. Every room is on one floor, and the meadow runs over the roofs.</p>
+<p class="lede">Two low ranges of sandstone, oak and glass close a square court on a south-facing Pennsylvania slope. Every room is on one floor, a glass roof rolls over the court, and the whole house locks behind one gate.</p>
 <div class="nums">
 <div class="num"><b>1,000<small>sq ft</small></b><span>Heated floor</span></div>
 <div class="num"><b>24<small>ft</small></b><span>Court, each way</span></div>
@@ -41,17 +41,17 @@ footer{padding:34px max(5vw,18px) 60px;border-top:1px solid var(--rule);font:400
 <div class="three" style="margin-top:clamp(44px,6vw,88px)">
 <div><h3>From Wright</h3><p>The Usonian house: one floor, one long room for living with a stone hearth at its centre, a red concrete floor scored on a 4 ft module, glass doors along the garden side and a thin eave that reaches 4 ft past the wall. The stonework follows Fallingwater: Pennsylvania sandstone laid in ledge courses.</p></div>
 <div><h3>From Kerala</h3><p>The nalukettu: rooms one deep around an open court. Aangan is the word for that court in Hindi and Urdu. Its floor is sunk 16 in to take the rain, oak posts stand at its edge, a copper chain carries roof water down to a stone basin and a swing hangs in the loggia.</p></div>
-<div><h3>From the hill</h3><p>A south slope at 41° north. The court is deep enough for the noon sun on the shortest day to clear the south roof and reach the foot of the glass across it. The roof over the north range lifts 3 ft for a band of high windows that carries the sun to its back wall. Earth covers the west, north and east walls and the roofs.</p></div>
+<div><h3>From the hill</h3><p>A south slope at 41° north. The court is deep enough for the noon sun on the shortest day to clear the south roof and reach the foot of the glass across it. The roof over the north range lifts 3 ft for a band of high windows that carries the sun to its back wall, and the step between the two roofs gives the glass over the court its fall. Earth covers the west, north and east walls and the roofs.</p></div>
 </div></div></section>
 
 <section class="band alt" id="plan-s"><div class="in"><div class="head"><span>01</span><h2>Plan</h2></div>
 <figure><div class="draw scroll"><svg id="plan" viewBox="-480 -650 960 895" role="img" aria-label="Floor plan of Aangan House"></svg></div>
-<figcaption>One floor. The south range is one room for living, dining and cooking. A glazed gallery runs up the east side of the court to the north range: study, bath and bedroom behind a sun gallery. Select a room to stand in it.</figcaption></figure>
+<figcaption>One floor. The south range is one room for living, dining and cooking. A glazed gallery runs up the east side of the court to the north range: study, bath and bedroom behind a sun gallery. Dashed blue lines mark the four leaves of the glass roof. Select a room to stand in it.</figcaption></figure>
 </div></section>
 
 <section class="band" id="section-s"><div class="in"><div class="head"><span>02</span><h2>Section</h2></div>
 <figure><div class="draw scroll"><svg id="section" viewBox="-340 -262 1170 356" role="img" aria-label="Section through the living room, the court and the bedroom"></svg></div>
-<figcaption>Section A-A through the living room, the court and the bedroom, looking east. Solid lines show the noon sun on 21 December: it passes under the south eave to the back of the living room, over the south roof to the foot of the north glass, and through the high windows to the back wall of the bedroom. Dashed lines show noon on 21 June, when the south eave and the vine stop it.</figcaption></figure>
+<figcaption>Section A-A through the living room, the court and the bedroom, looking east. Solid lines show the noon sun on 21 December: it passes under the south eave to the back of the living room, over the south roof to the foot of the north glass, and through the high windows to the back wall of the bedroom. Dashed lines show noon on 21 June, when the south eave and the vine stop it. The glass roof is drawn shut.</figcaption></figure>
 </div></section>
 
 <section class="band alt" id="sun"><div class="in"><div class="head"><span>03</span><h2>Sun and heat</h2></div>
@@ -59,10 +59,10 @@ footer{padding:34px max(5vw,18px) 60px;border-top:1px solid var(--rule);font:400
 <div><div class="card"><div class="legend"><span><i class="c3"></i>Masonry heater</span><span><i class="c2"></i>Sun through the glass</span><span><i class="c1"></i>People and appliances</span></div>
 <svg id="heat" viewBox="0 0 720 300" role="group" aria-label="Heat lost each month and where it comes from, in kilowatt hours"></svg><div id="heattip" hidden></div>
 <details><summary>Show the figures</summary><table id="heattable"></table></details></div>
-<p class="note">Each column is the heat the house loses in that month, split by what replaces it. Modelled month by month from the geometry on this page with Lewisburg climate normals, <span data-f="hdd">5,959</span> heating degree days.</p>
-<h3>Glass, 21 December</h3><table><thead><tr><th>Where</th><th>Glass</th><th>Direct sun</th><th>Gain a day</th></tr></thead><tbody id="glasstable"></tbody></table></div>
+<p class="note">Each column is the heat the house loses in that month, split by what replaces it. Modelled month by month from the geometry on this page with Lewisburg climate normals, <span data-f="hdd">5,959</span> heating degree days. The glass over the court is shut from November to March.</p>
+<h3>Glass, 21 December</h3><table class="gt"><thead><tr><th>Where</th><th>Glass</th><th>Direct sun</th><th>Gain, court open</th><th>Gain, court shut</th></tr></thead><tbody id="glasstable"></tbody></table></div>
 <div class="facts">
-<div><b><i data-f="heat">2,395</i><small>kWh a year</small></b><span>Heat the masonry heater supplies in a normal year: <span data-f="cords">0.44</span> cord of oak, or <span data-f="kbtu">8.2</span> kBtu per sq ft.</span></div>
+<div><b><i data-f="heat">2,395</i><small>kWh a year</small></b><span>Heat the masonry heater supplies in a normal year: <span data-f="cords">0.44</span> cord of oak, or <span data-f="kbtu">8.2</span> kBtu per sq ft. With the court open all winter it would be <span data-f="heatopen">2,898</span>.</span></div>
 <div><b><i data-f="solar">59</i><small>%</small></b><span>Of the heat lost from October to April is replaced by sun through the glass. People and appliances replace most of the rest.</span></div>
 <div><b><i data-f="peak">3.4</i><small>kW</small></b><span>Peak heating load at 7 °F outside and 68 °F inside.</span></div>
 <div><b><i data-f="sglass">413</i><small>sq ft</small></b><span>Of glass faces south, out of <span data-f="glass">795</span> sq ft in all. Triple glazed, U-0.13.</span></div>
@@ -70,17 +70,31 @@ footer{padding:34px max(5vw,18px) 60px;border-top:1px solid var(--rule);font:400
 </div></div>
 </div></section>
 
-<section class="band" id="materials"><div class="in"><div class="head"><span>04</span><h2>Materials</h2></div>
+<section class="band" id="away"><div class="in"><div class="head"><span>04</span><h2>Lock and leave</h2></div>
+<div class="three">
+<div><h3>Three things close</h3><p>The glass rolls over the court and bolts from inside. The oak screens draw across the south front and the kitchen window, and the gate locks behind you on the same key. Every other door is behind one of the three. The slats tilt to the December noon sun, so the shut house still takes in some of it, and they hide the rooms from the slope below.</p></div>
+<div><h3>One switch</h3><p>A cabinet inside the gate holds the away switch. It shuts the water main and drains the pipes downhill, turns off every circuit but the floor heat, the alarms, the fresh-air fan and a dehumidifier, and holds the rooms at 45 °F. The floor tube carries antifreeze and has a 2 kW electric element, for when nobody is there to light the fire.</p></div>
+<div><h3>Weather</h3><p>The glass keeps leaves and snow out of the court. Two floor drains and an overflow 7 in below the rooms run to daylight with no pump. Rain from the glass goes down the chain to the basin and waters the fig. In summer the copper flaps at both ends of the glass stand open and canvas runs under it, which keeps the shut court to about <span data-f="julcourt">80</span> °F in July.</p></div>
+</div>
+<div class="facts four">
+<div><b><i data-f="emptyj">41</i><small>°F</small></b><span>Average in the rooms in January, locked up with no heat at all. Outside it is <span data-f="outj">27</span>.</span></div>
+<div><b><i data-f="holdk">190</i><small>kWh</small></b><span>Electricity to hold 45 °F through an average January, or <span data-f="holdcold">340</span> in one with a week at 5 °F.</span></div>
+<div><b><i data-f="emptycold">25</i><small>°F</small></b><span>Where the rooms would fall to in that week if the power failed. It is why the away switch drains the pipes.</span></div>
+<div><b><i data-f="courtj">48</i><small>°F</small></b><span>Average in the court in January with the glass shut and the house lived in.</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="materials"><div class="in"><div class="head"><span>05</span><h2>Materials</h2></div>
 <div class="mats">
 <div><canvas data-sw="stone" data-z=".42" width="480" height="320" style="background:#8f8674"></canvas><h3>Sandstone</h3><p>Pennsylvania sandstone in ledge courses. Walls are 2 ft thick, face stone on reinforced concrete. Outside, in the entry and at the hearth.</p></div>
-<div><canvas data-sw="oak" width="480" height="320" style="background:#94714f"></canvas><h3>White oak</h3><p>Posts 6 × 6 in and roof beams up to 8 × 16 in at 4 ft centres. Board ceilings that run out under the eaves. Board partitions in the north range.</p></div>
+<div><canvas data-sw="oak" width="480" height="320" style="background:#94714f"></canvas><h3>White oak</h3><p>Posts 6 × 6 in and roof beams up to 8 × 16 in at 4 ft centres. Board ceilings that run out under the eaves. Board partitions in the north range, and the slatted screens that close the south front.</p></div>
 <div><canvas data-sw="red" data-z=".9" width="480" height="320" style="background:#7c3626"></canvas><h3>Red concrete</h3><p>A 4 in floor slab coloured Cherokee red and scored at 4 ft, with heating tube cast in. It stores the sun that falls on it. On the verandah, loggia and north terrace it is broomed for grip.</p></div>
 <div><canvas data-sw="copper" width="480" height="320" style="background:#74503c"></canvas><h3>Copper</h3><p>Fascias and kerbs at every roof edge, the rain spout and its chain. It weathers from penny brown to green.</p></div>
 <div><canvas data-sw="plaster" width="480" height="320" style="background:#e6dccb"></canvas><h3>Lime plaster</h3><p>On the room side of the buried walls. Pale and matte, bonded to the concrete so the wall still stores heat.</p></div>
 <div><canvas data-sw="meadow" data-tint="#b39a6e" data-z=".7" width="480" height="320" style="background:#9c8562"></canvas><h3>Meadow</h3><p>Little bluestem and wildflowers on 8 in of soil over R-60 insulation. Copper in winter, green in June.</p></div>
 </div></div></section>
 
-<section class="band alt" id="specs"><div class="in"><div class="head"><span>05</span><h2>Figures</h2></div>
+<section class="band" id="specs"><div class="in"><div class="head"><span>06</span><h2>Figures</h2></div>
 <dl class="spec">
 <div><dt>Site</dt><dd>A south-facing slope of 15% in central Pennsylvania, 41° north.</dd></div>
 <div><dt>Size</dt><dd>1,000 sq ft heated. Footprint 40 × 56 ft. Court 24 × 24 ft.</dd></div>
@@ -91,11 +105,14 @@ footer{padding:34px max(5vw,18px) 60px;border-top:1px solid var(--rule);font:400
 <div><dt>Outside</dt><dd>Entry 64, verandah 96, loggia 144, court 384, north terrace 96, south terrace 480 sq ft.</dd></div>
 <div><dt>Structure</dt><dd>Reinforced concrete retaining walls and slabs. White oak posts and beams on the 4 ft module. Oak board roof decks.</dd></div>
 <div><dt>Envelope</dt><dd>Roofs R-60 under 8 in of soil. Buried walls R-32 outside the concrete. Slab R-28. Fresh air with 85% heat recovery.</dd></div>
+<div><dt>Glass roof</dt><dd>24 × 24 ft over the court, in four leaves of laminated double glass on 6 in steel ribs, falling 3 ft to the south. They roll on level rails with a hand crank and park over the two side roofs. Sized for 35 lb of snow per sq ft.</dd></div>
 <div><dt>Glass</dt><dd><span data-f="glass">795</span> sq ft, tempered and triple glazed in oak frames. Six bays face south in each range, with high windows above them in the north range.</dd></div>
-<div><dt>Heat</dt><dd>The sun, a masonry heater in the hearth and tube in the floor slab. Heat loss <span data-f="ua">190</span> Btu/h per °F.</dd></div>
-<div><dt>Rain</dt><dd>The roofs round the court drain down a copper chain to a stone basin on the court step. A floor drain takes the rain that falls in the court.</dd></div>
-<div><dt>Edges</dt><dd>Bronze guards 42 in high along every roof edge and wall top with a drop below it. Two 8 in steps lead down to the court floor on all four sides.</dd></div>
+<div><dt>Heat</dt><dd>The sun, a masonry heater in the hearth and tube in the floor slab, with an electric element for when the house is empty. Heat loss <span data-f="ua">190</span> Btu/h per °F.</dd></div>
+<div><dt>Rain</dt><dd>The glass and the roofs round it drain down a copper chain to a stone basin that waters the fig. Two floor drains and an overflow run downhill to daylight.</dd></div>
+<div><dt>Edges</dt><dd>Bronze guards 42 in high along every roof edge and wall top with a drop below it, and in one ring round the glass roof. Two 8 in steps lead down to the court floor on all four sides.</dd></div>
 <div><dt>Chimney</dt><dd>7 ft 6 in above the meadow roof, with a spark screen. The roof timber stands 2 in clear of the stone behind a sheet-metal fireblock.</dd></div>
-<div><dt>Air</dt><dd>Outside air ducted to the heater. A radon vent under the slab. Smoke and carbon monoxide alarms.</dd></div>
+<div><dt>Air</dt><dd>Outside air ducted to the heater and the fresh-air unit, never drawn from the court. A radon vent under the slab.</dd></div>
+<div><dt>Locks</dt><dd>One key for the oak gate and the oak screens. The gate has a thumb-turn inside, and the glass roof bolts from the court.</dd></div>
+<div><dt>Ways out</dt><dd>Two from the bedroom: the loggia and the gate, or the gallery and the south doors. The screens block those doors, so they stay folded while anyone is home. Linked smoke and carbon monoxide alarms, and sprinklers, because the covered court is no longer open air.</dd></div>
 </dl></div></section>
 <footer><span>Aangan House</span><span>A concept for a hillside in central Pennsylvania</span></footer>

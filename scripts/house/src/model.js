@@ -4,7 +4,7 @@ const HOUSE=(()=>{
 // CT, CO: court floor and the step round it. C1, T1, H1: ceiling, roof and beam soffit of the south range and the two links.
 // C2, T2, H2: the same for the north range, 3 ft higher, so a band of high windows takes the winter sun over the south roof
 const CT=-4/3,CO=CT/2,C1=9,C2=12,T1=11,T2=14,H1=8,H2=11,GH=7.67,GH2=10.67,CH=T1+7.5;
-const E=[],G=[],P=[],C=[],Q=[],LEAF=[],LAMPS=[],RAIL=[];
+const E=[],G=[],P=[],C=[],Q=[],LEAF=[],LAMPS=[],RAIL=[],S4=[],MOV=[];
 const b=(x0,x1,y0,y1,z0,z1,m,g,o)=>{const e=Object.assign({x0,x1,y0,y1,z0,z1,m,g:g||'shell'},o);E.push(e);return e};
 const S='stone',O='oak';
 const wall=(x0,x1,y0,y1,z0,z1,g,k)=>b(x0,x1,y0,y1,z0,z1,S,g||'shell',{k:k||'wall'});
@@ -36,7 +36,7 @@ b(-18,-14,-2,16,-1.5,0,'flag','shell',{k:'floor'});
 b(-20,20,-14,-2,-1.5,0,'flag','ext',{k:'floor'});b(-12,12,-2,0,-1.5,0,'flag','ext',{k:'floor'});
 b(-20,21,-15,-14,-6,1.33,S,'ext',{k:'low'});b(20,21,-14,-2,-6,1.33,S,'ext',{k:'low'});b(-21,-20,-15,-9,-6,1.33,S,'ext',{k:'low'});
 b(-21.2,-20,-9,-2,-4,-.42,'flag','ext',{k:'step'});b(-22.4,-21.2,-9,-2,-4,-.84,'flag','ext',{k:'step'});
-// the sunk court: a flagged floor 16 in below the rooms, open to the sky, with one stone step all round it
+// the sunk court: a flagged floor 16 in below the rooms, with one stone step all round it. A sliding glass roof covers it
 b(-12,12,20,21,-3.4,CO,'sand','court',{k:'step'});b(-12,12,35,36,-3.4,CO,'sand','court',{k:'step'});
 b(-12,-11,21,35,-3.4,CO,'sand','court',{k:'step'});b(11,12,21,35,-3.4,CO,'sand','court',{k:'step'});
 b(-11,11,21,35,-3.4,CT,'flag','court',{k:'floor'});
@@ -44,7 +44,9 @@ b(-11,11,21,35,-3.4,CT,'flag','court',{k:'floor'});
 [[-4.375,-3.625,20,20.375],[3.625,4.375,20,20.375],[-12,-11.625,20,20.375],[-12,-11.625,27.625,28.375],[-12,-11.625,35.625,36],[11.667,12,20,20.333],[11.667,12,35.667,36],[-4.29,-3.71,35.71,36],[3.71,4.29,35.71,36]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
 [24,28,32].forEach(y=>b(11.667,12,y-.333,y+.333,CO,0,'sand','court'));
 // the court tree, planted in the floor
-b(4.5,7.5,27.5,30.5,CT,CT+.03,'soil','court',{nc:1});Q.push({k:'tree',x:6,y:29,z:CT,h:17});
+b(4.5,7.5,27.5,30.5,CT,CT+.03,'soil','court',{nc:1});Q.push({k:'tree',x:6,y:29,z:CT,h:11.5});
+// two floor drains in opposite corners and an overflow in the edge of the loggia slab, 7 in below the room floors
+[[-10.5,21.5],[9.5,33.5]].forEach(([x,y])=>b(x,x+1,y,y+1,CT,CT+.02,'bronze','court',{nc:1,k:'drain'}));b(-12,-11.97,30,31.5,-.6,-.3,'bronze','court',{nc:1,k:'drain'});
 wall(12,12.5,16,40,-3.4,-.7,'court','base');
 
 // ---- oak posts, plates
@@ -77,25 +79,70 @@ Q.push({k:'vine',x0:-12,x1:12,y0:36,y1:39.75,z:H1-.08});
 for(const s of[-1,1])[24,28,32].forEach(y=>P.push({ax:'y',lo:y-.25,hi:y+.25,poly:[[s*12,H1],[s*10,H1+.62],[s*10,C1],[s*12,C1]],m:O,g:'roof',uvr:1}));
 
 // ---- roofs: thick meadow slabs over the rooms, thin copper-edged eaves beyond
-const slab=(x0,x1,y0,y1,c,t)=>{b(x0,x1,y0,y1,c,t,'copper','roof',{k:'roof',mb:'boards',mt:'soil'});Q.push({k:'meadow',x0,x1,y0,y1,z:t+.03})};
-slab(-20,20,0,16,C1,T1);slab(-20,-12,16,40,C1,T1);slab(12,20,16,40,C1,T1);slab(-20,20,40,54,C2,T2);
+const slab=(x0,x1,y0,y1,c,t,low)=>{b(x0,x1,y0,y1,c,t,'copper','roof',{k:'roof',mb:'boards',mt:'soil'});Q.push({k:'meadow',x0,x1,y0,y1,z:t+.03,low})};
+slab(-20,20,0,16,C1,T1);slab(-20,-12,16,40,C1,T1,1);slab(12,20,16,40,C1,T1,1);slab(-20,20,40,54,C2,T2);
 const eave=(x0,x1,y0,y1,c)=>b(x0,x1,y0,y1,c,c+.24,'copper','roof',{k:'eave',mb:'boards'});
 eave(-20.5,20.5,-4,0,C1);eave(-12,12,16,20.3,C1);eave(-12,-10,20.3,35.7,C1);eave(10,12,20.3,35.7,C1);eave(-12,12,38,40,C2);
 const kerb=(x0,x1,y0,y1,t)=>b(x0,x1,y0,y1,t-.2,t+.3,'copper','roof',{k:'kerb'});
-kerb(-20,20,0,.3,T1);kerb(-12,12,15.7,16,T1);kerb(-12.3,-12,16,40,T1);kerb(12,12.3,16,40,T1);
-kerb(-20,20,40,40.3,T2);kerb(-20,-19.7,40.3,48,T2);kerb(19.7,20,40.3,48,T2);
+kerb(-20,20,0,.3,T1);kerb(-12.3,-12,16,40,T1);kerb(12,12.3,16,40,T1);
+kerb(-19,19,15.25,16,T1);kerb(-20,20,40,40.75,T2);kerb(-20,-19.7,40.75,48,T2);kerb(19.7,20,40.75,48,T2);
 // copper upstand where the link roofs meet the higher roof
 for(const s of[-1,1])b(s<0?-20:12,s<0?-12:20,39.8,40,T1-.2,C2,'copper','roof',{k:'kerb'});
 // bronze guards, 42 in, along every roof edge and wall top with a drop below it
 const rl=(a,c,g,h)=>RAIL.push({a,b:c,g:g||'roof',h});
-rl([-20,.15,T1+.3],[20,.15,T1+.3]);rl([-12.15,15.85,T1+.3],[12.15,15.85,T1+.3]);
-for(const s of[-1,1])rl([s*12.15,15.85,T1+.3],[s*12.15,39.7,T1+.3]);
-rl([-19.85,40.15,T2+.3],[19.85,40.15,T2+.3]);
+rl([-20,.15,T1+.3],[20,.15,T1+.3]);
+// one ring round the glass roof and the two link roofs it parks over
+rl([-19.85,14.5,T1],[19.85,14.5,T1]);for(const s of[-1,1])rl([s*19.85,14.5,T1],[s*19.85,39.7,T1]);rl([-19.85,41.1,T2],[19.85,41.1,T2]);
 // returns: at the front they join the roof guard to the wing wall guards; at the back they follow the roof ends until the bank is level with the roof
-for(const s of[-1,1]){rl([s*20,-1,T1+.3],[s*20,.15,T1+.3]);rl([s*19.85,40.15,T2+.3],[s*19.85,46,T2+.3]);
+for(const s of[-1,1]){rl([s*20,-1,T1+.3],[s*20,.15,T1+.3]);rl([s*19.85,41.1,T2],[s*19.85,46.1,T2]);
  [11.25,8,4.75].forEach((t,i)=>rl([s*(20+8*i),-1,t],[s*(28+8*i),-1,t],'ext'))}
 // stone margin round the chimney
 b(-2.5,6.5,1,13,T1+.02,T1+.1,'flag','roof',{nc:1});
+// ---- glass roof over the court: four leaves on level rails, sloping 3 ft from the north roof down to the south roof
+// ZG: underside of the lower leaves. The outer leaf on each side is the lower one; the inner leaf runs UPZ above it. Both park over the link roof
+const SG=3/24.3,ZG=y=>T1+.6+(y-15.85)*SG,UPZ=.68,LW=6.25,RIB=.5;
+[[15.85,T1],[15.45,T1],[40.15,T2],[40.55,T2]].forEach(([y,t])=>b(-18.8,18.8,y-.083,y+.083,t+.3,t+.5,'bronze','roof',{k:'rail'}));
+// glazed cheeks close the wedge between each link roof and the underside of the glass
+for(const s of[-1,1]){const q=(y0,z0,y1,z1,y2,z2,y3,z3,w)=>P.push({ax:'x',lo:s*12.15-w,hi:s*12.15+w,poly:[[y0,z0],[y1,z1],[y2,z2],[y3,z3]],m:'bronze',g:'roof'});
+ const zt=y=>ZG(y)-.04;q(16,zt(16)-.14,39.8,zt(39.8)-.14,39.8,zt(39.8),16,zt(16),.06);q(16,T1+.3,39.8,T1+.3,39.8,T1+.38,16,T1+.38,.06);
+ [22,28,34,39.72].forEach(y=>q(y-.06,T1+.38,y+.06,T1+.38,y+.06,zt(y+.06)-.14,y-.06,zt(y-.06)-.14,.06));
+ S4.push({p:[[s*12.15,16,T1+.38],[s*12.15,39.8,T1+.38],[s*12.15,39.8,zt(39.8)-.1],[s*12.15,16,zt(16)-.1]],m:'glass',g:'roof'})}
+// the leaves, drawn shut. d: how far each one slides to open
+for(const s of[-1,1])for(const up of[0,1]){const m={n:'glass',s,up,g:'roof',ao:.9,E:[],P:[],S4:[],C:[],d:up?12.4:6.32},u=up*UPZ,x0=up?.02:6.1,X=v=>s*(x0+v),y0=up?15.3:15.6,y1=up?40.7:40.4;
+ const R=(a,c,ya,yb,za,zb,mt,o)=>m.E.push(Object.assign({x0:Math.min(X(a),X(c)),x1:Math.max(X(a),X(c)),y0:ya,y1:yb,z0:za,z1:zb,m:mt||'bronze',g:'roof'},o));
+ [0,3,LW-.25].forEach(v=>m.P.push({ax:'x',lo:Math.min(X(v),X(v+.25)),hi:Math.max(X(v),X(v+.25)),poly:[[y0,ZG(y0)+u],[y1,ZG(y1)+u],[y1,ZG(y1)+u+RIB],[y0,ZG(y0)+u+RIB]],m:'bronze',g:'roof',rib:1}));
+ [[15.95,16.13],[39.87,40.05]].forEach(([a,c])=>R(.25,LW-.25,a,c,ZG(a)+u-(up?0:.05),ZG(a)+u+.33));
+ // wheels: the lower leaf on the near rails, the upper leaf on legs to the far rails
+ [[up?15.45:15.85,T1],[up?40.55:40.15,T2]].forEach(([y,t])=>[.7,LW-.95].forEach(v=>{R(v,v+.24,y-.05,y+.05,t+.5,t+.74,'dark');if(up)R(v+.02,v+.22,y-.05,y+.05,t+.74,ZG(y)+u+.1)}));
+ // hinged copper flaps under both ends, opened for summer air
+ R(0,LW,up?15.28:15.62,up?15.32:15.66,T1+.32,ZG(up?15.3:15.64)+u+.02,'copper');R(0,LW,up?40.68:40.34,up?40.72:40.38,T2+.32,ZG(up?40.7:40.36)+u+.02,'copper');
+ // canvas blinds, rolled up between the ribs at the high end
+ [[.3,2.95],[3.3,5.95]].forEach(([a,c])=>R(a,c,39.4,39.65,ZG(39.5)+u+.1,ZG(39.5)+u+.35,'linen',{nc:1}));
+ m.S4.push({p:[[X(0),y0,ZG(y0)+u+RIB+.06],[X(LW),y0,ZG(y0)+u+RIB+.06],[X(LW),y1,ZG(y1)+u+RIB+.06],[X(0),y1,ZG(y1)+u+RIB+.06]],m:'glass',g:'roof'});
+ [[y0,y0+.12],[y1-.12,y1]].forEach(([a,c])=>m.P.push({ax:'x',lo:Math.min(X(0),X(LW)),hi:Math.max(X(0),X(LW)),poly:[[a,ZG(a)+u+RIB],[c,ZG(c)+u+RIB],[c,ZG(c)+u+RIB+.09],[a,ZG(a)+u+RIB+.09]],m:'bronze',g:'roof'}));
+ m.pose=k=>({x:s*m.d*(1-k),y:0,r:0});MOV.push(m)}
+
+// ---- oak screens on the south front: six leaves a side on a top track, folded flat against the stone ends
+// the slats tilt up to the south at the angle of the December noon sun, so it passes between them and a level view does not
+const SL=1.985,ST=.125,SX=11.97,SY=-.47,SH=7.7,tilt=ST*Math.tan(25.56*Math.PI/180),slat=(m,a,c,y0,y1,z0,z1)=>{for(let z=z0+.03;z<z1-.09;z+=.0792)m.P.push({ax:'x',lo:a,hi:c,poly:[[y0,z+tilt],[y1,z],[y1,z+.0277],[y0,z+tilt+.0277]],m:O,g:'ext'})};
+b(-12,12,-.56,-.26,7.78,8,'bronze','shell',{k:'track'});b(-12,12,-.56,-.3,0,.012,'bronze','ext',{nc:1});
+for(const s of[-1,1])for(let j=0;j<6;j++){const m={n:'screen',s,j,g:'ext',ao:.45,E:[],P:[],S4:[],C:[]},odd=j%2,x0=s<0?0:-SL,x1=s<0?SL:0,y0=odd?-ST:0,y1=odd?0:ST,B=(a,c,z0,z1,mt)=>m.E.push({x0:a,x1:c,y0,y1,z0,z1,m:mt||O,g:'ext'});
+ B(x0+.01,x0+.16,.04,SH);B(x1-.16,x1-.01,.04,SH);B(x0+.16,x1-.16,.04,.3);B(x0+.16,x1-.16,SH-.25,SH);B(x0+.16,x1-.16,3.75,3.95);slat(m,x0+.16,x1-.16,y0,y1,.3,3.75);slat(m,x0+.16,x1-.16,y0,y1,3.95,SH-.25);
+ if(j==5)m.E.push({x0:s<0?x1-.14:x0+.02,x1:s<0?x1-.02:x0+.14,y0:y0-.03,y1:y1+.03,z0:3.2,z1:3.9,m:'bronze',g:'ext'});
+ m.pose=k=>{const t=(1-k)*Math.PI/2*.995,c=Math.cos(t),n=Math.sin(t),q=Math.floor(j/2)*(2*SL*c+2*ST*n)+(odd?SL*c+ST*n:0);return{x:s*(SX-q),y:SY+(odd?-SL*n+ST*c:0),r:s*(odd?-t:t)}};MOV.push(m)}
+// one sliding screen of the same slats for the kitchen window, on a track along the stone
+b(12.5,22.2,-2.17,-2,6.66,6.82,'bronze','ext',{k:'track'});
+{const m={n:'kitchen',s:1,g:'ext',ao:.6,E:[],P:[],S4:[],C:[]},B=(a,c,z0,z1)=>m.E.push({x0:a,x1:c,y0:-2.155,y1:-2.03,z0,z1,m:O,g:'ext'});B(12.65,12.8,3.38,6.64);B(17.2,17.35,3.38,6.64);B(12.8,17.2,3.38,3.58);B(12.8,17.2,6.44,6.64);B(14.92,15.08,3.58,6.44);slat(m,12.8,14.92,-2.155,-2.03,3.58,6.44);slat(m,15.08,17.2,-2.155,-2.03,3.58,6.44);m.pose=k=>({x:4.75*(1-k),y:0,r:0});MOV.push(m)}
+
+// ---- the gate: an oak door across the entry slot, with a slatted vent over it. It is the one lock for the court and every room round it
+b(-18,-17.72,.85,1.15,0,C1,O,'shell',{k:'post'});b(-14.28,-14,.85,1.15,0,C1,O,'shell',{k:'post'});b(-17.72,-14.28,.85,1.15,7.67,7.95,O,'shell',{k:'head'});
+for(let z=8.02;z<8.95;z+=.12)P.push({ax:'x',lo:-17.72,hi:-14.28,poly:[[.9,z],[1.1,z+.09],[1.1,z+.12],[.9,z+.03]],m:O,g:'shell'});
+{const m={n:'gate',s:-1,g:'shell',ao:.3,E:[],P:[],S4:[],C:[]};m.E.push({x0:.01,x1:3.41,y0:-.125,y1:0,z0:.04,z1:7.64,m:'oakw',g:'shell'},{x0:3.1,x1:3.17,y0:-.25,y1:.125,z0:3,z1:4.4,m:'bronze',g:'shell'});m.pose=k=>({x:-17.71,y:1.06,r:(1-k)*Math.PI/2});MOV.push(m)}
+// parcel box in the stone outside the gate; the away cabinet inside it: water main, drain-down, heat and power on one switch
+b(-18,-17.97,-1.6,-.3,2.3,3.9,'bronze','shell',{nc:1});b(-17.97,-17.95,-1.35,-.55,3.45,3.55,'dark','shell',{nc:1});
+b(-18,-17.6,5.6,7.6,3.3,6,O,'shell',{k:'furn'});b(-17.6,-17.58,6.55,6.65,4.3,4.9,'bronze','shell',{nc:1});
+// copper gutter behind the low rail, a leader down the court side of the roof and a channel across the eave to the spout
+b(-12.5,12.5,14.9,15.25,T1,T1+.18,'copper','roof',{nc:1});b(8.85,9.15,16,16.22,C1+.24,T1,'copper','roof');b(8.85,9.15,16.22,20.2,C1+.24,C1+.34,'copper','roof',{nc:1});
 // rain spout and chain to a stone basin on the court step
 b(8.8,9.2,20.2,20.65,C1-.02,C1+.2,'copper','roof',{nc:1});C.push({x:9,y:20.5,r:.025,z0:CO+.58,z1:C1,m:'copper',g:'roof'});
 for(let z=CO+.75;z<C1-.2;z+=.42)C.push({x:9,y:20.5,r:.06,z0:z,z1:z+.15,m:'copper',g:'roof',n:6});
@@ -183,19 +230,21 @@ const ROOMS=[
 // ---- the walk. p: eye, t: target, v: points to pass through, z null = follow the ground
 const e=5.3;
 const STOPS=[
- {n:'Approach',c:'A path climbs the meadow toward a long sandstone wall. The house is a low line of glass under a deep eave, and the meadow carries over its roofs.',p:[-39,-40,null],t:[2,6,6.2],ev:1},
- {n:'South front',c:'Six bays of glass face due south across a stone terrace. The eave reaches 4 ft past the glass: winter sun passes under it and summer sun stops at its edge.',p:[-18.5,-8.5,e],t:[8,-.5,5.2],v:[[-38,-32,null],[-29,-13,null],[-24.5,-6.8,4.3]],ev:1},
- {n:'Entry',c:'The way in is a 4 ft slot between two stone walls, open to the court at its far end.',p:[-16,-4.5,e],t:[-16,16,5],v:[[-17.5,-6.5,e]],ev:1.15},
- {n:'Court',c:'The court is the centre of the house, and every room is on its level. Rain runs down a copper chain into a stone basin. The stone edge is a seat all the way round, and the tree shades it in summer.',p:[-9.4,19.5,e],t:[3,33,4.6],v:[[-16,4,e],[-16,14,e],[-14.2,17.5,e],[-11.8,18.2,e]],ev:1.05},
+ {n:'Approach',c:'A path climbs the meadow toward a long sandstone wall. The house is a low line of glass under a deep eave, and the meadow carries over its roofs.',p:[-39,-40,null],t:[2,6,6.2],ev:1,out:1},
+ {n:'South front',c:'Six bays of glass face due south across a stone terrace. The eave reaches 4 ft past the glass: winter sun passes under it and summer sun stops at its edge. Oak screens fold back against the stone at each end.',p:[-18.5,-8.5,e],t:[8,-.5,5.2],v:[[-38,-32,null],[-29,-13,null],[-24.5,-6.8,4.3]],ev:1,out:1},
+ {n:'Entry',c:'The way in is a 4 ft slot between two stone walls. One oak gate closes it, and with it the court and every room round the court.',p:[-16,-4.5,e],t:[-16,16,5],v:[[-17.5,-6.5,e]],ev:1.15,out:1},
+ {n:'Court',c:'The court is the centre of the house, and every room is on its level. Rain runs down a copper chain into a stone basin. The stone edge is a seat all the way round, and a small fig shades it in summer.',p:[-9.4,19.5,e],t:[3,33,4.6],v:[[-16,4,e],[-16,14,e],[-14.2,17.5,e],[-11.8,18.2,e]],ev:1.05},
  {n:'Living room',c:'One room runs the length of the south range. A sandstone hearth stands free in the middle of it, on a red concrete floor that stores the day\'s sun.',p:[-9,12.7,5.1],t:[.6,6.6,3.3],v:[[-3.4,18.2,e],[-2,16.4,e],[-2.2,13.3,e],[-5.5,13,5.1]],ev:1.55},
  {n:'Dining',c:'The table sits behind the hearth with the valley in front of it and the court behind. The kitchen is the east end of the same room.',p:[5.3,14.9,5.2],t:[10.4,3.4,3.3],v:[[-4.5,13,5.1],[0,12.7,5.1],[4.7,12.9,5.2]],ev:1.5},
  {n:'Gallery',c:'A glazed gallery runs the full length of the court to the north range, with the court on one side and a wall of books on the other.',p:[14.4,13.6,e],t:[14.5,34,4.7],v:[[9.5,12.6,5.2],[13.6,12.4,e]],ev:1.5},
  {n:'Sun gallery',c:'The roof lifts 3 ft over the north range for a band of high windows. On the shortest day the noon sun clears the south roof, crosses the court and reaches the back wall.',p:[12.8,42.8,e],t:[-5,41.5,6.5],v:[[14.6,21,e],[14.6,34,e],[14.6,40.6,e]],ev:1.4},
  {n:'Bedroom',c:'The bedroom takes the west end, with its own door to the loggia.',p:[-6.6,42,e],t:[-13.4,49.5,2.6],v:[[3,42,e],[-2.6,42,e]],ev:1.6},
  {n:'North terrace',c:'The north terrace faces south across the court under an oak frame strung with wires for a vine: bare to the winter sun, in leaf through the summer.',p:[-9.6,38.5,e],t:[4,24,1.2],v:[[-10.5,42,e],[-15.4,41.6,e],[-15.4,38.4,e],[-12.9,38.2,e]],ev:1.05},
- {n:'Roof meadow',c:'The roofs are meadow. From the hill behind, the court is a square opening in the grass with a tree in it.',p:[5,49.5,T2+5.4],t:[-2,-40,-6],cut:1,ev:1},
- {n:'From above',c:'One floor round a 24 ft square court. The roof over the north range stands 3 ft above the rest to catch the winter sun.',p:[-66,-70,74],t:[0,26,4],cut:1,ev:1}];
+ {n:'Glass roof',c:'A glass roof rolls in from both sides and meets in the middle. Shut, it keeps out rain, snow, leaves and people, and the court averages <span data-f="courtj">47</span> °F in January when it is 27 °F outside.',p:[-7.2,31.6,4],t:[3.2,17,10.6],v:[[-9.2,37.6,e],[-9,35.4,4.6],[-8.6,33.6,4]],ev:1.05,glass:1},
+ {n:'Roof meadow',c:'The roofs are meadow. From the hill behind, the glass over the court lies between them, sloping down to the south roof.',p:[7,45.2,T2+5.6],t:[-3,17,7],cut:1,ev:1,out:1,glass:1},
+ {n:'From above',c:'One floor round a 24 ft square court. Open, the glass parks over the two side roofs and the court has the whole sky.',p:[-43,-45,54],t:[0,23,3],cut:1,ev:1,out:1},
+ {n:'Locked up',c:'Three things close: the glass roof, the oak screens and the gate. The away switch shuts off the water, drains the pipes and holds the rooms at 45 °F.',p:[-25,-15.5,5.2],t:[3,4,5],cut:1,ev:1,out:1,glass:1,lock:1}];
 
-return{CT,C1,C2,T1,T2,H1,H2,GH,GH2,CH,E,G,P,C,Q,LEAF,LAMPS,RAIL,ROOMS,STOPS,T,nat,VOID,PATH,sm};
+return{CT,C1,C2,T1,T2,H1,H2,GH,GH2,CH,E,G,P,C,Q,S4,MOV,ZG,UPZ,RIB,LEAF,LAMPS,RAIL,ROOMS,STOPS,T,nat,VOID,PATH,sm};
 })();
 if(typeof module!='undefined')module.exports=HOUSE;

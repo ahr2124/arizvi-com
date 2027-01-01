@@ -18,6 +18,7 @@ const box=e=>{const{x0,x1,y0,y1,z0,z1,g}=e,f=e.f||{},m=k=>f[k]||(k=='z1'&&e.mt)|
  quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],m('y0'),g,o);quad([x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],m('y1'),g,o);
  quad([x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],m('x0'),g,o);quad([x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],m('x1'),g,o)};
 H.E.forEach(box);
+(H.S4||[]).forEach(q=>quad(q.p[0],q.p[1],q.p[2],q.p[3],q.m,q.g,{nc:1}));
 H.P.forEach(p=>{const pt=(s,q)=>p.ax=='x'?[s,q[0],q[1]]:[q[0],s,q[1]],n=p.poly.length,c=[0,0];p.poly.forEach(q=>{c[0]+=q[0]/n;c[1]+=q[1]/n});
  const o={nc:p.nc,la:p.uvr?(p.ax=='x'?'y':'x'):0,ctr:pt((p.lo+p.hi)/2,c)};
  for(let i=0;i<n;i++){const q=p.poly[i],r=p.poly[(i+1)%n];quad(pt(p.lo,q),pt(p.hi,q),pt(p.hi,r),pt(p.lo,r),p.m,p.g,o)}
@@ -32,12 +33,12 @@ const glaze=g=>{const Pt=(s,off,z)=>g.ax=='y'?[s,g.at+off,z]:[g.at+off,s,z];
  const t=g.tr?.07:.13;fr(g.a,g.b,g.z1-t,g.z1);fr(g.a,g.b,g.z0,g.z0+t);fr(g.a,g.a+t,g.z0,g.z1);fr(g.b-t,g.b,g.z0,g.z1);
  const n=g.door||1,w=(g.b-g.a)/n;for(let i=1;i<n;i++)fr(g.a+w*i-t*.8,g.a+w*i+t*.8,g.z0,g.z1);
  if(g.door)fr(g.a,g.b,g.z0+3.1,g.z0+3.24,.06);pane()};
-H.G.forEach(glaze);H.LEAF.forEach(l=>glaze(Object.assign({door:1},l)));
+(H.G||[]).forEach(glaze);(H.LEAF||[]).forEach(l=>glaze(Object.assign({door:1},l)));
 (H.RAIL||[]).forEach(r=>{const dx=r.b[0]-r.a[0],dy=r.b[1]-r.a[1],l=Math.hypot(dx,dy),n=Math.max(1,Math.round(l/4)),z=r.a[2],ax=Math.abs(dx)>Math.abs(dy),t=.045,hh=r.h||3.5;
  for(let i=0;i<=n;i++){const x=r.a[0]+dx*i/n,y=r.a[1]+dy*i/n;box({x0:x-t,x1:x+t,y0:y-t,y1:y+t,z0:z,z1:z+hh,m:'bronze',g:r.g,nc:1})}
  const x0=Math.min(r.a[0],r.b[0]),x1=Math.max(r.a[0],r.b[0]),y0=Math.min(r.a[1],r.b[1]),y1=Math.max(r.a[1],r.b[1]);
  [[hh-.08,hh+.02,.05],[hh*.657,hh*.657+.04,.02],[hh*.343,hh*.343+.04,.02]].forEach(([a,b,w])=>box(ax?{x0,x1,y0:y0-w,y1:y1+w,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}:{x0:x0-w,x1:x1+w,y0,y1,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}))});
-H.Q.forEach(q=>{const z=q.z,r=(m,g)=>quad([q.x0,q.y0,z],[q.x1,q.y0,z],[q.x1,q.y1,z],[q.x0,q.y1,z],m,g,{nc:1});
+(H.Q||[]).forEach(q=>{const z=q.z,r=(m,g)=>quad([q.x0,q.y0,z],[q.x1,q.y0,z],[q.x1,q.y1,z],[q.x0,q.y1,z],m,g,{nc:1});
  if(q.k=='meadow')r('meadow','roof');if(q.k=='rug')r(q.v?'rug2':'rug','int')});
 return bat}
 if(typeof module!='undefined')module.exports=buildGeo;

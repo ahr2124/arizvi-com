@@ -4,6 +4,8 @@ const H=HOUSE,D=Math.PI/180,$=i=>document.getElementById(i),box=$('view'),cap=$(
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(innerWidth,innerHeight)<700;
 const ST=H.STOPS,sm=H.sm;
 let R,cam,sc,sun,hemi,sky,pm,envRT,meterC,meterN=0,season=0,dirty=true,mode='walk',cur=0,mv=null,play=false,hold=0,ox=0,oy=0,yaw=0,pit=0,pos=[0,0,0],lift=0,liftTo=0,started=false,expo=1,night=0,evNow=1;
+// glass roof (g) and lock-up (l): where they are and where they are going, 0 open to 1 shut; u: set by the buttons, f: set by the stop
+const sh={g:0,l:0,gt:0,lt:0,ug:0,ul:0,f:1},moving=[];
 const orb={az:212,el:24,dist:150},ORT=[0,24,5];
 const U={uOpen:{value:0}},Gr={},mats={},lamps=[],bounce=[],ridges=[];
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -13,10 +15,14 @@ for(const s of ST){if(s.p[2]==null)s.p[2]=H.T(s.p[0],s.p[1])+5.4;(s.v||[]).forEa
 // ---------- controls
 $('stops').innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${!i}">${s.n}</button>`).join('');
 $('seas').innerHTML=['21 December','Equinox','21 June'].map((s,i)=>`<button data-s="${i}" aria-pressed="${!i}">${s}</button>`).join('');
-const label=()=>{cap.innerHTML=`<b>${ST[cur].n}</b>${ST[cur].c}`;document.querySelectorAll('#stops [data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur))};
+const shutTo=()=>{const s=mode=='walk'?ST[cur]:{};sh.lt=sh.ul||(s.lock&&sh.f)?1:0;sh.gt=sh.ug||sh.lt||(s.glass&&sh.f)?1:0;
+ $('glassb').setAttribute('aria-pressed',!!sh.gt);$('glassb').textContent=sh.gt?'Open the glass roof':'Close the glass roof';$('lockb').setAttribute('aria-pressed',!!sh.lt);$('lockb').textContent=sh.lt?'Open up':'Lock up';dirty=true};
+$('glassb').onclick=()=>{const v=!sh.gt;sh.f=sh.lt&&!v?0:sh.f&&v;sh.ug=v?1:0;if(!v)sh.ul=0;begin();shutTo()};
+$('lockb').onclick=()=>{const v=!sh.lt;sh.f=0;sh.ul=v?1:0;if(!v)sh.ug=0;begin();shutTo()};
+const label=()=>{if(!ST[cur].out)sh.ul=0;sh.f=1;shutTo();cap.innerHTML=`<b>${ST[cur].n}</b>${ST[cur].c}`;window.HOUSE_FIG&&window.HOUSE_FIG(cap);document.querySelectorAll('#stops [data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cur))};
 const begin=()=>{if(started)return;started=true;box.classList.add('on')};
 const setPlay=v=>{play=v;hold=0;$('play').textContent=v?'Pause':'Play the walk';$('play').setAttribute('aria-pressed',v)};
-const setMode=m=>{mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));$('walkrow').hidden=m!='walk';$('modelrow').hidden=m!='model';box.classList.toggle('model',m=='model');meterN=8;if(m=='walk'){liftTo=0;$('roofb').setAttribute('aria-pressed',false)}setPlay(false);dirty=true};
+const setMode=m=>{mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));$('walkrow').hidden=m!='walk';$('modelrow').hidden=m!='model';box.classList.toggle('model',m=='model');meterN=8;if(m=='walk'){liftTo=0;$('roofb').setAttribute('aria-pressed',false)}setPlay(false);shutTo()};
 const jump=i=>{const f=$('fade');f.style.opacity=1;setTimeout(()=>{cur=i;mv=null;ox=oy=0;pos=ST[i].p.slice();[yaw,pit]=aim(ST[i]);label();dirty=true;meterN=8;f.style.opacity=0},still?0:240)};
 const go=i=>{const s=ST[i];if(s.cut||ST[cur].cut||still||i!==cur+1){jump(i);return}
  const pts=[ST[cur].p,...(s.v||[]),s.p].map(p=>new THREE.Vector3(...p)),cv=new THREE.CatmullRomCurve3(pts,false,'centripetal');
@@ -132,13 +138,16 @@ const build=()=>{
 
  // ----- the house: batches with baked skylight
  const b64=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
- for(const o of buildGeo(H).values()){const n=o.P.length/3,p=new Float32Array(n*3),nn=new Float32Array(n*3);
+ const batch=(o,sky)=>{const n=o.P.length/3,p=new Float32Array(n*3),nn=new Float32Array(n*3);
   for(let i=0;i<n;i++){p[i*3]=o.P[i*3];p[i*3+1]=o.P[i*3+2];p[i*3+2]=-o.P[i*3+1];nn[i*3]=o.N[i*3];nn[i*3+1]=o.N[i*3+2];nn[i*3+2]=-o.N[i*3+1]}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(o.U,2));g.setIndex(o.I);
-  const a=typeof AO!='undefined'&&AO[o.key];if(a){const a1=new THREE.BufferAttribute(b64(a[0]),1,true);g.setAttribute('ao',a1);g.setAttribute('ao2',a[1]?new THREE.BufferAttribute(b64(a[1]),1,true):a1)}
-  else if(mats[o.m]&&mats[o.m].onBeforeCompile==patch){const f=new THREE.BufferAttribute(new Uint8Array(n).fill(255),1,true);g.setAttribute('ao',f);g.setAttribute('ao2',f)}
+  const a=sky==null&&typeof AO!='undefined'&&AO[o.key];if(a){const a1=new THREE.BufferAttribute(b64(a[0]),1,true);g.setAttribute('ao',a1);g.setAttribute('ao2',a[1]?new THREE.BufferAttribute(b64(a[1]),1,true):a1)}
+  else if(mats[o.m]&&mats[o.m].onBeforeCompile==patch){const f=new THREE.BufferAttribute(new Uint8Array(n).fill(255*(sky||1)),1,true);g.setAttribute('ao',f);g.setAttribute('ao2',f)}
   if(o.m=='meadow')g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(n*3).fill(1),3));
-  const m=new THREE.Mesh(g,mats[o.m]||mats.oak);m.castShadow=!o.nc;m.receiveShadow=true;if(o.m=='glass')m.renderOrder=3;Gr[o.g].add(m)}
+  const m=new THREE.Mesh(g,mats[o.m]||mats.oak);m.castShadow=!o.nc;m.receiveShadow=true;if(o.m=='glass')m.renderOrder=3;return m};
+ for(const o of buildGeo(H).values())Gr[o.g].add(batch(o));
+ // parts that move: the four leaves of the glass roof, the oak screens and the gate
+ H.MOV.forEach(m=>{const g=new THREE.Group();for(const o of buildGeo(m).values())g.add(batch(o,m.ao));Gr[m.g].add(g);moving.push([m,g])});pose();
 
  // ----- land: a grid of the terrain function, fine near the house
  const lines=(crit,c)=>{const s=new Set(crit);for(let v=-66;v<=66;v+=2)s.add(v+c);for(let v=-192;v<=192;v+=8)s.add(v+c);for(let v=-672;v<=672;v+=32)s.add(v+c);for(let v=-2560;v<=2560;v+=160)s.add(v+c);for(let v=-9600;v<=9600;v+=800)s.add(v+c);return[...s].sort((a,b)=>a-b)};
@@ -179,7 +188,7 @@ const build=()=>{
   const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(Cl,3));tg.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));tg.setIndex(I);
   const tufts=(n,fn,grp)=>{const im=new THREE.InstancedMesh(tg,mats.tuft,n);let k=0;for(let i=0;i<n*4&&k<n;i++){const p=fn();if(!p)continue;o3.position.set(p[0],p[2]-.05,-p[1]);o3.rotation.set((rnd()-.5)*.3,rnd()*6.3,(rnd()-.5)*.3);const f=p[3]||1,hh=(1.5+rnd()*1.7)*f,ww=(1.6+rnd()*1.5)*(p[4]||1)*Math.min(1,.6+.4*f);o3.scale.set(ww,hh,ww);o3.updateMatrix();im.setMatrixAt(k,o3.matrix);col.setHSL(.075+rnd()*.045,.1+rnd()*.25,.5+rnd()*.3);im.setColorAt(k++,col)}im.count=k;im.receiveShadow=true;grp.add(im)};
   const MQ=H.Q.filter(q=>q.k=='meadow'),MA=MQ.map(q=>(q.x1-q.x0)*(q.y1-q.y0)),MT=MA.reduce((a,b)=>a+b,0);
-  const onRoof=()=>{let r=rnd()*MT,i=0;while(r>MA[i])r-=MA[i++];const q=MQ[i],x=q.x0+.4+rnd()*(q.x1-q.x0-.8),y=q.y0+.4+rnd()*(q.y1-q.y0-.8);if(x>-2.7&&x<6.7&&y>.8&&y<13.2)return null;return[x,y,q.z]};
+  const onRoof=()=>{let r=rnd()*MT,i=0;while(r>MA[i])r-=MA[i++];const q=MQ[i],x=q.x0+.4+rnd()*(q.x1-q.x0-.8),y=q.y0+.4+rnd()*(q.y1-q.y0-.8);if((x>-2.7&&x<6.7&&y>.8&&y<13.2)||(y>14.6&&y<16)||(y>40&&y<41.3))return null;return[x,y,q.z,q.low?.14+.012*(y-16):1]};
   const land=(x,y,r)=>{if(H.VOID(x,y)||(y>-2.3&&y<.3&&Math.abs(x)<56))return null;
    let dm=9;for(let i=0;i<H.PATH.length-1;i++){const p=H.PATH[i],q=H.PATH[i+1],vx=q[0]-p[0],vy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*vx+(y-p[1])*vy)/(vx*vx+vy*vy)));dm=Math.min(dm,Math.hypot(x-p[0]-vx*t,y-p[1]-vy*t))}if(dm<2.6)return null;
    const far=sm((r-50)/220),ed=1.02-sm((r-320)/100);return[x,y,H.T(x,y),(.3+.7*sm((dm-2.6)/9))*(1+far*.45)*ed,(1+far*1.9)*ed]};
@@ -187,7 +196,7 @@ const build=()=>{
   // a thicker stand beside the path, where the walk begins
   const onNear=()=>{const a=rnd()*6.283,d=48*Math.sqrt(rnd()),x=-31+Math.sin(a)*d,y=-38+Math.cos(a)*d;return land(x,y,Math.hypot(x,y-22))};
   tufts(small?5000:11000,onRoof,Gr.roof);tufts(small?22000:66000,onLand,Gr.site);tufts(small?5000:7000,onNear,Gr.site);
-  const flowers=(n,fn,grp)=>{const im=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.11,0),mats.flower,n);let k=0;for(let i=0;i<n*4&&k<n;i++){const p=fn();if(!p)continue;o3.position.set(p[0],p[2]+1.2+rnd()*1.1,-p[1]);o3.rotation.set(rnd(),rnd(),rnd());o3.scale.setScalar(.7+rnd());o3.updateMatrix();im.setMatrixAt(k,o3.matrix);col.setHSL(rnd()<.5?.13:.78,.55,.62+rnd()*.2);im.setColorAt(k++,col)}im.count=k;grp.add(im)};
+  const flowers=(n,fn,grp)=>{const im=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.11,0),mats.flower,n);let k=0;for(let i=0;i<n*4&&k<n;i++){const p=fn();if(!p||p[3]<.5&&grp==Gr.roof)continue;o3.position.set(p[0],p[2]+1.2+rnd()*1.1,-p[1]);o3.rotation.set(rnd(),rnd(),rnd());o3.scale.setScalar(.7+rnd());o3.updateMatrix();im.setMatrixAt(k,o3.matrix);col.setHSL(rnd()<.5?.13:.78,.55,.62+rnd()*.2);im.setColorAt(k++,col)}im.count=k;grp.add(im)};
   flowers(600,onRoof,Gr.roof);flowers(1500,onLand,Gr.site)}
  // trees: a branching frame, with crowns in leaf
  const treeGeo=(seed,depth,spread,low)=>{let q=seed;const r=()=>(q=(q*16807)%2147483647)/2147483647;const P=[],I=[],tips=[];
@@ -209,7 +218,7 @@ const build=()=>{
   const bm=new THREE.InstancedMesh(blob,mats.leaf,blobs.length);blobs.forEach(([x,y,z,s2],i)=>{o3.position.set(x,y,z);o3.rotation.set(rnd(),rnd()*6,rnd());o3.scale.set(s2*(.85+rnd()*.4),s2*(.7+rnd()*.3),s2*(.85+rnd()*.4));o3.updateMatrix();bm.setMatrixAt(i,o3.matrix);col.setHSL(.24+rnd()*.07,.25+rnd()*.3,.5+rnd()*.32);bm.setColorAt(i,col)});bm.userData.crown=1;bm.castShadow=true;Gr.site.add(bm);
   const cg=new THREE.ConeGeometry(1,1,7),cn=new THREE.InstancedMesh(cg,mats.pine,cones.length*6),ck=new THREE.InstancedMesh(new THREE.CylinderGeometry(.012,.02,1,5),mats.bark,cones.length);let ci=0;
   cones.forEach(([x,y,g,h],i)=>{o3.rotation.set(0,0,0);o3.position.set(x,g+h*.5,-y);o3.scale.setScalar(h);o3.updateMatrix();ck.setMatrixAt(i,o3.matrix);for(let j=0;j<6;j++){const f=j/6;o3.rotation.set((rnd()-.5)*.1,rnd()*6,(rnd()-.5)*.1);o3.position.set(x,g+h*(.3+f*.62),-y);const w=h*(.15-f*.11);o3.scale.set(w,h*.27,w);o3.updateMatrix();cn.setMatrixAt(ci++,o3.matrix)}});cn.castShadow=ck.castShadow=true;Gr.site.add(cn,ck)}
- // court tree: a multi-stem serviceberry
+ // court tree: a fig, kept under the glass
  H.Q.filter(q=>q.k=='tree').forEach(q=>{const g=treeGeo(97,4,1.25,1),m=new THREE.Mesh(g,M('cbark',{color:0x2e2a26,roughness:1},1));m.position.set(q.x,q.z,-q.y);m.scale.setScalar(q.h*1.35);m.castShadow=true;Gr.court.add(m);m.updateMatrix();
   const tips=g.userData.tips,lm=new THREE.InstancedMesh(new THREE.CircleGeometry(.22,5),mats.cleaf,700);for(let i=0;i<700;i++){const t=tips[Math.floor(rnd()*tips.length)].clone().applyMatrix4(m.matrix),rr=q.h*.2;o3.position.set(t.x+(rnd()-.5)*rr,t.y+(rnd()-.3)*rr*.9,t.z+(rnd()-.5)*rr);o3.rotation.set(rnd()*6,rnd()*6,0);o3.scale.setScalar(.7+rnd()*.9);o3.updateMatrix();lm.setMatrixAt(i,o3.matrix);col.setHSL(.08+rnd()*.05,.5,.5+rnd()*.25);lm.setColorAt(i,col)}lm.castShadow=true;Gr.court.add(lm)});
  // vine over the north terrace
@@ -249,7 +258,9 @@ const draw=()=>{const a=cam.aspect;
  const me=$('me');if(me){me.setAttribute('transform',`translate(${pos[0]*10},${-pos[1]*10}) rotate(${(yaw+ox)/D})`);me.style.display=mode=='walk'&&Math.abs(pos[0])<60&&pos[1]>-40&&pos[1]<70?'':'none'}};
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),ez=k=>k<.5?2*k*k:1-2*(1-k)*(1-k),ss=x=>x*x*(3-2*x);
 const setLift=()=>{const e=ss(lift);Gr.roof.visible=lift<1;Gr.roof.position.y=e*36;U.uOpen.value=Math.min(1,e*2.5);R.shadowMap.needsUpdate=true;dirty=true;meterN=6};
+const pose=()=>{const g=ss(sh.g),l=ss(sh.l);for(const[m,o]of moving){const p=m.pose(m.n=='glass'?g:l);o.position.set(p.x,0,-p.y);o.rotation.y=p.r}};
 const step=dt=>{
+ if(sh.g!=sh.gt||sh.l!=sh.lt){for(const[a,b,T]of[['g','gt',3],['l','lt',3.4]])if(sh[a]!=sh[b])sh[a]=still?sh[b]:sh[a]+Math.sign(sh[b]-sh[a])*Math.min(Math.abs(sh[b]-sh[a]),dt/T);pose();R.shadowMap.needsUpdate=true;dirty=true;meterN=Math.max(meterN,3)}
  if(lift!=liftTo){lift+=Math.sign(liftTo-lift)*Math.min(Math.abs(liftTo-lift),dt*1.4);if(still)lift=liftTo;setLift()}
  if(mode!='walk')return;
  if(mv){mv.k=Math.min(1,mv.k+dt/mv.T);const k=ez(mv.k),p=mv.cv.getPointAt(k);pos=[p.x,p.y,p.z];const[ty,tp]=aim(ST[mv.i]);meterN=Math.max(meterN,2);
@@ -260,9 +271,9 @@ const step=dt=>{
 let last=0,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)dirty=true}).observe(box);
 const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(seen){step(dt);if(dirty){dirty=false;draw()}}if(!window.__stop)requestAnimationFrame(loop)};
 try{if(!window.THREE)throw new Error('no three');cA=new THREE.Color();cB=new THREE.Color();build();cur=0;pos=ST[0].p.slice();[yaw,pit]=aim(ST[0]);label();setSeason(0);mkEnv();requestAnimationFrame(loop);
- const settle=()=>{meterN=8;for(let i=0;i<9&&(i<1||meterN>0);i++)draw()};
+ const settle=()=>{sh.g=sh.gt;sh.l=sh.lt;pose();R.shadowMap.needsUpdate=true;meterN=8;for(let i=0;i<9&&(i<1||meterN>0);i++)draw()};
  window.__t={shot(i){setMode('walk');cur=i;pos=ST[i].p.slice();[yaw,pit]=aim(ST[i]);ox=oy=0;label();settle()},path(i,k){cur=i-1;pos=ST[i-1].p.slice();[yaw,pit]=aim(ST[i-1]);go(i);if(mv){step(mv.T*k)}settle()},
-  season(s,h){$('hour').value=h;setSeason(s);mkEnv()},
+  season(s,h){$('hour').value=h;setSeason(s);mkEnv()},shut(g,l){sh.f=0;sh.ug=g;sh.ul=l;shutTo();sh.g=g;sh.l=l;pose();R.shadowMap.needsUpdate=true;settle()},part(g,l){sh.f=0;sh.g=sh.gt=g;sh.l=sh.lt=l;pose();R.shadowMap.needsUpdate=true;meterN=8;for(let i=0;i<9&&(i<1||meterN>0);i++)draw()},
   model(az,el,dist,lf){setMode('model');orb.az=az;orb.el=el;orb.dist=dist;lift=liftTo=lf||0;setLift();settle()},
   cam(p,t){mode='walk';pos=p;[yaw,pit]=aim({p,t});ox=oy=0;settle()},paths(){return ST.map((s,i)=>{if(!i||s.cut||ST[i-1].cut)return null;const cv=new THREE.CatmullRomCurve3([ST[i-1].p,...(s.v||[]),s.p].map(p=>new THREE.Vector3(...p)),false,'centripetal');return cv.getSpacedPoints(140).map(p=>[p.x,p.y,p.z])})}};
 }catch(e){console.error(e);const w=$('wait');if(w)w.textContent='This browser could not start the 3D view. The drawings below show the house.';box.classList.add('off')}
