@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { readdir, rm } from 'node:fs/promises';
+import { cp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,9 +36,36 @@ const siteOff = {
   },
 };
 
+// The 3-D model at /pbd/ is a page and about 140 locked files that only work as a set. GitHub Pages swaps files one by one
+// when it publishes, and its network then keeps what it has picked up, whatever ?v= says. On 1 Jan 2027 a visitor in that
+// minute got the new page with old files and the model did not open, and the browser kept the broken set for ten minutes, so
+// reloading did not help. So the build serves every version from a folder of its own, /pbd/<version>/, and writes into the
+// page where that is and which files it holds. public/pbd/ keeps its shape (index.html and a/), and so does the way the
+// model is published. a/ is served as well, for pages that were open before an update.
+const pbdVersions = {
+  name: 'pbd-versions',
+  hooks: {
+    'astro:build:done': async ({ dir, logger }) => {
+      const root = join(fileURLToPath(dir), 'pbd');
+      const page = join(root, 'index.html');
+      const html = await readFile(page, 'utf8').catch(() => '');
+      const version = html.match(/"v":"([0-9a-f]+)"/)?.[1];
+      const place = "let dir='/pbd/a/',list='';";
+      if (!version || html.split(place).length !== 2) {
+        logger.warn('/pbd/ has no version, or no place to write its folder, so it is served as it stands');
+        return;
+      }
+      const names = (await readdir(join(root, 'a'))).filter((n) => n.endsWith('.bin')).map((n) => n.slice(0, 8));
+      await cp(join(root, 'a'), join(root, version), { recursive: true });
+      await writeFile(page, html.replace(place, `let dir='/pbd/${version}/',list='${names.join(' ')}';`));
+      logger.info(`/pbd/${version}/ holds ${names.length} files`);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://arizvi.com',
-  integrations: [siteOff],
+  integrations: [siteOff, pbdVersions],
   redirects: {
     '/research/': '/projects/',
     '/publications/': '/projects/#publications',

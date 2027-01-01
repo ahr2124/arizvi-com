@@ -41,10 +41,24 @@ body.busy form{visibility:hidden}
 {
 const D={"salt":"vU+XZtK1YgTKAMRwL9I87Q==","it":600000,"iv":"RxRcuCosivzLKd+E","w":"61GADDM0qdl+Um20l9qlyFZY0p50RJWwXiBj8SXyQSQjmvRMj9pXkIVoNy21oMO7","v":"43810174"},KEY='pbd-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
 const ask=t=>{document.body.classList.remove('busy');$('sub').textContent='Private preview. Enter the password to open it.';if(t){$('msg').textContent=t;$('msg').className='err'}$('go').disabled=false;$('pw').focus()};
+// The build (astro.config.mjs) gives every version of the model a folder of its own and writes here where it is and what is in it, so the files of two versions never mix.
+let dir='/pbd/a/',list='';
+const later=s=>new Promise(r=>setTimeout(r,s*1e3)),say=t=>{const e=$('hint')||$('sub');if(e)e.textContent=t};
+// the version on the site now, past the browser's own copy of this page
+let asking;const newest=()=>asking||=(async()=>{try{const t=await(await fetch('/pbd/',{cache:'no-cache'})).text(),v=t.match(/"v":"(\w+)"/),d=t.match(/let dir='([^']+)',list='([^']*)'/);if(v){D.v=v[1];[dir,list]=d?d.slice(1):['/pbd/a/','']}}catch(e){}asking=null})();
+// One file. While an update is going up some can be missing for a minute or two: wait for them. If the update landed while the model was opening, start again with the new one; if the model was open already, the newest picture will do.
+const file=async(f,first)=>{for(let i=0;;i++){
+  const r=await fetch(dir+f+'.bin?v='+D.v,i?{cache:'reload'}:{});
+  if(r.status!==404||!list.includes(f.slice(0,8)))return r;
+  if(window.READY)return fetch('/pbd/a/'+f+'.bin?v='+D.v);
+  if(i>74)throw Object.assign(Error(f+' is still missing'),{keep:true});
+  say('An update is going up. The model will open by itself in a minute or two.');await later(4);
+  const v=D.v;await newest();if(D.v!==v&&!first){location.reload();return new Promise(()=>{})}}};
 async function start(raw){
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),mac=await crypto.subtle.importKey('raw',raw,{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const get=async n=>{const h=new Uint8Array(await crypto.subtle.sign('HMAC',mac,enc.encode(n))),f=[...h.slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join('');const r=await fetch('/pbd/a/'+f+'.bin?v='+D.v);if(!r.ok)throw Error(n+' '+r.status);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
+  const get=async n=>{const h=new Uint8Array(await crypto.subtle.sign('HMAC',mac,enc.encode(n))),f=[...h.slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join('');const r=await file(f,n==='index.html');if(!r.ok)throw Error(n+' '+r.status);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
   window.PBD={get,res:async n=>{const b=await get(n);return{blob:async()=>new Blob([b],{type:/\.webp$/.test(n)?'image/webp':''}),arrayBuffer:async()=>b,text:async()=>new TextDecoder().decode(b)}}};
+  const nav=performance.getEntriesByType('navigation')[0];if(!nav||!nav.transferSize)await newest();   // this page may be a copy the browser kept from before an update
   const page=(location.hash.slice(1).match(/^[a-z]+/)||['index'])[0];let html;
   try{html=new TextDecoder().decode(await get(page+'.html'))}catch(e){if(page==='index')throw e;html=new TextDecoder().decode(await get('index.html'))}
   document.open();document.write(html);document.close();addEventListener('hashchange',()=>location.reload())}
@@ -53,7 +67,7 @@ async function open_(pw){
   const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(D.iv)},kek,un(D.w)));try{localStorage.setItem(KEY,btoa(String.fromCharCode(...raw)))}catch(e){}return raw}
 $('gate').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('msg').className='';$('msg').textContent='Checking';let raw;try{raw=await open_($('pw').value)}catch(e){return ask('That password did not work.')}$('msg').textContent='Opening';start(raw).catch(()=>ask('The page did not load. Check your connection and try again.'))});
 let s=null;try{s=localStorage.getItem(KEY)}catch(e){}
-if(!window.crypto||!crypto.subtle)ask('This browser cannot open the page. Try the latest Chrome, Safari or Edge.');else if(s)start(un(s)).catch(()=>{try{localStorage.removeItem(KEY)}catch(e){}ask()});else ask();
+if(!window.crypto||!crypto.subtle)ask('This browser cannot open the page. Try the latest Chrome, Safari or Edge.');else if(s)start(un(s)).catch(e=>{if(e.keep||e instanceof TypeError)return ask('The page did not load. Check your connection and reload the page.');try{localStorage.removeItem(KEY)}catch(e){}ask()});else ask();
 }
 </script>
 </body>
