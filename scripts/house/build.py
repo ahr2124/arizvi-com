@@ -9,7 +9,7 @@ Writes ../../public/house/index.html (three.js and poster.jpg from the copies be
 (three.js from jsDelivr, the poster embedded). src/poster.jpg is a still of the opening view: it shows while the 3D
 view loads, stays if the view cannot start, and is the link preview image.
 """
-import os,subprocess,sys,base64
+import os,re,json,subprocess,sys,base64
 d=os.path.dirname(os.path.abspath(__file__))+'/';src=d+'src/';F=d+'node_modules/@fontsource/'
 if '--bake' in sys.argv or not os.path.exists(src+'ao.js'): print(subprocess.check_output(['node',d+'bake.js']).decode().strip())
 if '--energy' in sys.argv or not os.path.exists(src+'energy.js'): subprocess.check_output(['node',d+'energy.js'])
@@ -21,6 +21,9 @@ fonts=''.join([face('Josefin Sans',300,'normal','josefin-sans/files/josefin-sans
 t=open(src+'page.html').read().replace('<!--BODY-->',open(src+'body.html').read()).replace('/*FONTS*/',fonts)
 for k in('MODEL','GEO','AO','ENERGY','DRAW','SCENE'):
     t=t.replace('/*%s*/'%k,open(src+k.lower()+'.js').read())
+# the figures in the text come from the heat model, so the page reads right before (and without) its scripts
+E=open(src+'energy.js').read();fig=json.loads(E[E.index('{'):E.rindex('}')+1])['fig']
+t=re.sub(r'(data-f="(\w+)"[^>]*>)[^<]*(?=<)',lambda m:m[1]+fig[m[2]],t)
 os.makedirs(d+'out',exist_ok=True)
 poster=open(src+'poster.jpg','rb').read()
 open(d+'out/index.html','w').write(t.replace('<!--EXTRA-->\n','').replace('/*POSTER*/','data:image/jpeg;base64,'+base64.b64encode(poster).decode()))

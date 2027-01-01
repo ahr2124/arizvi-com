@@ -101,6 +101,10 @@ const solarUsed=sum(SEAS,m=>(rows[m].loss-rows[m].heat)*rows[m].solar/(rows[m].s
 const out={solarShare:Math.round(100*solarUsed/lossSeason),seasonLoss:lossSeason,hdd:Math.round(sum(HDD,x=>x)),ghi:GHI,tm:TM,rows,UA:Object.fromEntries(Object.entries(UA).map(([k,v])=>[k,+v.toFixed(1)])),UAt:+UAt.toFixed(0),glassA:Math.round(glassA),groups,
  heat,heatOpen,heatKbtuFt2:+(heat*3.412/AF).toFixed(1),heatKwhM2:+(heat/(AF*FT2)).toFixed(1),loss:tot('loss'),sunShare:Math.round(100*(1-heat/lossSeason)),peakW:Math.round(UAt*(TSET-7)/3.412),peakBtu:Math.round(UAt*(TSET-7)/100)*100,
  cords:+(heat/(24e6*.78/3412)).toFixed(2),tauH:Math.round(tau),spots:{terrace:spot(0,38,2.5),court:spot(0,34,H.CT+.2),southTerrace:spot(0,-8,.2)},away};
+// the figures in the page's text, as it shows them: build.py writes them into the HTML and src/draw.js fills in the captions
+const L=v=>typeof v=='number'?v.toLocaleString('en-CA'):v,south=groups.filter(g=>/south glass|high windows/.test(g.name));
+out.fig=Object.fromEntries(Object.entries({heat:out.heat,kbtu:out.heatKbtuFt2,share:out.sunShare,solar:out.solarShare,peak:(out.peakW/1000).toFixed(1),btu:out.peakBtu,cords:out.cords,hdd:out.hdd,glass:out.glassA,ua:out.UAt,kwhm2:out.heatKwhM2,
+ sglass:sum(south,g=>g.area),sun1:groups[0].sunDec,high:groups.find(g=>/high windows/.test(g.name)).sunDec,ter:out.spots.terrace,heatopen:out.heatOpen,...away}).map(([k,v])=>[k,String(L(v))]));
 fs.writeFileSync(__dirname+'/src/energy.js','const ENERGY='+JSON.stringify(out)+';\n');
 console.log('heater',heat,'kWh/yr (court open all winter',heatOpen+')','share',out.sunShare,'solar',out.solarShare,'UA',out.UAt,'court glass',UAC.toFixed(0),'court loses',COURT.out.toFixed(0));
 console.log('December kWh/day: open',OPEN[11].total.toFixed(1),'shut',SHUT[11].total.toFixed(1),'locked up',AWAY[11].total.toFixed(1),'| January: open',OPEN[0].total.toFixed(1),'shut',SHUT[0].total.toFixed(1),'locked up',AWAY[0].total.toFixed(1),'court',SHUT[0].court.toFixed(0));

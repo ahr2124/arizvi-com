@@ -100,8 +100,7 @@ if(ch&&EN){const W=720,Hh=300,m={l:52,r:12,t:16,b:30},pw=W-m.l-m.r,ph=Hh-m.t-m.b
  const tb=$('heattable');if(tb){const tr=(cells,h)=>{const r=document.createElement('tr');cells.forEach((c,i)=>{const d=document.createElement(h||!i?'th':'td');d.textContent=c;r.appendChild(d)});tb.appendChild(r)};tr(['Month','Heat lost','Sun','Household','Heater'],1);
   rows.forEach((r,i)=>{const used=r.loss-r.heat,gs=r.solar+r.internal,su=gs?Math.round(used*r.solar/gs):0;tr([MN[i],r.loss,su,used-su,r.heat].map((v,k)=>k?v.toLocaleString('en-CA'):v))})}}
 // figures in the text
-window.HOUSE_FIG=box=>{if(EN)box.querySelectorAll('[data-f]').forEach(e=>{const k=e.dataset.f,v={heat:EN.heat.toLocaleString('en-CA'),kbtu:EN.heatKbtuFt2,share:EN.sunShare,solar:EN.solarShare,peak:(EN.peakW/1000).toFixed(1),btu:EN.peakBtu.toLocaleString('en-CA'),cords:EN.cords,hdd:EN.hdd.toLocaleString('en-CA'),glass:EN.glassA,ua:EN.UAt,kwhm2:EN.heatKwhM2,
- sglass:EN.groups.filter(g=>/south glass|high windows/.test(g.name)).reduce((s,g)=>s+g.area,0),sun1:EN.groups[0].sunDec,high:EN.groups.find(g=>/high windows/.test(g.name)).sunDec,ter:EN.spots.terrace,heatopen:EN.heatOpen,...EN.away}[k];if(v!=null)e.textContent=typeof v=='number'?v.toLocaleString('en-CA'):v})};window.HOUSE_FIG(document);
+window.HOUSE_FIG=box=>{if(EN)box.querySelectorAll('[data-f]').forEach(e=>{const v=EN.fig[e.dataset.f];if(v!=null)e.textContent=v})};window.HOUSE_FIG(document);
 document.querySelectorAll('.draw.scroll').forEach(d=>{d.scrollLeft=(d.scrollWidth-d.clientWidth)/2});
 const gt=$('glasstable');if(gt&&EN){EN.groups.forEach(q=>{const r=document.createElement('tr');[q.name,q.area+' sq ft',q.sunDec+' h',q.dec+' kWh',q.decShut+' kWh'].forEach((c,i)=>{const d=document.createElement(i?'td':'th');d.textContent=c;r.appendChild(d)});gt.appendChild(r)})}
 }

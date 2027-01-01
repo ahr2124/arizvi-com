@@ -69,7 +69,7 @@ const beam=(x0,x1,y0,y1,z)=>b(x0,x1,y0,y1,z,z+1,O,'roof',{k:'beam',uvr:1});
 beam(-18,18,19.75,20.25,H1);beam(12.33,18,15.75,16.25,H1);beam(-12.25,-11.75,16,40,H1);
 [28,40].forEach(y=>{beam(-18,-12.25,y-.25,y+.25,H1);beam(12.33,18,y-.25,y+.25,H1)});
 // the north range, 3 ft higher: beams from the glass to a ledger on the back wall, tapered tips under the eave
-[-16,-12,-8,-4,0,4,8,12,16].forEach(x=>{beam(x-.25,x+.25,40,52,H2);if(Math.abs(x)<13)P.push({ax:'x',lo:x-.25,hi:x+.25,poly:[[38,H2+.62],[40,H2],[40,C2],[38,C2]],m:O,g:'roof',uvr:1})});
+[-16,-12,-8,-4,0,4,8,12,16].forEach(x=>{beam(x-.25,x+.25,40,52,H2);if(Math.abs(x)<11)P.push({ax:'x',lo:x-.25,hi:x+.25,poly:[[38,H2+.62],[40,H2],[40,C2],[38,C2]],m:O,g:'roof',uvr:1})});
 beam(-18,-12.25,39.75,40.25,H2);beam(12.25,18,39.75,40.25,H2);b(-17.9,17.9,51.5,52,H2,C2,O,'roof',{k:'beam',uvr:1});
 b(12.25,18,39.83,40.17,C1,H2,'oakw','roof',{k:'head'});
 // vine frame over the north terrace: a rail on two slender posts, tied back to the plate of the glass wall, wires between
@@ -92,9 +92,9 @@ for(const s of[-1,1])b(s<0?-20:12,s<0?-12:20,39.8,40,T1-.2,C2,'copper','roof',{k
 const rl=(a,c,g,h)=>RAIL.push({a,b:c,g:g||'roof',h});
 rl([-20,.15,T1+.3],[20,.15,T1+.3]);
 // one ring round the glass roof and the two link roofs it parks over
-rl([-19.85,14.5,T1],[19.85,14.5,T1]);for(const s of[-1,1])rl([s*19.85,14.5,T1],[s*19.85,39.7,T1]);rl([-19.85,41.1,T2],[19.85,41.1,T2]);
-// returns: at the front they join the roof guard to the wing wall guards; at the back they follow the roof ends until the bank is level with the roof
-for(const s of[-1,1]){rl([s*20,-1,T1+.3],[s*20,.15,T1+.3]);rl([s*19.85,41.1,T2],[s*19.85,46.1,T2]);
+rl([-19.85,14.5,T1],[19.85,14.5,T1]);for(const s of[-1,1])rl([s*19.85,14.5,T1],[s*19.85,39.78,T1]);rl([-19.85,41.1,T2],[19.85,41.1,T2]);
+// returns: at the front they join the roof guard to the wing wall guards; at the back they start at the step between the roofs, which closes the ring, and follow the roof ends until the bank is level with the roof
+for(const s of[-1,1]){rl([s*20,-1,T1+.3],[s*20,.15,T1+.3]);rl([s*19.85,40.1,T2],[s*19.85,46.1,T2]);
  [11.25,8,4.75].forEach((t,i)=>rl([s*(20+8*i),-1,t],[s*(28+8*i),-1,t],'ext'))}
 // stone margin round the chimney
 b(-2.5,6.5,1,13,T1+.02,T1+.1,'flag','roof',{nc:1});
@@ -240,7 +240,7 @@ const STOPS=[
  {n:'Sun gallery',c:'The roof lifts 3 ft over the north range for a band of high windows. On the shortest day the noon sun clears the south roof, crosses the court and reaches the back wall.',p:[12.8,42.8,e],t:[-5,41.5,6.5],v:[[14.6,21,e],[14.6,34,e],[14.6,40.6,e]],ev:1.4},
  {n:'Bedroom',c:'The bedroom takes the west end, with its own door to the loggia.',p:[-6.6,42,e],t:[-13.4,49.5,2.6],v:[[3,42,e],[-2.6,42,e]],ev:1.6},
  {n:'North terrace',c:'The north terrace faces south across the court under an oak frame strung with wires for a vine: bare to the winter sun, in leaf through the summer.',p:[-9.6,38.5,e],t:[4,24,1.2],v:[[-10.5,42,e],[-15.4,41.6,e],[-15.4,38.4,e],[-12.9,38.2,e]],ev:1.05},
- {n:'Glass roof',c:'A glass roof rolls in from both sides and meets in the middle. Shut, it keeps out rain, snow, leaves and people, and the court averages <span data-f="courtj">47</span> °F in January when it is 27 °F outside.',p:[-7.2,31.6,4],t:[3.2,17,10.6],v:[[-9.2,37.6,e],[-9,35.4,4.6],[-8.6,33.6,4]],ev:1.05,glass:1},
+ {n:'Glass roof',c:'A glass roof rolls in from both sides and meets in the middle. Shut, it keeps out rain, snow, leaves and people, and the court averages <span data-f="courtj">48</span> °F in January when it is 27 °F outside.',p:[-7.2,31.6,4],t:[3.2,17,10.6],v:[[-9.2,37.6,e],[-9,35.4,4.6],[-8.6,33.6,4]],ev:1.05,glass:1},
  {n:'Roof meadow',c:'The roofs are meadow. From the hill behind, the glass over the court lies between them, sloping down to the south roof.',p:[7,45.2,T2+5.6],t:[-3,17,7],cut:1,ev:1,out:1,glass:1},
  {n:'From above',c:'One floor round a 24 ft square court. Open, the glass parks over the two side roofs and the court has the whole sky.',p:[-43,-45,54],t:[0,23,3],cut:1,ev:1,out:1},
  {n:'Locked up',c:'Three things close: the glass roof, the oak screens and the gate. The away switch shuts off the water, drains the pipes and holds the rooms at 45 °F.',p:[-25,-15.5,5.2],t:[3,4,5],cut:1,ev:1,out:1,glass:1,lock:1}];
