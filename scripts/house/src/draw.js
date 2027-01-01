@@ -5,7 +5,7 @@ const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e
 const R=(p,x0,x1,y0,y1,c,a)=>el(p,'rect',Object.assign({x:x0*S,y:-y1*S,width:(x1-x0)*S,height:(y1-y0)*S,class:c},a));
 const L=(p,x0,y0,x1,y1,c)=>el(p,'line',{x1:x0*S,y1:-y0*S,x2:x1*S,y2:-y1*S,class:c});
 const T=(p,x,y,s,c,a)=>el(p,'text',Object.assign({x:x*S,y:-y*S,class:c},a),s);
-const GO={Living:4,Dining:5,Kitchen:5,Gallery:6,'Sun gallery':8,Study:8,Bedroom:9,Entry:2,Loggia:3,Court:3,Terrace:10,'South terrace':1};
+const GO={Living:4,Dining:5,Kitchen:5,Gallery:6,'Sun gallery':8,Study:8,Bath:8,Utility:8,Bedroom:9,Entry:2,Loggia:3,Court:3,Terrace:10,'South terrace':1};
 
 // ---------- plan
 const plan=(svg,mini)=>{const g=el(svg,'g',{});
