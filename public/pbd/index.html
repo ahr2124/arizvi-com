@@ -39,7 +39,7 @@ body.busy form{visibility:hidden}
 </main>
 <script>
 {
-const D={"salt":"vU+XZtK1YgTKAMRwL9I87Q==","it":600000,"iv":"RxRcuCosivzLKd+E","w":"61GADDM0qdl+Um20l9qlyFZY0p50RJWwXiBj8SXyQSQjmvRMj9pXkIVoNy21oMO7","v":"29f3705a"},KEY='pbd-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
+const D={"salt":"vU+XZtK1YgTKAMRwL9I87Q==","it":600000,"iv":"RxRcuCosivzLKd+E","w":"61GADDM0qdl+Um20l9qlyFZY0p50RJWwXiBj8SXyQSQjmvRMj9pXkIVoNy21oMO7","v":"1513e02f"},KEY='pbd-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
 const ask=t=>{document.body.classList.remove('busy');$('sub').textContent='Private preview. Enter the password to open it.';if(t){$('msg').textContent=t;$('msg').className='err'}$('go').disabled=false;$('pw').focus()};
 // The build (astro.config.mjs) gives every version of the model a folder of its own and writes here where it is and what is in it, so the files of two versions never mix.
 let dir='/pbd/a/',list='';
