@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aangan House</title>
-<meta name="claude:search" content="Aangan House, a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside: Frank Lloyd Wright's Usonian house and the Kerala court, with a lap pool across it, in sandstone, oak and red concrete under meadow roofs. Walk through it in 3D, take the roofs off, change the season and hour, and read the plan, section, monthly heat balance, materials and specifications.">
-<meta name="description" content="Aangan House: a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside. Sandstone, oak and red concrete around a 24 ft court with a lap pool, under meadow roofs, heated mostly by the sun.">
+<meta name="claude:search" content="Aangan House, a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside: Frank Lloyd Wright's Usonian house and the Kerala court in sandstone, oak and red concrete under meadow roofs. Walk through it in 3D, take the roofs off, change the season and hour, and read the plan, section, monthly heat balance, materials and specifications.">
+<meta name="description" content="Aangan House: a 1,000 sq ft earth-sheltered courtyard house for a Pennsylvania hillside. Sandstone, oak and red concrete around a 24 ft court, under meadow roofs, heated mostly by the sun.">
 <!--EXTRA-->
 <style>
 /*FONTS*/
@@ -32,7 +32,7 @@ button[aria-pressed=true]{background:#efe8dc;color:#1f1b16;border-color:#efe8dc}
 #cap{position:absolute;left:max(5vw,18px);bottom:20px;max-width:min(440px,62%);background:#151310e6;color:#efe8dc;padding:14px 18px 12px;font-size:15.5px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
 #cap b{display:block;font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;color:var(--gold)}
 #map{position:absolute;right:max(5vw,18px);bottom:20px;width:min(128px,22%);background:#151310e6;padding:8px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
-#map .f-red,#map .f-flag,#map .f-sand{fill:#3a342c}#map .w-stone{fill:#efe8dc}#map .w-oak{fill:#a89f90}#map .glass{stroke:#7cc4f5;stroke-width:5}#map .water{fill:#2f5566}.me{fill:var(--gold);stroke:#151310;stroke-width:3}
+#map .f-red,#map .f-flag,#map .f-sand{fill:#3a342c}#map .w-stone{fill:#efe8dc}#map .w-oak{fill:#a89f90}#map .glass{stroke:#7cc4f5;stroke-width:5}.me{fill:var(--gold);stroke:#151310;stroke-width:3}
 #view.on #title{opacity:0;visibility:hidden}#view.on #cap,#view.on #map{opacity:1}#view.model #cap,#view.model #map{opacity:0}
 #big{position:absolute;right:max(5vw,18px);top:16px;background:#151310b8;color:#efe8dc;z-index:1}
 .ctl{background:#1b1815;color:#efe8dc;padding:14px max(5vw,18px) 18px}.ctl .in{display:grid;gap:10px}.row{display:flex;gap:8px;align-items:center}.row.scroll{padding:3px 0}.row button{flex:none}
@@ -43,7 +43,7 @@ body.full{overflow:hidden}body.full #view{position:fixed;inset:0;height:100%;z-i
 svg{display:block;width:100%;height:auto}#plan{max-width:940px;margin:auto}#section .rn{font-size:11px}#section .lv{font-size:11px}svg text{font-family:var(--sans)}
 .contour{fill:none;stroke:var(--rule);stroke-width:.7}.path{fill:none;stroke:var(--soft);stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round}
 .f-red{fill:light-dark(#ebd2c6,#4b2b22)}.f-flag{fill:light-dark(#e7e0d1,#2a2620)}.f-sand{fill:light-dark(#ddd4c0,#343027)}.score{stroke:light-dark(#c9a696,#6e4335);stroke-width:.5}
-.step{fill:none;stroke:var(--soft);stroke-width:.6}.water{fill:light-dark(#a8c4cf,#27434e)}.over{fill:none;stroke:var(--soft);stroke-width:.6;stroke-dasharray:4 3}
+.step{fill:none;stroke:var(--soft);stroke-width:.6}.over{fill:none;stroke:var(--soft);stroke-width:.6;stroke-dasharray:4 3}
 .low{fill:light-dark(#d6cdb9,#3a342b);stroke:var(--ink);stroke-width:.6}.furn{fill:light-dark(#faf6ee,#28241d);stroke:var(--soft);stroke-width:.6}.canopy{fill:light-dark(#8fa57a40,#6d825a40);stroke:var(--soft);stroke-width:.7;stroke-dasharray:3 3}
 .w-stone,.post,.northa,.c-stone{fill:var(--ink)}.w-oak,.c-oak{fill:light-dark(#8b6a45,#b08a5e)}.glass{stroke:light-dark(#2f7fae,#7cc4f5);stroke-width:2.4}.tick{stroke:light-dark(#2f7fae,#7cc4f5);stroke-width:1}
 .leaf{stroke:var(--ink);stroke-width:1.3}.swing{fill:none;stroke:var(--soft);stroke-width:.7}.dim,.beyondl{stroke:var(--soft);stroke-width:.7}.dimt,.lv{font-size:12.5px;fill:var(--soft);text-anchor:middle;letter-spacing:.06em}.lv{text-anchor:start}.e{text-anchor:end}

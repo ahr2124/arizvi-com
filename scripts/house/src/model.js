@@ -36,26 +36,20 @@ b(-18,-14,-2,16,-1.5,0,'flag','shell',{k:'floor'});
 b(-20,20,-14,-2,-1.5,0,'flag','ext',{k:'floor'});b(-12,12,-2,0,-1.5,0,'flag','ext',{k:'floor'});
 b(-20,21,-15,-14,-6,1.33,S,'ext',{k:'low'});b(20,21,-14,-2,-6,1.33,S,'ext',{k:'low'});b(-21,-20,-15,-9,-6,1.33,S,'ext',{k:'low'});
 b(-21.2,-20,-9,-2,-4,-.42,'flag','ext',{k:'step'});b(-22.4,-21.2,-9,-2,-4,-.84,'flag','ext',{k:'step'});
-// lap pool across the sunk court: 22 x 6 ft of water, 4 ft deep, ringed by a stone coping step 8 in below the floors
-const PW=-1,PF=-5,CO=CT/2;
-b(-12,12,20,21,CO-.5,CO,'sand','court',{k:'step'});b(-12,12,27,28,CO-.5,CO,'sand','court',{k:'step'});
-b(-12,-11,21,27,CO-.5,CO,'sand','court',{k:'step'});b(11,12,21,27,CO-.5,CO,'sand','court',{k:'step'});
-b(-11.67,11.67,20.33,21,PF-.6,CO-.5,'pool','court',{k:'pool'});b(-11.67,11.67,27,27.67,PF-.6,CO-.5,'pool','court',{k:'pool'});
-b(-11.67,-11,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});b(11,11.67,21,27,PF-.6,CO-.5,'pool','court',{k:'pool'});
-b(-11,11,21,27,PF-.6,PF,'pool','court',{k:'pool'});
-Q.push({k:'water',x0:-11,x1:11,y0:21,y1:27,z:PW,zb:PF});
+// the sunk court: a flagged floor 16 in below the rooms, open to the sky, with one stone step down to it on the south and west
+const CO=CT/2;
+b(-12,12,20,21,-3.4,CO,'sand','court',{k:'step'});b(-12,-11,21,28,-3.4,CO,'sand','court',{k:'step'});
+b(-11,12,21,28,-3.4,CT,'flag','court',{k:'floor'});
 // stone pads under the post bases that stand on the edge of a slab, each 1 in bigger than the base on its open sides
-[[-4.375,-3.625,20,20.375],[3.625,4.375,20,20.375],[-12,-11.625,20,20.375],[-12,-11.625,27.625,28],[11.667,12,20,20.333],[11.667,12,27.667,28],[11.667,12,23.667,24.333]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
+[[-4.375,-3.625,20,20.375],[3.625,4.375,20,20.375],[-12,-11.625,20,20.375],[-12,-11.625,27.625,28],[11.667,12,20,20.333]].forEach(([x0,x1,y0,y1])=>b(x0,x1,y0,y1,CO,0,'sand','court'));
+[[23.667,24.333],[27.667,28]].forEach(([y0,y1])=>b(11.667,12,y0,y1,CT,0,'sand','court'));
 b(-12.375,-11.625,31.625,32,4/3,8/3,'sand','court');b(-12.375,-11.625,35.625,36,4,UP,'sand','court');[-4,4].forEach(x=>b(x-.29,x+.29,35.71,36,4,UP,'sand','court'));
-// steps into the water in the south-west corner: four treads, five risers of 10.4 in, and a bronze grab hoop on the coping
-[-1.533,-2.4,-3.267,-4.133].forEach((z,i)=>b(-11+i,-10+i,21,24,PF,z,'pool','court',{k:'pstep'}));
-b(-11.56,-11.44,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-10.73,-10.61,20.44,20.56,CO,CO+2.83,'bronze','court',{nc:1});b(-11.56,-10.61,20.44,20.56,CO+2.71,CO+2.83,'bronze','court',{nc:1});
-// the court tree stands in the first seat step, at the north-east corner of the pool
-b(7.7,10.3,28.2,29.8,0,.03,'soil','court',{nc:1});Q.push({k:'tree',x:9,y:29,z:0,h:16});
+// the court tree, planted in the floor
+b(7,10,22.5,25.5,CT,CT+.03,'soil','court',{nc:1});Q.push({k:'tree',x:8.5,y:24,z:CT,h:17});
 wall(12,12.5,16,28,-3.4,-.7,'court','base');
 for(let i=0;i<4;i++)b(-12,12,28+2*i,30+2*i,-3.4,CT+4/3*(i+1),'sand','court',{k:'step'});
 b(-12,12,36,40,-3.4,UP,'sand','court',{k:'floor',mt:'redo'});
-for(let i=1;i<5;i++)b(0,4,27+2*i,28+2*i,-3.4,CT+4/3*i+2/3,'sand','court',{k:'step'});
+for(let i=0;i<5;i++)b(0,4,27+2*i,28+2*i,-3.4,CT+4/3*i+2/3,'sand','court',{k:'step'});
 for(let k=1;k<8;k++){b(-18,-12,28+k,29+k,-2,2/3*k,'sand','court',{k:'step'});b(12.5,18,28+k,29+k,-2,2/3*k,'sand','shell',{k:'step'})}
 b(-18,-12,36,40,-2,UP,'sand','court',{k:'floor',mt:'redo'});b(12,18,36,40,-2,UP,'sand','shell',{k:'floor',mt:'red'});
 
@@ -105,10 +99,10 @@ rl([-11.7,36.12,UP],[-.08,36.12,UP],'court',3);rl([4.25,36.12,UP],[11.75,36.12,U
 for(const s of[-1,1]){[11.25,8,4.75].forEach((t,i)=>rl([s*(20+8*i),-1,t],[s*(28+8*i),-1,t],'ext'));[16.63,13.4,10.2,7].forEach((t,i)=>rl([s*(20+8*i),27,t],[s*(28+8*i),27,t],'ext'))}
 // handrails on the gallery and loggia stairs
 for(const x of[17.86,-17.94])P.push({ax:'x',lo:x,hi:x+.08,poly:[[28.6,2.75],[36.4,UP+2.9],[36.4,UP+3.02],[28.6,2.87]],m:'bronze',g:'shell',nc:1});
-P.push({ax:'x',lo:4,hi:4.08,poly:[[27.2,CT+3.167],[36.4,UP+2.9],[36.4,UP+3.02],[27.2,CT+3.287]],m:'bronze',g:'court',nc:1});[27.4,31.5,36].forEach(y=>b(4,4.08,y-.04,y+.04,CT+(y-27)*.667+.3,CT+(y-27)*.667+2.85+(y>35?.1:0),'bronze','court',{nc:1}));
+P.push({ax:'x',lo:4,hi:4.08,poly:[[26.6,CT+2.75],[36.4,UP+2.9],[36.4,UP+3.02],[26.6,CT+2.87]],m:'bronze',g:'court',nc:1});[27,31.5,36].forEach(y=>b(4,4.08,y-.04,y+.04,CT+(y-27)*.667+.3,CT+(y-27)*.667+2.85+(y>35?.1:0),'bronze','court',{nc:1}));
 // stone margin round the chimney
 b(-2.5,6.5,1,13,T1+.02,T1+.1,'flag','roof',{nc:1});
-// rain spout and chain to a stone basin on the pool coping, so roof water stays out of the pool
+// rain spout and chain to a stone basin on the court step
 b(8.8,9.2,20.2,20.65,C1-.02,C1+.2,'copper','roof',{nc:1});C.push({x:9,y:20.5,r:.025,z0:CO+.58,z1:C1,m:'copper',g:'roof'});
 for(let z=CO+.75;z<C1-.2;z+=.42)C.push({x:9,y:20.5,r:.06,z0:z,z1:z+.15,m:'copper',g:'roof',n:6});
 b(8.5,9.5,20.08,20.92,CO,CO+.58,'sand','court');b(8.66,9.34,20.24,20.76,CO+.58,CO+.6,'dark','court',{nc:1});
@@ -192,7 +186,7 @@ const PATH=[[-90,-160],[-68,-104],[-52,-64],[-40,-36],[-30,-15],[-25,-7],[-22.4,
 const ROOMS=[
  {n:'Living',x:-8,y:13.2,a:210,h:1},{n:'Dining',x:7.6,y:13.2,a:131,h:1},{n:'Kitchen',x:15.3,y:6.4,a:83,h:1,v:1},{n:'Gallery',x:15.4,y:23,a:150,h:1,v:1},
  {n:'Sun gallery',x:4,y:42.5,a:60,h:1},{n:'Study',x:12.4,y:47.9,a:118,h:1},{n:'Bath',x:-.9,y:50.4,a:48,h:1},{n:'Utility',x:4,y:46.6,a:32,h:1,v:1},{n:'Bedroom',x:-11,y:43,a:166,h:1},
- {n:'Entry',x:-15.6,y:7,a:64,v:1},{n:'Loggia',x:-13.4,y:23.6,a:144,v:1},{n:'Pool',x:0,y:24.6,a:132},{n:'Court',x:-9.2,y:32.6,a:192},{n:'Terrace',x:6,y:38.2,a:96},{n:'South terrace',x:4,y:-11.4,a:480}];
+ {n:'Entry',x:-15.6,y:7,a:64,v:1},{n:'Loggia',x:-13.4,y:23.6,a:144,v:1},{n:'Court',x:0,y:24.6,a:192},{n:'Terrace',x:6,y:38.2,a:96},{n:'South terrace',x:4,y:-11.4,a:480}];
 
 // ---- the walk. p: eye, t: target, v: points to pass through, z null = follow the ground
 const e=5.3,u=UP+5.3;
@@ -200,9 +194,8 @@ const STOPS=[
  {n:'Approach',c:'A path climbs the meadow toward a long sandstone wall. The house is a low line of glass under a deep eave, and the meadow carries over its roofs.',p:[-39,-40,null],t:[2,6,6.2],ev:1},
  {n:'South front',c:'Six bays of glass face due south across a stone terrace. The eave reaches 4 ft past the glass: winter sun passes under it and summer sun stops at its edge.',p:[-18.5,-8.5,e],t:[8,-.5,5.2],v:[[-38,-32,null],[-29,-13,null],[-24.5,-6.8,4.3]],ev:1},
  {n:'Entry',c:'The way in is a 4 ft slot between two stone walls, open to the court at its far end.',p:[-16,-4.5,e],t:[-16,16,5],v:[[-17.5,-6.5,e]],ev:1.15},
- {n:'Court',c:'The court is the centre of the house. Stone steps climb from the pool to the upper terrace, which takes the winter sun. Rain runs down a copper chain to a stone basin at the water\'s edge.',p:[-9.6,17.7,e],t:[3,33,4.6],v:[[-16,4,e],[-16,14,e],[-14.4,18,e]],ev:1.05},
- {n:'Pool',c:'A lap pool lies across the court: 22 ft of water, 6 ft wide and 4 ft deep, with stone steps in at this end. A powered safety cover closes it when it is not in use.',p:[-12.7,22.7,e],t:[10.5,24.5,-1.3],v:[[-11.6,18.4,e],[-13.5,19.2,e],[-13.4,21.4,e]],ev:1.05},
- {n:'Living room',c:'One room runs the length of the south range. A sandstone hearth stands free in the middle of it, on a red concrete floor that stores the day\'s sun.',p:[-9,12.7,5.1],t:[.6,6.6,3.3],v:[[-13.5,20.6,e],[-12.6,18.5,e],[-9.5,18.2,e],[-3.4,18.2,e],[-2,16.4,e],[-2.2,13.3,e],[-5.5,13,5.1]],ev:1.55},
+ {n:'Court',c:'The court is the centre of the house. Rain runs down a copper chain into a stone basin. Stone steps climb to the upper terrace, which takes the winter sun; the verandah and the tree shade the lower court in summer.',p:[-9.6,17.7,e],t:[3,33,4.6],v:[[-16,4,e],[-16,14,e],[-14.4,18,e]],ev:1.05},
+ {n:'Living room',c:'One room runs the length of the south range. A sandstone hearth stands free in the middle of it, on a red concrete floor that stores the day\'s sun.',p:[-9,12.7,5.1],t:[.6,6.6,3.3],v:[[-3.4,18.2,e],[-2,16.4,e],[-2.2,13.3,e],[-5.5,13,5.1]],ev:1.55},
  {n:'Dining',c:'The table sits behind the hearth with the valley in front of it and the court behind. The kitchen is the east end of the same room.',p:[5.3,14.9,5.2],t:[10.4,3.4,3.3],v:[[-4.5,13,5.1],[0,12.7,5.1],[4.7,12.9,5.2]],ev:1.5},
  {n:'Gallery',c:'A glazed gallery lined with books runs up the east side of the court and holds the stair to the upper range.',p:[15,13.2,e],t:[14.4,31,6.6],v:[[9.5,12.6,5.2],[13.6,12.4,e]],ev:1.5},
  {n:'Upper gallery',c:'Half a storey up, the stair arrives under a south clerestory. The court and both meadow roofs are in view.',p:[13.3,37.8,u],t:[-2.5,25,1.6],v:[[15,21,e],[15,28.4,e],[15,30.5,e+1.67],[15,33.5,e+3.67],[14.6,36,u]],ev:1.3},

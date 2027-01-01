@@ -1,7 +1,7 @@
 // Turns HOUSE into batched quads, split to about 2 ft so baked skylight can vary across a surface.
 // Shared by the page and by the light bake. House coordinates [x east, y north, z up].
 function buildGeo(H){
-const bat=new Map(),S=2.2,FLAT={glass:1,water:1,meadow:1,rug:1,rug2:1};
+const bat=new Map(),S=2.2,FLAT={glass:1,meadow:1,rug:1,rug2:1};
 const B=(g,m,nc)=>{const k=g+'|'+m+'|'+(nc?1:0);let o=bat.get(k);if(!o)bat.set(k,o={key:k,g,m,nc:!!nc,P:[],N:[],U:[],I:[]});return o};
 const quad=(a,b,c,d,m,g,o)=>{o=o||{};
  const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];
@@ -38,6 +38,6 @@ H.G.forEach(glaze);H.LEAF.forEach(l=>glaze(Object.assign({door:1},l)));
  const x0=Math.min(r.a[0],r.b[0]),x1=Math.max(r.a[0],r.b[0]),y0=Math.min(r.a[1],r.b[1]),y1=Math.max(r.a[1],r.b[1]);
  [[hh-.08,hh+.02,.05],[hh*.657,hh*.657+.04,.02],[hh*.343,hh*.343+.04,.02]].forEach(([a,b,w])=>box(ax?{x0,x1,y0:y0-w,y1:y1+w,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}:{x0:x0-w,x1:x1+w,y0,y1,z0:z+a,z1:z+b,m:'bronze',g:r.g,nc:1}))});
 H.Q.forEach(q=>{const z=q.z,r=(m,g)=>quad([q.x0,q.y0,z],[q.x1,q.y0,z],[q.x1,q.y1,z],[q.x0,q.y1,z],m,g,{nc:1});
- if(q.k=='water')r('water','court');if(q.k=='meadow')r('meadow','roof');if(q.k=='rug')r(q.v?'rug2':'rug','int')});
+ if(q.k=='meadow')r('meadow','roof');if(q.k=='rug')r(q.v?'rug2':'rug','int')});
 return bat}
 if(typeof module!='undefined')module.exports=buildGeo;

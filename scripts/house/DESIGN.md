@@ -31,19 +31,13 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
 - Red concrete, scored at 4 ft, polished indoors and broomed for grip outdoors (verandah, loggia, upper terrace): south range x -12..18, y 0..16; verandah x -12..12, y 16..20;
   loggia x -18..-12, y 16..29; gallery x 12..18, y 16..29; upper range x -18..18, y 40..52 at UP;
   upper terrace x -12..12, y 36..40 at UP; loggia and gallery landings y 36..40 at UP.
-- Court: a lap pool lies across the sunk floor. Water x -11..11, y 21..27 (22 x 6 ft), surface at -1.0, 4 ft deep
-  (floor -5.0), walls 8 in. A stone coping step 1 ft wide and 6 in thick rings it at -0.667: y 20..21 and y 27..28
-  across x -12..12, x -12..-11 and x 11..12 between. Steps into the water in the south-west corner (x -11..-7,
-  y 21..24): four treads at -1.533, -2.4, -3.267, -4.133, with a bronze grab hoop 34 in high on the south coping
-  (x -11.5..-10.67, y 20.5).
-  A powered safety cover runs in grooves in the inner faces of the long copings; its reel sits in a vault behind the
-  west pool wall (x -13.25..-11.67), under a walk-on lid that takes the place of the west coping. Coping and treads
-  are flamed for grip. Stone pads carry the parts of the court-edge post bases that overhang a coping or a seat
-  step (seven on the coping, one under the loggia stair post, three at the terrace edge); the upper gallery base is
-  x 11.75..12.5. No post stands over the cover vault: the loggia edge beam spans y 20..28.
-  Tree at (9, 29), planted in the first seat step.
+- Court: a sunk flagged floor, open to the sky, x -11..12, y 21..28 at -1.333, with one stone step (top -0.667) down to it
+  along its south and west edges. The floor falls to a drain piped to daylight (not drawn). Tree at (8.5, 24), in the floor.
+  Stone pads carry the parts of the court-edge post bases that overhang a slab: five stand on the court step, two at the
+  gallery posts (y 24 and 28) go down to the court floor, one is under the loggia stair post and three are at the terrace
+  edge. The upper gallery base is x 11.75..12.5. The loggia edge beam spans y 20..28 with no post under it.
 - Five stone seat steps, each 2 ft deep and 1.333 high, across x -12..12 from y 28: tops 0, 1.333,
-  2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (the north coping is its first step; 10 risers, y 27..36).
+  2.667, 4.0 and the terrace at 5.333 from y 36. An inset stair x 0..4 halves each rise (10 risers, y 27..36).
 - Loggia and gallery stairs: 8 risers at y 29..36, 1 ft treads.
 - Stone base under the gallery glass: x 12..12.5, y 16..28 to z 0 and y 28..36 to z 5.333.
 
@@ -89,8 +83,7 @@ Beam soffits 8.0 and 13.333. Glass heads 7.67 above each floor.
   verandah x -12..12, y 16..20.3; link eaves x +-12..+-10, y 20.3..28 (lower) and y 28..35.7 (upper);
   upper range x -12..12, y 38..40 (2 ft); over the clerestories y 26.5..28 on both links.
 - Copper kerbs 6 in above the meadow along every exposed slab edge.
-- A copper spout and rain chain drop from the verandah eave to a stone basin on the south coping at (9, 20.6), so
-  roof water stays out of the pool.
+- A copper spout and rain chain drop from the verandah eave to a stone basin on the south court step at (9, 20.5).
 
 ## Glass (oak frames, triple glazed)
 - South, y 0: six bays x -12..12, floor to 7.67, doors in bays 2 and 5; transoms 8..9 between beams.
